@@ -1,0 +1,20 @@
+{
+  "sha256": {
+    "docs/gallery/01-personal.jpg": "ac8fd6a1a16d445097ba63222899b91072916a01e6e790700fc371140dc17eec",
+    "docs/gallery/02-mentor.jpg": "cee340f03cf9dc8dd0bf1919c8c800bacb43e2a0e1208fbbb50c9c0a695911d2",
+    "docs/gallery/03-study.jpg": "669e4d5d983206320d0e677474921258a408cb5f660f71dd3b93a3a10f1c0112",
+    "docs/gallery/04-doctrine.jpg": "d0fe2e105db9a927909e79766b7b22a20b6cfea7d6e56f51b78a6b7d4d38eb13",
+    "docs/gallery/05-target.jpg": "107d14ab50ee702890af034707c5e472fc5511e8b2136555c413e81609c51eb3",
+    "verification/compatibility.json": "4a2ef65cc0371dc018275acc1897c2180538946c7d6ec99ef51ed675fbf9115d",
+    "verification/images/15.jpg": "89f8b15e3ffec9acc88c7057c83a1e3ae60a0d53ae5dc54c5c2806c7ada1bb7d",
+    "verification/images/18.jpg": "5d8dc7e1579d003a1dc690e790c43cc10e84bf0029c13abfec85a45cecdaba78",
+    "verification/images/39.jpg": "03b3d0fb2bf078f2e61b3c5148f2c143e1dce458f850acaeec6f7ea24e7d0d9c",
+    "verification/images/54.jpg": "eaf34dbef05950506657d43a26114d10febf2910a49e987c6492856cefa1f827",
+    "verification/images/6.jpg": "8ab152fe0b619916d06fe028f9c499a909bb3a3eb9f2f844955be3e8e42235b9",
+    "verification/images/60.jpg": "a60231b934cab9cf29cf1085ef2db64171eecf83def14426bdabba16082cf183",
+    "verification/images/67.jpg": "e71fcc27b1cd157eb097c9229dcea3288f7d2f3718849ced9613c08955b824ca",
+    "verification/images/69.jpg": "6d16761d0c90a3c29a21df27d0ab5b5c148e4590e6cf95548cf45d172fa3f5ae",
+    "verification/runtime.json": "a9c175f020c185a0a58d2ddaf4df9bad7ffee48805c86ddfa78c1b78c3396043",
+    "verification/versions.json": "4de8249a78c5536fcd59891374f234c562e6115f6e115489eb1bffc35a60993a"
+  }
+}

@@ -1,0 +1,97 @@
+﻿wzsy_yanxue_select_target_interaction = {
+    category = interaction_category_friendly
+    interface_priority = 20
+    common_interaction = yes
+    needs_confirmation = { always = no }
+    auto_accept = yes
+    use_diplomatic_range = no
+    ignores_pending_interaction_block = yes
+    is_shown = { scope:actor = { is_ai = no } }
+    is_valid_showing_failures_only = { scope:recipient = { is_alive = yes } }
+    on_accept = {
+        scope:actor = {
+            set_variable = { name = wz12_marked value = scope:recipient }
+        }
+    }
+    ai_will_do = { base = 0 }
+}
+
+wzsy_yanxue_edit_target_rite_interaction = {
+    category = interaction_category_friendly
+    interface_priority = 20
+    common_interaction = yes
+    auto_accept = yes
+    use_diplomatic_range = no
+    ignores_pending_interaction_block = yes
+    is_shown = { scope:actor = { is_ai = no } }
+    is_valid_showing_failures_only = { scope:recipient = { is_alive = yes } }
+    on_accept = {
+        scope:actor = {
+            wzsy_yanxue_clear_state_effect = yes
+            set_variable = { name = wzsy_yanxue_selected_character value = scope:recipient }
+            wzsy_yanxue_refresh_target_effect = yes
+
+            wzsy_yanxue_prepare_rite_editor_effect = yes set_variable = { name = wz12_edit value = var:wzsy_yanxue_selected_rite } wz12_refresh_cores_effect = yes
+            set_variable = { name = wzsy_yanxue_page value = flag:editor }
+            set_variable = { name = wzsy_yanxue_knowledge_page value = flag:tenet }
+            set_variable = { name = wzsy_yanxue_open value = yes }
+        }
+    }
+    ai_will_do = { base = 0 }
+}
+
+wzsy_yanxue_choose_target_rite_interaction = {
+    category = interaction_category_friendly
+    interface_priority = 20
+    common_interaction = yes
+    auto_accept = yes
+    use_diplomatic_range = no
+    ignores_pending_interaction_block = yes
+    is_shown = { scope:actor = { is_ai = no } }
+    is_valid_showing_failures_only = { scope:recipient = { is_alive = yes } }
+    on_accept = {
+        scope:actor = {
+            wzsy_yanxue_clear_state_effect = yes
+            set_variable = { name = wzsy_yanxue_selected_character value = scope:recipient }
+            wzsy_yanxue_refresh_target_effect = yes
+            set_variable = { name = wzsy_yanxue_page value = flag:puppets }
+            # Same target and picker as the character tab. Conversion requires the destination button.
+            wz07_gather_tree_search_effect = yes
+            set_variable = { name = wz07_tree_page value = var:wzsy_yanxue_page }
+            set_variable = { name = wz12_tree value = yes }
+            clear_variable_list = wz12_religions
+            save_temporary_scope_as = wz12_player
+            every_religion_global = {
+                limit = { any_faith = { any_faith_rite = { always = yes } } }
+                save_temporary_scope_as = wz12_row
+                scope:wz12_player = { add_to_variable_list = { name = wz12_religions target = scope:wz12_row } }
+            }
+            set_variable = { name = wzsy_yanxue_knowledge_page value = flag:tenet }
+            set_variable = { name = wzsy_yanxue_open value = yes }
+        }
+    }
+    ai_will_do = { base = 0 }
+}
+
+wzsy_yanxue_convert_target_to_player_interaction = {
+    category = interaction_category_friendly
+    interface_priority = 20
+    common_interaction = yes
+    auto_accept = yes
+    use_diplomatic_range = no
+    ignores_pending_interaction_block = yes
+    is_shown = { scope:actor = { is_ai = no } }
+    is_valid_showing_failures_only = { scope:recipient = { is_alive = yes } }
+    on_accept = {
+        scope:actor = {
+            wzsy_yanxue_clear_state_effect = yes
+            set_variable = { name = wzsy_yanxue_selected_character value = scope:recipient }
+            wzsy_yanxue_refresh_target_effect = yes
+            wzsy_yanxue_convert_to_player_effect = yes
+            set_variable = { name = wzsy_yanxue_page value = flag:puppets }
+            set_variable = { name = wzsy_yanxue_knowledge_page value = flag:tenet }
+            set_variable = { name = wzsy_yanxue_open value = yes }
+        }
+    }
+    ai_will_do = { base = 0 }
+}

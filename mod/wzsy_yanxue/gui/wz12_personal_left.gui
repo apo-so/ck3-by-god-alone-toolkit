@@ -1,0 +1,64 @@
+﻿window = {
+name = "wz12_personal_left_window" layer = windows_layer size = { 318 298 } position = { 80 100 } movable = yes using = Window_Background using = Window_Decoration
+visible = "[And(GetPlayer.MakeScope.Var('wz12_old_personal').IsSet, And(GetPlayer.MakeScope.Var('wzsy_yanxue_open').IsSet, And(GetScriptedGui('wzsy_yanxue_page_personal_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetPlayer.MakeScope.Var('wz11_request').IsSet))))]"
+vbox = {
+layoutpolicy_horizontal = expanding ignoreinvisible = yes spacing = 5 using = Window_Margins
+hbox = {
+layoutpolicy_horizontal = expanding ignoreinvisible = yes spacing = 6 
+icon = {
+size = { 53 63 } texture = "[GetPlayer.GetRite.GetIcon]"
+}
+vbox = {
+layoutpolicy_horizontal = expanding ignoreinvisible = yes spacing = 4 
+text_label_left = {
+ text = "wz12_person_title"
+}
+text_label_left = {
+layoutpolicy_horizontal = expanding maximumsize = { 205 48 } multiline = yes autoresize = no align = left fontsize_min = 12 using = Font_Size_Medium text = "[GetPlayer.GetFirstNameNoTooltip]"
+}
+
+}
+
+}
+text_label_left = {
+ text = "[GetPlayer.GetRite.GetNameNoTooltip]"
+}
+divider = { layoutpolicy_horizontal = expanding }
+text_label_left = {
+ text = "wz12_person_tenets"
+}
+vbox = {
+layoutpolicy_horizontal = expanding ignoreinvisible = yes spacing = 4 datamodel = "[GetPlayer.MakeScope.GetList('wzsy_yanxue_personal_tenets')]"
+item = {
+vbox = {
+layoutpolicy_horizontal = expanding ignoreinvisible = yes spacing = 4 datacontext = "[Scope.TenetType]"
+text_label_left = {
+    tooltipwidget = {
+        personal_tenet_tooltip = {
+            datacontext = "[Scope.TenetType]"
+            datacontext = "[GetPlayer]"
+            datacontext = "[GetPlayer.GetRite]"
+            datacontext = "[GetPlayer.GetFaith]"
+        }
+    }
+
+    using = tooltip_ws
+
+ text = "[TenetType.GetNameNoTooltip(GetPlayer.GetRite)]"
+}
+button_standard = {
+size = { 126 35 } visible = "[GetScriptedGui('wz12_replace_personal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('old', TenetType.MakeScope).End)]"
+text = "wz12_replace_personal"
+enabled = "[GetScriptedGui('wz12_replace_personal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('old', TenetType.MakeScope).End)]"
+onclick = "[GetScriptedGui('wz12_replace_personal').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('old', TenetType.MakeScope).End)]"
+}
+
+}
+
+}
+
+}
+
+}
+
+}

@@ -1,0 +1,60 @@
+﻿wzsy_yanxue_reset_clerical_sgui = {
+    scope = character
+    is_valid = { is_ai = no wzsy_yanxue_target_valid_trigger = yes }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_target_valid_trigger = yes }
+            remove_interaction_cooldown_against = {
+                interaction = make_clerical_puppet_interaction
+                target = var:wzsy_yanxue_selected_character
+            }
+            # 未发现精确冷却回读接口，不谎报成功。
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_cooldown_unverified }
+        }
+    }
+}
+
+wzsy_yanxue_reset_external_clerical_sgui = {
+    scope = character
+    is_valid = { is_ai = no wzsy_yanxue_target_valid_trigger = yes }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_target_valid_trigger = yes }
+            remove_interaction_cooldown_against = {
+                interaction = make_external_clerical_puppet_interaction
+                target = var:wzsy_yanxue_selected_character
+            }
+            # 未发现精确冷却回读接口，不谎报成功。
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_cooldown_unverified }
+        }
+    }
+}
+
+wzsy_yanxue_reset_external_ruler_sgui = {
+    scope = character
+    is_valid = { is_ai = no wzsy_yanxue_target_valid_trigger = yes }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_target_valid_trigger = yes }
+            remove_interaction_cooldown_against = {
+                interaction = make_external_ruler_puppet_interaction
+                target = var:wzsy_yanxue_selected_character
+            }
+            # 未发现精确冷却回读接口，不谎报成功。
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_cooldown_unverified }
+        }
+    }
+}
+
+wzsy_yanxue_reset_puppeteer_independence_sgui = {
+    scope = character
+    
+    is_valid = { is_ai = no wzsy_yanxue_target_valid_trigger = yes exists = var:wzsy_yanxue_puppeteer exists = var:wzsy_yanxue_selected_character.puppeteer var:wzsy_yanxue_selected_character.puppeteer = var:wzsy_yanxue_puppeteer }
+    effect = { if = { limit = { is_ai = no wzsy_yanxue_target_valid_trigger = yes exists = var:wzsy_yanxue_puppeteer exists = var:wzsy_yanxue_selected_character.puppeteer var:wzsy_yanxue_selected_character.puppeteer = var:wzsy_yanxue_puppeteer }
+        var:wzsy_yanxue_puppeteer = { remove_character_flag = pam_puppet_grant_independence_cooldown }
+        if = { limit = { var:wzsy_yanxue_puppeteer = { NOT = { has_character_flag = pam_puppet_grant_independence_cooldown } } } set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_cleared } }
+        else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+    } }
+}
+
+wzsy_yanxue_puppeteer_independence_active_sgui = { scope = character is_shown = { wzsy_yanxue_target_valid_trigger = yes exists = var:wzsy_yanxue_puppeteer exists = var:wzsy_yanxue_selected_character.puppeteer var:wzsy_yanxue_selected_character.puppeteer = var:wzsy_yanxue_puppeteer var:wzsy_yanxue_puppeteer = { has_character_flag = pam_puppet_grant_independence_cooldown } } }

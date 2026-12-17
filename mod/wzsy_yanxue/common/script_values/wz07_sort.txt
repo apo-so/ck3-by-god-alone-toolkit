@@ -1,0 +1,320 @@
+﻿wz07_tenet_name_rank = {
+value = 0
+if = { limit = { this = tenet:tenet_peace_of_god } if = { limit = { scope:wz07_p.rite = { 
+					pam_irish_as_liturgical_language_trigger = yes
+				 } } add = 127 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 110 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 78 }
+else = { add = 109 } }
+else_if = { limit = { this = tenet:tenet_dulia } if = { limit = { scope:wz07_p.rite = { 
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 48 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 24 }
+else = { add = 92 } }
+else_if = { limit = { this = tenet:tenet_transubstantiation } add = 107 }
+else_if = { limit = { this = tenet:tenet_ora_et_labora } if = { limit = { scope:wz07_p.rite = { 
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 69 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 7 }
+else = { add = 56 } }
+else_if = { limit = { this = tenet:tenet_hyperdulia } if = { limit = { scope:wz07_p.rite = { 
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 11 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 15 }
+else = { add = 91 } }
+else_if = { limit = { this = tenet:tenet_simony } if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 61 }
+else = { add = 62 } }
+else_if = { limit = { this = tenet:tenet_monophysitism } add = 130 }
+else_if = { limit = { this = tenet:tenet_acts_of_apostles } if = { limit = { scope:wz07_p.rite = { 
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 149 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 98 }
+else = { add = 71 } }
+else_if = { limit = { this = tenet:tenet_purgatory } add = 57 }
+else_if = { limit = { this = tenet:tenet_be_fruitful_and_multiply } add = 66 }
+else_if = { limit = { this = tenet:tenet_apostolic_succession } if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 97 }
+else = { add = 150 } }
+else_if = { limit = { this = tenet:tenet_confession } if = { limit = { scope:wz07_p.rite = { 
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 27 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 10 }
+else = { add = 28 } }
+else_if = { limit = { this = tenet:tenet_original_sin } add = 136 }
+else_if = { limit = { this = tenet:tenet_celestial_hierarchy } add = 108 }
+else_if = { limit = { this = tenet:tenet_miles_christi } add = 40 }
+else_if = { limit = { this = tenet:tenet_philanthropia } if = { limit = { scope:wz07_p.rite = { 
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 1 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 5 }
+else = { add = 73 } }
+else_if = { limit = { this = tenet:tenet_scholasticism } if = { limit = { scope:wz07_p.rite = { 
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 87 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 99 }
+else = { add = 47 } }
+else_if = { limit = { this = tenet:tenet_adoptionism } if = { limit = { scope:wz07_p.rite = { 
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 43 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 133 }
+else = { add = 103 } }
+else_if = { limit = { this = tenet:tenet_love_thy_neighbour } add = 2 }
+else_if = { limit = { this = tenet:tenet_divine_liturgy } if = { limit = { scope:wz07_p.rite = { 
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 14 }
+else = { add = 100 } }
+else_if = { limit = { this = tenet:tenet_miaphysitism } add = 35 }
+else_if = { limit = { this = tenet:tenet_hesychasm } add = 49 }
+else_if = { limit = { this = tenet:tenet_anachoresis } add = 134 }
+else_if = { limit = { this = tenet:tenet_mortification_of_the_flesh } if = { limit = { scope:wz07_p.rite = { 
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 76 }
+else = { add = 52 } }
+else_if = { limit = { this = tenet:tenet_holy_myron } if = { limit = { scope:wz07_p.rite = { 
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 94 }
+else = { add = 85 } }
+else_if = { limit = { this = tenet:tenet_khachkar } add = 95 }
+else_if = { limit = { this = tenet:tenet_aniconism } if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 38 }
+else = { add = 22 } }
+else_if = { limit = { this = tenet:tenet_alexandrian_catechism } if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 128 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 128 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					religion = religion:christianity_religion
+					pam_greek_as_liturgical_language_trigger = no
+					pam_latin_as_liturgical_language_trigger = no
+				 } } add = 129 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = christianity_religion
+					has_pam_dlc_trigger = no
+				 } } add = 129 }
+else = { add = 131 } }
+else_if = { limit = { this = tenet:tenet_armed_pilgrimages } add = 119 }
+else_if = { limit = { this = tenet:tenet_carnal_exaltation } add = 77 }
+else_if = { limit = { this = tenet:tenet_communal_identity } if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 111 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 79 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = judaism_religion
+				 } } add = 106 }
+else = { add = 112 } }
+else_if = { limit = { this = tenet:tenet_communion } add = 32 }
+else_if = { limit = { this = tenet:tenet_consolamentum } if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 82 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 82 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					religion = religion:christianity_religion
+					pam_greek_as_liturgical_language_trigger = no
+					pam_latin_as_liturgical_language_trigger = no
+				 } } add = 82 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = no
+					rite_religion_tag = christianity_religion
+				 } } add = 46 }
+else = { add = 146 } }
+else_if = { limit = { this = tenet:tenet_divine_marriage } if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = zoroastrianism_religion
+				 } } add = 126 }
+else = { add = 86 } }
+else_if = { limit = { this = tenet:tenet_gnosticism } add = 67 }
+else_if = { limit = { this = tenet:tenet_mendicant_preachers } if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 68 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 114 }
+else = { add = 113 } }
+else_if = { limit = { this = tenet:tenet_pacifism } add = 36 }
+else_if = { limit = { this = tenet:tenet_pentarchy } if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 118 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 117 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_greek_as_liturgical_language_trigger = no
+					pam_latin_as_liturgical_language_trigger = no
+				 } } add = 117 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = christianity_religion
+				 } } add = 117 }
+else = { add = 45 } }
+else_if = { limit = { this = tenet:tenet_unrelenting_faith } if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					pam_latin_as_liturgical_language_trigger = yes
+				 } } add = 124 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					has_pam_dlc_trigger = yes
+					pam_greek_as_liturgical_language_trigger = yes
+				 } } add = 115 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					OR = { 
+						rite_has_doctrine = doctrine_heretic_branch_zandik
+						rite_has_tenet = tenet_pastoral_isolation
+					}
+				 } } add = 138 }
+else = { add = 8 } }
+else_if = { limit = { this = tenet:tenet_vows_of_poverty } add = 80 }
+else_if = { limit = { this = tenet:tenet_pastoral_isolation } add = 64 }
+else_if = { limit = { this = tenet:tenet_adaptive } add = 102 }
+else_if = { limit = { this = tenet:tenet_esotericism } if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = judaism_religion
+				 } } add = 51 }
+else = { add = 63 } }
+else_if = { limit = { this = tenet:tenet_legalism } add = 60 }
+else_if = { limit = { this = tenet:tenet_literalism } add = 147 }
+else_if = { limit = { this = tenet:tenet_reincarnation } if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = zoroastrianism_religion
+				 } } add = 26 }
+else = { add = 143 } }
+else_if = { limit = { this = tenet:tenet_religious_legal_pronouncements } if = { limit = { scope:wz07_p.rite = {  faith = faith:quranist  } } add = 120 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = islam_religion
+				 } } add = 21 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = judaism_religion
+				 } } add = 33 }
+else = { add = 148 } }
+else_if = { limit = { this = tenet:tenet_struggle_submission } add = 18 }
+else_if = { limit = { this = tenet:tenet_false_conversion_sanction } if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = islam_religion
+				 } } add = 104 }
+else_if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = judaism_religion
+				 } } add = 4 }
+else = { add = 75 } }
+else_if = { limit = { this = tenet:tenet_tax_nonbelievers } if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = islam_religion
+				 } } add = 42 }
+else = { add = 9 } }
+else_if = { limit = { this = tenet:tenet_asceticism } add = 54 }
+else_if = { limit = { this = tenet:tenet_bhakti } add = 101 }
+else_if = { limit = { this = tenet:tenet_dharmic_pacifism } add = 6 }
+else_if = { limit = { this = tenet:tenet_inner_journey } add = 65 }
+else_if = { limit = { this = tenet:tenet_ritual_hospitality } if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = hinduism_religion
+				 } } add = 31 }
+else = { add = 34 } }
+else_if = { limit = { this = tenet:tenet_adorcism } add = 25 }
+else_if = { limit = { this = tenet:tenet_ancestor_worship } add = 151 }
+else_if = { limit = { this = tenet:tenet_astrology } if = { limit = { scope:wz07_p.rite = { 
+					OR = {
+						rite_religion_tag = islam_religion
+						rite_religion_tag = zoroastrianism_religion
+					}
+				 } } add = 139 }
+else = { add = 140 } }
+else_if = { limit = { this = tenet:tenet_hedonistic } add = 122 }
+else_if = { limit = { this = tenet:tenet_human_sacrifice } add = 72 }
+else_if = { limit = { this = tenet:tenet_mystical_birthright } add = 83 }
+else_if = { limit = { this = tenet:tenet_ritual_celebrations } add = 70 }
+else_if = { limit = { this = tenet:tenet_sacred_childbirth } if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = baltic_religion
+				 } } add = 55 }
+else = { add = 84 } }
+else_if = { limit = { this = tenet:tenet_sanctity_of_nature } add = 88 }
+else_if = { limit = { this = tenet:tenet_sun_worship } add = 105 }
+else_if = { limit = { this = tenet:tenet_warmonger } add = 141 }
+else_if = { limit = { this = tenet:tenet_gruesome_festivals } if = { limit = { scope:wz07_p.rite = {  rite_religion_tag = germanic_religion  } } add = 125 }
+else = { add = 53 } }
+else_if = { limit = { this = tenet:tenet_cthonic_redoubts } if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = north_african_religion
+				 } } add = 39 }
+else = { add = 16 } }
+else_if = { limit = { this = tenet:tenet_household_gods } add = 44 }
+else_if = { limit = { this = tenet:tenet_sinitic_syncretism } add = 37 }
+else_if = { limit = { this = tenet:tenet_eastern_syncretism } add = 13 }
+else_if = { limit = { this = tenet:tenet_unreformed_syncretism } add = 17 }
+else_if = { limit = { this = tenet:tenet_christian_syncretism } add = 41 }
+else_if = { limit = { this = tenet:tenet_islamic_syncretism } add = 132 }
+else_if = { limit = { this = tenet:tenet_jewish_syncretism } add = 135 }
+else_if = { limit = { this = tenet:tenet_exaltation_of_pain } add = 137 }
+else_if = { limit = { this = tenet:tenet_natural_primitivism } add = 145 }
+else_if = { limit = { this = tenet:tenet_pursuit_of_power } add = 144 }
+else_if = { limit = { this = tenet:tenet_ritual_cannibalism } add = 96 }
+else_if = { limit = { this = tenet:tenet_sacred_shadows } add = 89 }
+else_if = { limit = { this = tenet:tenet_polyamory } add = 19 }
+else_if = { limit = { this = tenet:tenet_sacrificial_ceremonies } add = 121 }
+else_if = { limit = { this = tenet:tenet_megaliths } add = 50 }
+else_if = { limit = { this = tenet:tenet_fp3_fedayeen } if = { limit = { scope:wz07_p.rite = { 
+					rite_religion_tag = islam_religion
+				 } } add = 23 }
+else = { add = 90 } }
+else_if = { limit = { this = tenet:tenet_communal_possessions } add = 30 }
+else_if = { limit = { this = tenet:tenet_pure_land } add = 142 }
+else_if = { limit = { this = tenet:tenet_no_mind } add = 116 }
+else_if = { limit = { this = tenet:tenet_mountain_worship } add = 93 }
+else_if = { limit = { this = tenet:tenet_extinction_of_dharma } add = 20 }
+else_if = { limit = { this = tenet:tenet_cranial_trophies } add = 58 }
+else_if = { limit = { this = tenet:tenet_pursuit_of_knowledge } add = 29 }
+else_if = { limit = { this = tenet:tenet_benevolent_governance } add = 74 }
+else_if = { limit = { this = tenet:tenet_filial_piety } add = 123 }
+else_if = { limit = { this = tenet:tenet_harmonious_society } add = 3 }
+else_if = { limit = { this = tenet:tenet_sacred_destruction } add = 81 }
+else_if = { limit = { this = tenet:tenet_preservation } add = 12 }
+else_if = { limit = { this = tenet:tenet_takamin } add = 59 }
+}
+wz07_tenet_order = {
+value = wz07_tenet_name_rank
+if = { limit = { scope:wz07_p = { var:wz07_sort ?= flag:pop } }
+    value = 0
+    scope:wz07_p.faith = { add = "tenet_popularity(prev)" }
+}
+else_if = { limit = { scope:wz07_p = { var:wz07_sort ?= flag:ful } }
+    value = 0
+    scope:wz07_p = { add = "expected_tenet_fulfillment_change(prev)" }
+}
+if = { limit = { scope:wz07_p = { NOT = { has_variable = wz07_desc } } } multiply = -1 }
+}

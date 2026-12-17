@@ -1,0 +1,10 @@
+﻿gui/wzsy_yanxue_manager.gui = wzsy_yanxue_manager_window
+gui/wzsy_rite_picker.gui = wzsy_rite_picker_window
+gui/wzsy_tenet_picker.gui = wzsy_tenet_picker_window
+
+gui/wz12_editor_sides.gui = wz12_tree_window
+gui/wz12_editor_sides.gui = wz12_stance_window
+
+gui/wz12_personal_left.gui = wz12_personal_left_window
+
+gui/wz07_catalogue.gui = wz07_catalogue_left

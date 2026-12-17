@@ -1,0 +1,21 @@
+﻿wz12_replace_personal = {
+    scope = character
+    saved_scopes = { old }
+    is_valid = { exists = scope:old exists = var:wzsy_yanxue_selected_tenet has_personal_tenet = scope:old NOT = { has_personal_tenet = var:wzsy_yanxue_selected_tenet } }
+    effect = {
+        if = {
+            limit = { exists = scope:old exists = var:wzsy_yanxue_selected_tenet has_personal_tenet = scope:old NOT = { has_personal_tenet = var:wzsy_yanxue_selected_tenet } }
+            remove_personal_tenet = scope:old
+            set_personal_tenet = var:wzsy_yanxue_selected_tenet
+            if = {
+                limit = { has_personal_tenet = var:wzsy_yanxue_selected_tenet }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_personal_set }
+            }
+            else = {
+                set_personal_tenet = scope:old
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed }
+            }
+            wzsy_yanxue_build_personal_tenets_effect = yes
+        }
+    }
+}

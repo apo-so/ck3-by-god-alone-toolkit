@@ -1,0 +1,35 @@
+{
+  "archives": {
+    "gameplay_sha256": "c6192755a6b6654c645029d4511d62500ad8094ca82068411b7df7d3bb8b7b8e",
+    "row_border_sha256": "93fe7c792370a3f39e1f45bbe553bbc94d3ed365b1419cbf972fade69b392c67",
+    "release_sha256": "dd995d37ef6bf494945debdd5653781957f8b1756cfeee5a92bc954623cc96b3"
+  },
+  "member_count": 53,
+  "changed_files": [
+    {
+      "path": "wzsy_yanxue/gui/00_wz14_personal.gui",
+      "gameplay_sha256": "6b182742eda1316df3b5feedd037743589b08bf0e9b535c6443d41aed98a42e9",
+      "row_border_sha256": "ee823603cf6815285042cd37b47a3d2f227cf1ac9479bb09acdab0034c94b542",
+      "release_sha256": "ee823603cf6815285042cd37b47a3d2f227cf1ac9479bb09acdab0034c94b542"
+    },
+    {
+      "path": "wzsy_yanxue/localization/simp_chinese/wz14_personal_l_simp_chinese.yml",
+      "gameplay_sha256": "b2ba1dca99fb149813aa58c1fff330c5c846e0373387fa1fa23e711c86e94be1",
+      "row_border_sha256": "b2ba1dca99fb149813aa58c1fff330c5c846e0373387fa1fa23e711c86e94be1",
+      "release_sha256": "2d0b994729e521c1cc1a5e0da3b45177a035cb5e6e4ae3bb00d3112ba6909564"
+    },
+    {
+      "path": "wzsy_yanxue/localization/simp_chinese/wzsy_yanxue_l_simp_chinese.yml",
+      "gameplay_sha256": "5b1680d99c73fb506e65dbf480fccae0ecfef959866d4601c5747ac769929e7a",
+      "row_border_sha256": "5b1680d99c73fb506e65dbf480fccae0ecfef959866d4601c5747ac769929e7a",
+      "release_sha256": "1865440a221ffacc37bead254a4f5af800d361f4b039e0e8b7589eb950cc0aff"
+    }
+  ],
+  "changed_localization_keys": [
+    "wz14_info_t1",
+    "wzsy_yanxue_result_converted",
+    "wzsy_yanxue_open_manager_decision_desc",
+    "wzsy_yanxue_open_manager_decision_tooltip",
+    "wzsy_yanxue_choose_target_rite_interaction_desc"
+  ]
+}

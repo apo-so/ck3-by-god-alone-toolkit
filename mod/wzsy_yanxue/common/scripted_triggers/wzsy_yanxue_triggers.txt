@@ -1,0 +1,34 @@
+﻿wzsy_yanxue_target_valid_trigger = {
+    exists = var:wzsy_yanxue_selected_character
+    var:wzsy_yanxue_selected_character = { is_alive = yes }
+}
+wzsy_yanxue_target_current_trigger = {
+    wzsy_yanxue_target_valid_trigger = yes
+    exists = var:wzsy_yanxue_selected_rite
+    var:wzsy_yanxue_selected_character.rite = var:wzsy_yanxue_selected_rite
+}
+wzsy_yanxue_edit_current_trigger = {
+    wzsy_yanxue_target_current_trigger = yes
+    exists = var:wzsy_yanxue_edit_character
+    exists = var:wzsy_yanxue_edit_rite
+    var:wzsy_yanxue_selected_character = var:wzsy_yanxue_edit_character
+    var:wzsy_yanxue_selected_character.rite = var:wzsy_yanxue_edit_rite
+
+    exists = var:wzsy_yanxue_edit_faith
+    var:wzsy_yanxue_edit_rite.faith = var:wzsy_yanxue_edit_faith
+}
+
+# Snapshot is a tool-owned set bound to one character and one rite.
+wzsy_yanxue_snapshot_current_trigger = {
+    wzsy_yanxue_edit_current_trigger = yes
+    has_variable = wzsy_yanxue_has_snapshot
+    exists = var:wzsy_yanxue_snapshot_rite
+    exists = var:wzsy_yanxue_snapshot_character
+    var:wzsy_yanxue_snapshot_rite = var:wzsy_yanxue_edit_rite
+    var:wzsy_yanxue_snapshot_character = var:wzsy_yanxue_edit_character
+}
+wzsy_yanxue_snapshot_member_trigger = {
+    wzsy_yanxue_snapshot_current_trigger = yes
+    exists = scope:tenet
+    any_in_list = { variable = wzsy_yanxue_tenet_snapshot this = scope:tenet }
+}

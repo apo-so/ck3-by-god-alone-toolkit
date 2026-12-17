@@ -1,0 +1,326 @@
+﻿wz13_push_effect = {
+remove_variable = wz13_history_4_wz12_query_tenet
+if = { limit = { has_variable = wz13_history_3_wz12_query_tenet } set_variable = { name = wz13_history_4_wz12_query_tenet value = var:wz13_history_3_wz12_query_tenet }
+}
+remove_variable = wz13_history_4_wz12_query_doctrine
+if = { limit = { has_variable = wz13_history_3_wz12_query_doctrine } set_variable = { name = wz13_history_4_wz12_query_doctrine value = var:wz13_history_3_wz12_query_doctrine }
+}
+remove_variable = wz13_history_4_wz12_read_rite
+if = { limit = { has_variable = wz13_history_3_wz12_read_rite } set_variable = { name = wz13_history_4_wz12_read_rite value = var:wz13_history_3_wz12_read_rite }
+}
+remove_variable = wz13_history_4_wz12_query
+if = { limit = { has_variable = wz13_history_3_wz12_query } set_variable = { name = wz13_history_4_wz12_query value = var:wz13_history_3_wz12_query }
+}
+remove_variable = wz13_history_4_wz12_return
+if = { limit = { has_variable = wz13_history_3_wz12_return } set_variable = { name = wz13_history_4_wz12_return value = var:wz13_history_3_wz12_return }
+}
+remove_variable = wz13_history_4_wzsy_yanxue_knowledge_page
+if = { limit = { has_variable = wz13_history_3_wzsy_yanxue_knowledge_page } set_variable = { name = wz13_history_4_wzsy_yanxue_knowledge_page value = var:wz13_history_3_wzsy_yanxue_knowledge_page }
+}
+remove_variable = wz13_history_4_wzsy_yanxue_page
+if = { limit = { has_variable = wz13_history_3_wzsy_yanxue_page } set_variable = { name = wz13_history_4_wzsy_yanxue_page value = var:wz13_history_3_wzsy_yanxue_page }
+}
+remove_variable = wz13_history_4_wz13_compare
+if = { limit = { has_variable = wz13_history_3_wz13_compare } set_variable = { name = wz13_history_4_wz13_compare value = var:wz13_history_3_wz13_compare }
+}
+remove_variable = wz13_history_4_wz07_only_unknown
+if = { limit = { has_variable = wz13_history_3_wz07_only_unknown } set_variable = { name = wz13_history_4_wz07_only_unknown value = var:wz13_history_3_wz07_only_unknown }
+}
+remove_variable = wz13_history_4_wz9_show_followers
+if = { limit = { has_variable = wz13_history_3_wz9_show_followers } set_variable = { name = wz13_history_4_wz9_show_followers value = var:wz13_history_3_wz9_show_followers }
+}
+remove_variable = wz13_history_4_wz12_tree
+if = { limit = { has_variable = wz13_history_3_wz12_tree } set_variable = { name = wz13_history_4_wz12_tree value = var:wz13_history_3_wz12_tree }
+}
+remove_variable = wz13_history_4_wz07_tree_page
+if = { limit = { has_variable = wz13_history_3_wz07_tree_page } set_variable = { name = wz13_history_4_wz07_tree_page value = var:wz13_history_3_wz07_tree_page }
+}
+remove_variable = wz13_history_4_wz13_hold_rite
+if = { limit = { has_variable = wz13_history_3_wz13_hold_rite } set_variable = { name = wz13_history_4_wz13_hold_rite value = var:wz13_history_3_wz13_hold_rite }
+}
+remove_variable = wz13_history_4_wz13_mark
+if = { limit = { has_variable = wz13_history_3_wz13_mark } set_variable = { name = wz13_history_4_wz13_mark value = var:wz13_history_3_wz13_mark }
+}
+remove_variable = wz13_history_3_wz12_query_tenet
+if = { limit = { has_variable = wz13_history_2_wz12_query_tenet } set_variable = { name = wz13_history_3_wz12_query_tenet value = var:wz13_history_2_wz12_query_tenet }
+}
+remove_variable = wz13_history_3_wz12_query_doctrine
+if = { limit = { has_variable = wz13_history_2_wz12_query_doctrine } set_variable = { name = wz13_history_3_wz12_query_doctrine value = var:wz13_history_2_wz12_query_doctrine }
+}
+remove_variable = wz13_history_3_wz12_read_rite
+if = { limit = { has_variable = wz13_history_2_wz12_read_rite } set_variable = { name = wz13_history_3_wz12_read_rite value = var:wz13_history_2_wz12_read_rite }
+}
+remove_variable = wz13_history_3_wz12_query
+if = { limit = { has_variable = wz13_history_2_wz12_query } set_variable = { name = wz13_history_3_wz12_query value = var:wz13_history_2_wz12_query }
+}
+remove_variable = wz13_history_3_wz12_return
+if = { limit = { has_variable = wz13_history_2_wz12_return } set_variable = { name = wz13_history_3_wz12_return value = var:wz13_history_2_wz12_return }
+}
+remove_variable = wz13_history_3_wzsy_yanxue_knowledge_page
+if = { limit = { has_variable = wz13_history_2_wzsy_yanxue_knowledge_page } set_variable = { name = wz13_history_3_wzsy_yanxue_knowledge_page value = var:wz13_history_2_wzsy_yanxue_knowledge_page }
+}
+remove_variable = wz13_history_3_wzsy_yanxue_page
+if = { limit = { has_variable = wz13_history_2_wzsy_yanxue_page } set_variable = { name = wz13_history_3_wzsy_yanxue_page value = var:wz13_history_2_wzsy_yanxue_page }
+}
+remove_variable = wz13_history_3_wz13_compare
+if = { limit = { has_variable = wz13_history_2_wz13_compare } set_variable = { name = wz13_history_3_wz13_compare value = var:wz13_history_2_wz13_compare }
+}
+remove_variable = wz13_history_3_wz07_only_unknown
+if = { limit = { has_variable = wz13_history_2_wz07_only_unknown } set_variable = { name = wz13_history_3_wz07_only_unknown value = var:wz13_history_2_wz07_only_unknown }
+}
+remove_variable = wz13_history_3_wz9_show_followers
+if = { limit = { has_variable = wz13_history_2_wz9_show_followers } set_variable = { name = wz13_history_3_wz9_show_followers value = var:wz13_history_2_wz9_show_followers }
+}
+remove_variable = wz13_history_3_wz12_tree
+if = { limit = { has_variable = wz13_history_2_wz12_tree } set_variable = { name = wz13_history_3_wz12_tree value = var:wz13_history_2_wz12_tree }
+}
+remove_variable = wz13_history_3_wz07_tree_page
+if = { limit = { has_variable = wz13_history_2_wz07_tree_page } set_variable = { name = wz13_history_3_wz07_tree_page value = var:wz13_history_2_wz07_tree_page }
+}
+remove_variable = wz13_history_3_wz13_hold_rite
+if = { limit = { has_variable = wz13_history_2_wz13_hold_rite } set_variable = { name = wz13_history_3_wz13_hold_rite value = var:wz13_history_2_wz13_hold_rite }
+}
+remove_variable = wz13_history_3_wz13_mark
+if = { limit = { has_variable = wz13_history_2_wz13_mark } set_variable = { name = wz13_history_3_wz13_mark value = var:wz13_history_2_wz13_mark }
+}
+remove_variable = wz13_history_2_wz12_query_tenet
+if = { limit = { has_variable = wz13_history_1_wz12_query_tenet } set_variable = { name = wz13_history_2_wz12_query_tenet value = var:wz13_history_1_wz12_query_tenet }
+}
+remove_variable = wz13_history_2_wz12_query_doctrine
+if = { limit = { has_variable = wz13_history_1_wz12_query_doctrine } set_variable = { name = wz13_history_2_wz12_query_doctrine value = var:wz13_history_1_wz12_query_doctrine }
+}
+remove_variable = wz13_history_2_wz12_read_rite
+if = { limit = { has_variable = wz13_history_1_wz12_read_rite } set_variable = { name = wz13_history_2_wz12_read_rite value = var:wz13_history_1_wz12_read_rite }
+}
+remove_variable = wz13_history_2_wz12_query
+if = { limit = { has_variable = wz13_history_1_wz12_query } set_variable = { name = wz13_history_2_wz12_query value = var:wz13_history_1_wz12_query }
+}
+remove_variable = wz13_history_2_wz12_return
+if = { limit = { has_variable = wz13_history_1_wz12_return } set_variable = { name = wz13_history_2_wz12_return value = var:wz13_history_1_wz12_return }
+}
+remove_variable = wz13_history_2_wzsy_yanxue_knowledge_page
+if = { limit = { has_variable = wz13_history_1_wzsy_yanxue_knowledge_page } set_variable = { name = wz13_history_2_wzsy_yanxue_knowledge_page value = var:wz13_history_1_wzsy_yanxue_knowledge_page }
+}
+remove_variable = wz13_history_2_wzsy_yanxue_page
+if = { limit = { has_variable = wz13_history_1_wzsy_yanxue_page } set_variable = { name = wz13_history_2_wzsy_yanxue_page value = var:wz13_history_1_wzsy_yanxue_page }
+}
+remove_variable = wz13_history_2_wz13_compare
+if = { limit = { has_variable = wz13_history_1_wz13_compare } set_variable = { name = wz13_history_2_wz13_compare value = var:wz13_history_1_wz13_compare }
+}
+remove_variable = wz13_history_2_wz07_only_unknown
+if = { limit = { has_variable = wz13_history_1_wz07_only_unknown } set_variable = { name = wz13_history_2_wz07_only_unknown value = var:wz13_history_1_wz07_only_unknown }
+}
+remove_variable = wz13_history_2_wz9_show_followers
+if = { limit = { has_variable = wz13_history_1_wz9_show_followers } set_variable = { name = wz13_history_2_wz9_show_followers value = var:wz13_history_1_wz9_show_followers }
+}
+remove_variable = wz13_history_2_wz12_tree
+if = { limit = { has_variable = wz13_history_1_wz12_tree } set_variable = { name = wz13_history_2_wz12_tree value = var:wz13_history_1_wz12_tree }
+}
+remove_variable = wz13_history_2_wz07_tree_page
+if = { limit = { has_variable = wz13_history_1_wz07_tree_page } set_variable = { name = wz13_history_2_wz07_tree_page value = var:wz13_history_1_wz07_tree_page }
+}
+remove_variable = wz13_history_2_wz13_hold_rite
+if = { limit = { has_variable = wz13_history_1_wz13_hold_rite } set_variable = { name = wz13_history_2_wz13_hold_rite value = var:wz13_history_1_wz13_hold_rite }
+}
+remove_variable = wz13_history_2_wz13_mark
+if = { limit = { has_variable = wz13_history_1_wz13_mark } set_variable = { name = wz13_history_2_wz13_mark value = var:wz13_history_1_wz13_mark }
+}
+remove_variable = wz13_history_1_wz12_query_tenet
+if = { limit = { has_variable = wz12_query_tenet } set_variable = { name = wz13_history_1_wz12_query_tenet value = var:wz12_query_tenet }
+}
+remove_variable = wz13_history_1_wz12_query_doctrine
+if = { limit = { has_variable = wz12_query_doctrine } set_variable = { name = wz13_history_1_wz12_query_doctrine value = var:wz12_query_doctrine }
+}
+remove_variable = wz13_history_1_wz12_read_rite
+if = { limit = { has_variable = wz12_read_rite } set_variable = { name = wz13_history_1_wz12_read_rite value = var:wz12_read_rite }
+}
+remove_variable = wz13_history_1_wz12_query
+if = { limit = { has_variable = wz12_query } set_variable = { name = wz13_history_1_wz12_query value = var:wz12_query }
+}
+remove_variable = wz13_history_1_wz12_return
+if = { limit = { has_variable = wz12_return } set_variable = { name = wz13_history_1_wz12_return value = var:wz12_return }
+}
+remove_variable = wz13_history_1_wzsy_yanxue_knowledge_page
+if = { limit = { has_variable = wzsy_yanxue_knowledge_page } set_variable = { name = wz13_history_1_wzsy_yanxue_knowledge_page value = var:wzsy_yanxue_knowledge_page }
+}
+remove_variable = wz13_history_1_wzsy_yanxue_page
+if = { limit = { has_variable = wzsy_yanxue_page } set_variable = { name = wz13_history_1_wzsy_yanxue_page value = var:wzsy_yanxue_page }
+}
+remove_variable = wz13_history_1_wz13_compare
+if = { limit = { has_variable = wz13_compare } set_variable = { name = wz13_history_1_wz13_compare value = var:wz13_compare }
+}
+remove_variable = wz13_history_1_wz07_only_unknown
+if = { limit = { has_variable = wz07_only_unknown } set_variable = { name = wz13_history_1_wz07_only_unknown value = var:wz07_only_unknown }
+}
+remove_variable = wz13_history_1_wz9_show_followers
+if = { limit = { has_variable = wz9_show_followers } set_variable = { name = wz13_history_1_wz9_show_followers value = var:wz9_show_followers }
+}
+remove_variable = wz13_history_1_wz12_tree
+if = { limit = { has_variable = wz12_tree } set_variable = { name = wz13_history_1_wz12_tree value = var:wz12_tree }
+}
+remove_variable = wz13_history_1_wz07_tree_page
+if = { limit = { has_variable = wz07_tree_page } set_variable = { name = wz13_history_1_wz07_tree_page value = var:wz07_tree_page }
+}
+remove_variable = wz13_history_1_wz13_hold_rite
+if = { limit = { has_variable = wz13_hold_rite } set_variable = { name = wz13_history_1_wz13_hold_rite value = var:wz13_hold_rite }
+}
+remove_variable = wz13_history_1_wz13_mark
+if = { limit = { has_variable = wz13_mark } set_variable = { name = wz13_history_1_wz13_mark value = var:wz13_mark }
+}
+
+}
+
+wz13_reset_effect = {
+wz14_reset_effect = yes
+remove_localized_text = wz07_query
+remove_localized_text = wz14_q_tree
+remove_localized_text = wz14_q_choices
+remove_localized_text = wz14_q_reverse
+remove_variable = wz13_history_1_wz12_query_tenet
+remove_variable = wz13_history_1_wz12_query_doctrine
+remove_variable = wz13_history_1_wz12_read_rite
+remove_variable = wz13_history_1_wz12_query
+remove_variable = wz13_history_1_wz12_return
+remove_variable = wz13_history_1_wzsy_yanxue_knowledge_page
+remove_variable = wz13_history_1_wzsy_yanxue_page
+remove_variable = wz13_history_1_wz13_compare
+remove_variable = wz13_history_1_wz07_only_unknown
+remove_variable = wz13_history_1_wz9_show_followers
+remove_variable = wz13_history_1_wz12_tree
+remove_variable = wz13_history_1_wz07_tree_page
+remove_variable = wz13_history_1_wz13_hold_rite
+remove_variable = wz13_history_1_wz13_mark
+remove_variable = wz13_history_2_wz12_query_tenet
+remove_variable = wz13_history_2_wz12_query_doctrine
+remove_variable = wz13_history_2_wz12_read_rite
+remove_variable = wz13_history_2_wz12_query
+remove_variable = wz13_history_2_wz12_return
+remove_variable = wz13_history_2_wzsy_yanxue_knowledge_page
+remove_variable = wz13_history_2_wzsy_yanxue_page
+remove_variable = wz13_history_2_wz13_compare
+remove_variable = wz13_history_2_wz07_only_unknown
+remove_variable = wz13_history_2_wz9_show_followers
+remove_variable = wz13_history_2_wz12_tree
+remove_variable = wz13_history_2_wz07_tree_page
+remove_variable = wz13_history_2_wz13_hold_rite
+remove_variable = wz13_history_2_wz13_mark
+remove_variable = wz13_history_3_wz12_query_tenet
+remove_variable = wz13_history_3_wz12_query_doctrine
+remove_variable = wz13_history_3_wz12_read_rite
+remove_variable = wz13_history_3_wz12_query
+remove_variable = wz13_history_3_wz12_return
+remove_variable = wz13_history_3_wzsy_yanxue_knowledge_page
+remove_variable = wz13_history_3_wzsy_yanxue_page
+remove_variable = wz13_history_3_wz13_compare
+remove_variable = wz13_history_3_wz07_only_unknown
+remove_variable = wz13_history_3_wz9_show_followers
+remove_variable = wz13_history_3_wz12_tree
+remove_variable = wz13_history_3_wz07_tree_page
+remove_variable = wz13_history_3_wz13_hold_rite
+remove_variable = wz13_history_3_wz13_mark
+remove_variable = wz13_history_4_wz12_query_tenet
+remove_variable = wz13_history_4_wz12_query_doctrine
+remove_variable = wz13_history_4_wz12_read_rite
+remove_variable = wz13_history_4_wz12_query
+remove_variable = wz13_history_4_wz12_return
+remove_variable = wz13_history_4_wzsy_yanxue_knowledge_page
+remove_variable = wz13_history_4_wzsy_yanxue_page
+remove_variable = wz13_history_4_wz13_compare
+remove_variable = wz13_history_4_wz07_only_unknown
+remove_variable = wz13_history_4_wz9_show_followers
+remove_variable = wz13_history_4_wz12_tree
+remove_variable = wz13_history_4_wz07_tree_page
+remove_variable = wz13_history_4_wz13_hold_rite
+remove_variable = wz13_history_4_wz13_mark
+remove_variable = wz13_teacher_1
+remove_variable = wz13_teacher_2
+remove_variable = wz13_teacher_3
+remove_variable = wz13_compare
+remove_variable = wz13_hold_rite
+remove_variable = wz13_mark
+remove_variable = wz07_only_unknown
+remove_variable = wz12_return
+remove_variable = wz9_show_followers
+remove_variable = wz13_old_slot
+remove_variable = wz13_new_slot
+remove_variable = wz13_known
+remove_variable = wz13_unknown
+
+}
+
+wz13_stances_effect = {
+clear_variable_list = wz12_queryset_faiths
+if = { limit = { exists = var:wz12_query_tenet }
+ save_temporary_scope_as = wz13_p
+ every_religion_global = { every_faith = {
+  save_temporary_scope_as = wz13_f
+  scope:wz13_p = { add_to_variable_list = { name = wz12_queryset_faiths target = scope:wz13_f } }
+ } }
+}
+}
+
+wz13_teachers_effect = {
+remove_variable = wz13_teacher_1
+remove_variable = wz13_teacher_2
+remove_variable = wz13_teacher_3
+if = { limit = { exists = var:wz12_read_rite var:wz12_read_rite.faith != faith study_faith_has_anything_to_learn_trigger = { RITE = root.var:wz12_read_rite } }
+ save_scope_as = wzsy_yanxue_study_student
+ var:wz12_read_rite = { save_scope_as = wzsy_yanxue_study_rite }
+ wzsy_yanxue_build_study_choices_effect = yes
+if = { limit = { exists = scope:wzsy_yanxue_study_teacher_1 } set_variable = { name = wz13_teacher_1 value = scope:wzsy_yanxue_study_teacher_1 }
+}
+if = { limit = { exists = scope:wzsy_yanxue_study_teacher_2 } set_variable = { name = wz13_teacher_2 value = scope:wzsy_yanxue_study_teacher_2 }
+}
+if = { limit = { exists = scope:wzsy_yanxue_study_teacher_3 } set_variable = { name = wz13_teacher_3 value = scope:wzsy_yanxue_study_teacher_3 }
+}
+}
+}
+
+wz13_apply_swap_effect = {
+    wzsy_personal_apply_swap_scoped_effect = { PAGE_STRESS_GUARD = no }
+}
+
+# Only the compact personal page passes yes; the old page keeps its original stress.
+wzsy_personal_apply_swap_scoped_effect = {
+
+        if = {
+            limit = { exists = var:wz13_old_slot exists = var:wz13_new_slot has_personal_tenet = var:wz13_old_slot NOT = { has_personal_tenet = var:wz13_new_slot } }
+            if = {
+                limit = { always = $PAGE_STRESS_GUARD$ }
+                add_character_modifier = wzsy_wz14_personal_submit_stress_guard_modifier
+                remove_personal_tenet = var:wz13_old_slot
+                remove_character_modifier = wzsy_wz14_personal_submit_stress_guard_modifier
+            }
+            else = { remove_personal_tenet = var:wz13_old_slot }
+            wzsy_personal_set_tenet_scoped_effect = { TENET = var:wz13_new_slot PAGE_STRESS_GUARD = $PAGE_STRESS_GUARD$ }
+            if = {
+                limit = { has_personal_tenet = var:wz13_new_slot }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_personal_set }
+            }
+            else = {
+                wzsy_personal_set_tenet_scoped_effect = { TENET = var:wz13_old_slot PAGE_STRESS_GUARD = $PAGE_STRESS_GUARD$ }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed }
+            }
+            wzsy_yanxue_build_personal_tenets_effect = yes
+        }
+    
+remove_variable = wz13_old_slot
+remove_variable = wz13_new_slot
+
+}
+
+# The native gain callback has one direct add_stress case: Religious Law grants Scholar.
+# Temporary gain protection is only for that case. Wider gain and loss effects stay native.
+wzsy_personal_set_tenet_scoped_effect = {
+    if = {
+        limit = {
+            always = $PAGE_STRESS_GUARD$
+            $TENET$ ?= tenet:tenet_religious_legal_pronouncements
+            NOT = { has_trait = lifestyle_scholar }
+        }
+        add_character_modifier = wzsy_wz14_personal_submit_stress_guard_modifier
+        set_personal_tenet = $TENET$
+        remove_character_modifier = wzsy_wz14_personal_submit_stress_guard_modifier
+    }
+    else = { set_personal_tenet = $TENET$ }
+}

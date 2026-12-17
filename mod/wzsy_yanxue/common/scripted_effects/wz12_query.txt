@@ -1,0 +1,44 @@
+﻿wz12_collect_rites_effect = {
+clear_variable_list = wz12_results
+save_temporary_scope_as = wz12_p
+if = { limit = { var:wz12_query = flag:source }
+    if = { limit = {
+        OR = { AND = { exists = var:wz12_query_tenet NOT = { knows_tenet = var:wz12_query_tenet } }
+               AND = { exists = var:wz12_query_doctrine NOT = { knows_doctrine = var:wz12_query_doctrine } var:wz12_query_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } }
+    }
+    every_living_character = {
+        limit = { exists = rite faith != scope:wz12_p.faith in_diplomatic_range = scope:wz12_p
+            rite = { OR = {
+    AND = { exists = scope:wz12_p.var:wz12_query_tenet rite_has_tenet = scope:wz12_p.var:wz12_query_tenet }
+    AND = { exists = scope:wz12_p.var:wz12_query_doctrine rite_has_doctrine = scope:wz12_p.var:wz12_query_doctrine }
+} }
+            scope:wz12_p = { is_character_interaction_valid = { interaction = study_faith_interaction recipient = prev } }
+        }
+        save_temporary_scope_as = wz12_teacher
+        scope:wz12_p = { if = { limit = { NOT = { any_in_list = { variable = wz12_results this = scope:wz12_teacher.rite } } } add_to_variable_list = { name = wz12_results target = scope:wz12_teacher.rite } } }
+    }
+    }
+}
+else = {
+    every_religion_global = { every_faith = {
+        every_faith_rite = {
+            limit = { OR = { scope:wz12_p = { var:wz12_query = flag:all } OR = {
+    AND = { exists = scope:wz12_p.var:wz12_query_tenet rite_has_tenet = scope:wz12_p.var:wz12_query_tenet }
+    AND = { exists = scope:wz12_p.var:wz12_query_doctrine rite_has_doctrine = scope:wz12_p.var:wz12_query_doctrine }
+} } }
+            save_temporary_scope_as = wz12_r
+            scope:wz12_p = { add_to_variable_list = { name = wz12_results target = scope:wz12_r } }
+        }
+    } }
+}
+clear_variable_list = wz07_result_faiths
+every_in_list = {
+    variable = wz12_results
+    save_temporary_scope_as = wz07_group_rite
+    scope:wz12_p = {
+        if = { limit = { NOT = { any_in_list = { variable = wz07_result_faiths this = scope:wz07_group_rite.faith } } }
+            add_to_variable_list = { name = wz07_result_faiths target = scope:wz07_group_rite.faith }
+        }
+    }
+}
+}

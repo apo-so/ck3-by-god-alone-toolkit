@@ -1,0 +1,7 @@
+﻿# Opt-in only around the compact personal-tenet page's synchronous native call.
+# This is prospective stress-gain mitigation, not stress repayment or a time buff.
+wzsy_wz14_personal_submit_stress_guard_modifier = {
+    icon = stress_mixed
+    stacking = no
+    stress_gain_mult = -1.0
+}

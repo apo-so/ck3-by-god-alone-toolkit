@@ -1,0 +1,404 @@
+﻿wz14_base_order = {
+value = 0
+if = {
+limit = { this = tenet:tenet_peace_of_god }
+add = 97
+}
+else_if = {
+limit = { this = tenet:tenet_dulia }
+add = 96
+}
+else_if = {
+limit = { this = tenet:tenet_transubstantiation }
+add = 95
+}
+else_if = {
+limit = { this = tenet:tenet_ora_et_labora }
+add = 94
+}
+else_if = {
+limit = { this = tenet:tenet_hyperdulia }
+add = 93
+}
+else_if = {
+limit = { this = tenet:tenet_simony }
+add = 92
+}
+else_if = {
+limit = { this = tenet:tenet_monophysitism }
+add = 91
+}
+else_if = {
+limit = { this = tenet:tenet_acts_of_apostles }
+add = 90
+}
+else_if = {
+limit = { this = tenet:tenet_purgatory }
+add = 89
+}
+else_if = {
+limit = { this = tenet:tenet_be_fruitful_and_multiply }
+add = 88
+}
+else_if = {
+limit = { this = tenet:tenet_apostolic_succession }
+add = 87
+}
+else_if = {
+limit = { this = tenet:tenet_confession }
+add = 86
+}
+else_if = {
+limit = { this = tenet:tenet_original_sin }
+add = 85
+}
+else_if = {
+limit = { this = tenet:tenet_celestial_hierarchy }
+add = 84
+}
+else_if = {
+limit = { this = tenet:tenet_miles_christi }
+add = 83
+}
+else_if = {
+limit = { this = tenet:tenet_philanthropia }
+add = 82
+}
+else_if = {
+limit = { this = tenet:tenet_scholasticism }
+add = 81
+}
+else_if = {
+limit = { this = tenet:tenet_adoptionism }
+add = 80
+}
+else_if = {
+limit = { this = tenet:tenet_love_thy_neighbour }
+add = 79
+}
+else_if = {
+limit = { this = tenet:tenet_divine_liturgy }
+add = 78
+}
+else_if = {
+limit = { this = tenet:tenet_miaphysitism }
+add = 77
+}
+else_if = {
+limit = { this = tenet:tenet_hesychasm }
+add = 76
+}
+else_if = {
+limit = { this = tenet:tenet_anachoresis }
+add = 75
+}
+else_if = {
+limit = { this = tenet:tenet_mortification_of_the_flesh }
+add = 74
+}
+else_if = {
+limit = { this = tenet:tenet_holy_myron }
+add = 73
+}
+else_if = {
+limit = { this = tenet:tenet_khachkar }
+add = 72
+}
+else_if = {
+limit = { this = tenet:tenet_aniconism }
+add = 71
+}
+else_if = {
+limit = { this = tenet:tenet_alexandrian_catechism }
+add = 70
+}
+else_if = {
+limit = { this = tenet:tenet_armed_pilgrimages }
+add = 69
+}
+else_if = {
+limit = { this = tenet:tenet_carnal_exaltation }
+add = 68
+}
+else_if = {
+limit = { this = tenet:tenet_communal_identity }
+add = 67
+}
+else_if = {
+limit = { this = tenet:tenet_communion }
+add = 66
+}
+else_if = {
+limit = { this = tenet:tenet_consolamentum }
+add = 65
+}
+else_if = {
+limit = { this = tenet:tenet_divine_marriage }
+add = 64
+}
+else_if = {
+limit = { this = tenet:tenet_gnosticism }
+add = 63
+}
+else_if = {
+limit = { this = tenet:tenet_mendicant_preachers }
+add = 62
+}
+else_if = {
+limit = { this = tenet:tenet_pacifism }
+add = 61
+}
+else_if = {
+limit = { this = tenet:tenet_pentarchy }
+add = 60
+}
+else_if = {
+limit = { this = tenet:tenet_unrelenting_faith }
+add = 59
+}
+else_if = {
+limit = { this = tenet:tenet_vows_of_poverty }
+add = 58
+}
+else_if = {
+limit = { this = tenet:tenet_pastoral_isolation }
+add = 57
+}
+else_if = {
+limit = { this = tenet:tenet_adaptive }
+add = 56
+}
+else_if = {
+limit = { this = tenet:tenet_esotericism }
+add = 55
+}
+else_if = {
+limit = { this = tenet:tenet_legalism }
+add = 54
+}
+else_if = {
+limit = { this = tenet:tenet_literalism }
+add = 53
+}
+else_if = {
+limit = { this = tenet:tenet_reincarnation }
+add = 52
+}
+else_if = {
+limit = { this = tenet:tenet_religious_legal_pronouncements }
+add = 51
+}
+else_if = {
+limit = { this = tenet:tenet_struggle_submission }
+add = 50
+}
+else_if = {
+limit = { this = tenet:tenet_false_conversion_sanction }
+add = 49
+}
+else_if = {
+limit = { this = tenet:tenet_tax_nonbelievers }
+add = 48
+}
+else_if = {
+limit = { this = tenet:tenet_asceticism }
+add = 47
+}
+else_if = {
+limit = { this = tenet:tenet_bhakti }
+add = 46
+}
+else_if = {
+limit = { this = tenet:tenet_dharmic_pacifism }
+add = 45
+}
+else_if = {
+limit = { this = tenet:tenet_inner_journey }
+add = 44
+}
+else_if = {
+limit = { this = tenet:tenet_ritual_hospitality }
+add = 43
+}
+else_if = {
+limit = { this = tenet:tenet_adorcism }
+add = 42
+}
+else_if = {
+limit = { this = tenet:tenet_ancestor_worship }
+add = 41
+}
+else_if = {
+limit = { this = tenet:tenet_astrology }
+add = 40
+}
+else_if = {
+limit = { this = tenet:tenet_hedonistic }
+add = 39
+}
+else_if = {
+limit = { this = tenet:tenet_human_sacrifice }
+add = 38
+}
+else_if = {
+limit = { this = tenet:tenet_mystical_birthright }
+add = 37
+}
+else_if = {
+limit = { this = tenet:tenet_ritual_celebrations }
+add = 36
+}
+else_if = {
+limit = { this = tenet:tenet_sacred_childbirth }
+add = 35
+}
+else_if = {
+limit = { this = tenet:tenet_sanctity_of_nature }
+add = 34
+}
+else_if = {
+limit = { this = tenet:tenet_sun_worship }
+add = 33
+}
+else_if = {
+limit = { this = tenet:tenet_warmonger }
+add = 32
+}
+else_if = {
+limit = { this = tenet:tenet_gruesome_festivals }
+add = 31
+}
+else_if = {
+limit = { this = tenet:tenet_cthonic_redoubts }
+add = 30
+}
+else_if = {
+limit = { this = tenet:tenet_household_gods }
+add = 29
+}
+else_if = {
+limit = { this = tenet:tenet_sinitic_syncretism }
+add = 28
+}
+else_if = {
+limit = { this = tenet:tenet_eastern_syncretism }
+add = 27
+}
+else_if = {
+limit = { this = tenet:tenet_unreformed_syncretism }
+add = 26
+}
+else_if = {
+limit = { this = tenet:tenet_christian_syncretism }
+add = 25
+}
+else_if = {
+limit = { this = tenet:tenet_islamic_syncretism }
+add = 24
+}
+else_if = {
+limit = { this = tenet:tenet_jewish_syncretism }
+add = 23
+}
+else_if = {
+limit = { this = tenet:tenet_exaltation_of_pain }
+add = 22
+}
+else_if = {
+limit = { this = tenet:tenet_natural_primitivism }
+add = 21
+}
+else_if = {
+limit = { this = tenet:tenet_pursuit_of_power }
+add = 20
+}
+else_if = {
+limit = { this = tenet:tenet_ritual_cannibalism }
+add = 19
+}
+else_if = {
+limit = { this = tenet:tenet_sacred_shadows }
+add = 18
+}
+else_if = {
+limit = { this = tenet:tenet_polyamory }
+add = 17
+}
+else_if = {
+limit = { this = tenet:tenet_sacrificial_ceremonies }
+add = 16
+}
+else_if = {
+limit = { this = tenet:tenet_megaliths }
+add = 15
+}
+else_if = {
+limit = { this = tenet:tenet_fp3_fedayeen }
+add = 14
+}
+else_if = {
+limit = { this = tenet:tenet_communal_possessions }
+add = 13
+}
+else_if = {
+limit = { this = tenet:tenet_pure_land }
+add = 12
+}
+else_if = {
+limit = { this = tenet:tenet_no_mind }
+add = 11
+}
+else_if = {
+limit = { this = tenet:tenet_mountain_worship }
+add = 10
+}
+else_if = {
+limit = { this = tenet:tenet_extinction_of_dharma }
+add = 9
+}
+else_if = {
+limit = { this = tenet:tenet_cranial_trophies }
+add = 8
+}
+else_if = {
+limit = { this = tenet:tenet_pursuit_of_knowledge }
+add = 7
+}
+else_if = {
+limit = { this = tenet:tenet_benevolent_governance }
+add = 6
+}
+else_if = {
+limit = { this = tenet:tenet_filial_piety }
+add = 5
+}
+else_if = {
+limit = { this = tenet:tenet_harmonious_society }
+add = 4
+}
+else_if = {
+limit = { this = tenet:tenet_sacred_destruction }
+add = 3
+}
+else_if = {
+limit = { this = tenet:tenet_preservation }
+add = 2
+}
+else_if = {
+limit = { this = tenet:tenet_takamin }
+add = 1
+}
+}
+wz14_tenet_order = {
+ value = wz14_base_order
+ if = { limit = { scope:wz07_p = { var:wz14_t_order ?= flag:pop } }
+    value = 0
+    scope:wz07_p.faith = { add = "tenet_popularity(prev)" }
+ }
+ else_if = { limit = { scope:wz07_p = { var:wz14_t_order ?= flag:ful } }
+    value = 0
+    scope:wz07_p = { add = "expected_tenet_fulfillment_change(prev)" }
+ }
+ else_if = { limit = { scope:wz07_p = { var:wz14_t_order ?= flag:name } } value = wz07_tenet_name_rank multiply = -1 }
+ if = { limit = { scope:wz07_p = { has_variable = wz14_t_desc } } multiply = -1 }
+}

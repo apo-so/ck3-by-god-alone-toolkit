@@ -1,0 +1,85 @@
+﻿namespace = wz14_search
+wz14_search.1 = {
+    type = character_event
+    title = wz14_search_title
+    desc = wz14_search_help
+    theme = default
+    window = wz07_search_event
+    widget = {
+        gui = "wz07_search_text"
+        container = "wz07_search_input"
+        controller = { type = text data = { key = wz14_tquery default = { localization_key = wz14_current_t trigger = { has_variable = wz14_tquery } } } }
+        setup_scope = { root = { save_scope_as = text_target } }
+    }
+    option = { name = wz07_show_matches }
+}
+wz14_search.2 = {
+    type = character_event
+    title = wz14_search_title
+    desc = wz14_search_help
+    theme = default
+    window = wz07_search_event
+    widget = {
+        gui = "wz07_search_text"
+        container = "wz07_search_input"
+        controller = { type = text data = { key = wz14_dquery default = { localization_key = wz14_current_d trigger = { has_variable = wz14_dquery } } } }
+        setup_scope = { root = { save_scope_as = text_target } }
+    }
+    option = { name = wz07_show_matches }
+}
+wz14_search.3 = {
+    type = character_event
+    title = wz14_search_title
+    desc = wz14_search_help
+    theme = default
+    window = wz07_search_event
+    widget = {
+        gui = "wz07_search_text"
+        container = "wz07_search_input"
+        controller = { type = text data = { key = wz14_fquery default = { localization_key = wz14_current_f trigger = { has_variable = wz14_fquery } } } }
+        setup_scope = { root = { save_scope_as = text_target } }
+    }
+    option = { name = wz07_show_matches }
+}
+wz14_search.4 = {
+    type = character_event
+    title = wz07_search_title
+    desc = wz07_search_help
+    theme = default
+    window = wz07_search_event
+    widget = {
+        gui = "wz07_search_text"
+        container = "wz07_search_input"
+        controller = { type = text data = { key = wz14_q_tree default = { localization_key = wz14_current_tree trigger = { has_variable = wz14_q_tree } } } }
+        setup_scope = { root = { save_scope_as = text_target } }
+    }
+    option = { name = wz07_show_matches }
+}
+wz14_search.5 = {
+    type = character_event
+    title = wz07_search_title
+    desc = wz07_search_help
+    theme = default
+    window = wz07_search_event
+    widget = {
+        gui = "wz07_search_text"
+        container = "wz07_search_input"
+        controller = { type = text data = { key = wz14_q_choices default = { localization_key = wz14_current_choices trigger = { has_variable = wz14_q_choices } } } }
+        setup_scope = { root = { save_scope_as = text_target } }
+    }
+    option = { name = wz07_show_matches }
+}
+wz14_search.6 = {
+    type = character_event
+    title = wz07_search_title
+    desc = wz07_search_help
+    theme = default
+    window = wz07_search_event
+    widget = {
+        gui = "wz07_search_text"
+        container = "wz07_search_input"
+        controller = { type = text data = { key = wz14_q_reverse default = { localization_key = wz14_current_reverse trigger = { has_variable = wz14_q_reverse } } } }
+        setup_scope = { root = { save_scope_as = text_target } }
+    }
+    option = { name = wz07_show_matches }
+}

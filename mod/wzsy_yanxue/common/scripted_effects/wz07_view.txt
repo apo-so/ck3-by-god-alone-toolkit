@@ -1,0 +1,39 @@
+﻿wz07_init_directory_effect = {
+    wz07_gather_tree_search_effect = yes
+set_variable = { name = wz12_tree value = yes } set_variable = { name = wz07_tree_page value = flag:related }
+set_variable = { name = wz12_read_rite value = rite }
+set_variable = { name = wz12_religion value = faith.religion }
+set_variable = { name = wz12_tree_faith value = faith }
+clear_variable_list = wz12_religions
+save_temporary_scope_as = wz12_player
+every_religion_global = {
+    limit = { any_faith = { any_faith_rite = { always = yes } } }
+    save_temporary_scope_as = wz12_row
+    scope:wz12_player = { add_to_variable_list = { name = wz12_religions target = scope:wz12_row } }
+}
+clear_variable_list = wz12_tree_faiths
+var:wz12_religion ?= { every_faith = { limit = { any_faith_rite = { always = yes } }
+    save_temporary_scope_as = wz12_row
+    scope:wz12_player = { add_to_variable_list = { name = wz12_tree_faiths target = scope:wz12_row } }
+} }
+}
+
+wz07_gather_tree_search_effect = {
+    clear_variable_list = wz07_tree_hits
+    save_temporary_scope_as = wz07_player
+    every_religion_global = { every_faith = { every_faith_rite = {
+        save_temporary_scope_as = wz07_r
+        scope:wz07_player = { add_to_variable_list = { name = wz07_tree_hits target = scope:wz07_r } }
+    } } }
+}
+wz07_sorted_effect = {
+save_temporary_scope_as = wz07_p
+clear_variable_list = wz07_sorted
+ordered_tenet = {
+    order_by = wz07_tenet_order
+    max = 100000
+    check_range_bounds = no
+    save_temporary_scope_as = wz07_t
+    scope:wz07_p = { add_to_variable_list = { name = wz07_sorted target = scope:wz07_t } }
+}
+}

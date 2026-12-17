@@ -1,0 +1,53 @@
+{
+  "CK3 1.21.2": {
+    "paths_checked": 51,
+    "same_paths": [],
+    "toolkit_keys": {
+      "common/character_interactions": 4,
+      "common/decisions": 1,
+      "common/modifiers": 1,
+      "common/script_values": 7,
+      "common/scripted_effects": 55,
+      "common/scripted_guis": 467,
+      "common/scripted_triggers": 70,
+      "events": 12,
+      "localization": 2664,
+      "gui": 18
+    },
+    "same_keys": {}
+  },
+  "旧神圣菜单 0.4.0": {
+    "paths_checked": 51,
+    "same_paths": [],
+    "toolkit_keys": {
+      "common/character_interactions": 4,
+      "common/decisions": 1,
+      "common/modifiers": 1,
+      "common/script_values": 7,
+      "common/scripted_effects": 55,
+      "common/scripted_guis": 467,
+      "common/scripted_triggers": 70,
+      "events": 12,
+      "localization": 2664,
+      "gui": 18
+    },
+    "same_keys": {}
+  },
+  "丝绸与白银研学工具包 1.0.0": {
+    "paths_checked": 51,
+    "same_paths": [],
+    "toolkit_keys": {
+      "common/character_interactions": 4,
+      "common/decisions": 1,
+      "common/modifiers": 1,
+      "common/script_values": 7,
+      "common/scripted_effects": 55,
+      "common/scripted_guis": 467,
+      "common/scripted_triggers": 70,
+      "events": 12,
+      "localization": 2664,
+      "gui": 18
+    },
+    "same_keys": {}
+  }
+}

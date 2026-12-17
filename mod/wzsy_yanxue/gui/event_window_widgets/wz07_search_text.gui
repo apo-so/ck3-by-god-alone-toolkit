@@ -1,0 +1,14 @@
+vbox = {
+    name = "wz07_search_text"
+    layoutpolicy_horizontal = expanding
+    editbox_standard = {
+        layoutpolicy_horizontal = expanding size = { 348 40 }
+        blockoverride "editbox_properties" {
+            name = "enter_text"
+            ontextedited = "[EventWindowWidgetEnterText.OnEdit]"
+        }
+    }
+    vbox = { name = "default_entries" datamodel = "[EventWindowWidgetEnterText.AccessDefaultEntries]" item = {
+        widget = { size = { 0 0 } oncreate = "[EventWindowWidgetEnterTextDefaultEntry.Select]" }
+    } }
+}

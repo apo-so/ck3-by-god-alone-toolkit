@@ -1,0 +1,26 @@
+﻿wz12_personal_opinion_needed = {
+value = 0
+if = { limit = { scope:wzsy_yanxue_study_student = { has_perk = theologian_perk } } add = 25 }
+if = { limit = { has_trait = curious } add = 25 }
+if = { limit = { has_relation_friend = scope:wzsy_yanxue_study_student } add = 25 }
+if = { limit = { has_relation_lover = scope:wzsy_yanxue_study_student } add = 25 }
+if = { limit = { is_close_family_of = scope:wzsy_yanxue_study_student is_ruler = yes } add = 25 }
+if = { limit = { faith = { faith_hostility_level = { target = scope:wzsy_yanxue_study_student.faith value = faith_evil_level } } } add = -30 }
+if = { limit = { faith = { faith_hostility_level = { target = scope:wzsy_yanxue_study_student.faith value = faith_hostile_level } } } add = -15 }
+if = { limit = { faith = { faith_hostility_level = { target = scope:wzsy_yanxue_study_student.faith value = faith_astray_level } } } add = 5 }
+if = { limit = { faith = { faith_hostility_level = { target = scope:wzsy_yanxue_study_student.faith value = faith_fully_accepted_level } } } add = 25 }
+multiply = -2
+}
+wz12_envoy_opinion_needed = {
+value = wz12_personal_opinion_needed
+subtract = 120
+}
+wz12_study_priority = {
+value = 0
+if = { limit = { opinion = { target = scope:wzsy_yanxue_study_student value >= wz12_personal_opinion_needed } } add = 1000 }
+
+if = { limit = { scope:wzsy_yanxue_study_student = { knows_language_of_character = prev } } add = 15 }
+if = { limit = { exists = dynasty dynasty = scope:wzsy_yanxue_study_student.dynasty scope:wzsy_yanxue_study_student.dynasty = { has_dynasty_perk = kin_legacy_4 } } add = kin_legacy_4_success_chance }
+if = { limit = { exists = house house = scope:wzsy_yanxue_study_student.house scope:wzsy_yanxue_study_student.culture = { has_cultural_parameter = cultural_house_personal_scheme_success_chance } } add = cultural_house_personal_scheme_success_chance }
+if = { limit = { is_close_or_extended_family_of = scope:wzsy_yanxue_study_student scope:wzsy_yanxue_study_student = { has_perk = thicker_than_water_perk NOT = { government_has_flag = government_is_merchant } } } add = thicker_than_water_bonus }
+}

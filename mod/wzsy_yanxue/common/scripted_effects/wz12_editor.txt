@@ -1,0 +1,10 @@
+﻿wz12_refresh_cores_effect = {
+clear_variable_list = wz12_cores
+save_temporary_scope_as = wz12_player
+var:wz12_edit ?= {
+    every_rite_tenet = {
+        save_temporary_scope_as = wz12_row
+        scope:wz12_player = { add_to_variable_list = { name = wz12_cores target = scope:wz12_row } }
+    }
+}
+}

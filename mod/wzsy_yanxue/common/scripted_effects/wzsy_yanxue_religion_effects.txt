@@ -1,0 +1,169 @@
+﻿wzsy_yanxue_reset_conversion_effect = {
+    if = {
+        limit = { has_character_flag = faith_conversion_recently_converted }
+        remove_character_flag = faith_conversion_recently_converted
+        if = {
+            limit = { NOT = { has_character_flag = faith_conversion_recently_converted } }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_cleared }
+        }
+        else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+    }
+    else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_already_clear } }
+}
+
+wzsy_yanxue_reset_edit_rite_effect = {
+    if = {
+        limit = { has_variable = has_edited_a_rite }
+        remove_variable = has_edited_a_rite
+        if = {
+            limit = { NOT = { has_variable = has_edited_a_rite } }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_cleared }
+        }
+        else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+    }
+    else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_already_clear } }
+}
+
+wzsy_yanxue_reset_create_faith_effect = {
+    if = {
+        limit = { has_variable = has_created_a_faith }
+        remove_variable = has_created_a_faith
+        if = {
+            limit = { NOT = { has_variable = has_created_a_faith } }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_cleared }
+        }
+        else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+    }
+    else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_already_clear } }
+}
+
+
+# 只改变选中人物，目的礼仪先冻结；不遍历封臣/廷臣/郡县。
+wzsy_yanxue_convert_effect = {
+    if = {
+        limit = { wzsy_yanxue_target_valid_trigger = yes exists = var:wzsy_yanxue_destination_rite }
+        var:wzsy_yanxue_destination_rite = { save_temporary_scope_as = wzsy_yanxue_destination }
+        if = {
+            limit = { var:wzsy_yanxue_selected_character.rite = scope:wzsy_yanxue_destination }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_same_rite }
+        }
+        else = {
+            var:wzsy_yanxue_selected_character = { set_character_rite = scope:wzsy_yanxue_destination }
+            if = {
+                limit = { var:wzsy_yanxue_selected_character.rite = scope:wzsy_yanxue_destination }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_converted }
+            }
+            else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+        }
+        wzsy_yanxue_refresh_target_effect = yes
+    }
+}
+wzsy_yanxue_convert_to_player_effect = {
+    if = {
+        limit = { exists = rite wzsy_yanxue_target_valid_trigger = yes }
+        set_variable = { name = wzsy_yanxue_destination_rite value = rite }
+        wzsy_yanxue_convert_effect = yes
+    }
+}
+
+
+wzsy_yanxue_set_personal_tenet_effect = {
+    wzsy_personal_add_tenet_scoped_effect = { PAGE_STRESS_GUARD = no }
+}
+
+wzsy_personal_add_tenet_scoped_effect = {
+    if = {
+        limit = { exists = var:wzsy_yanxue_selected_tenet }
+        if = {
+            limit = { has_personal_tenet = var:wzsy_yanxue_selected_tenet }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_already_known }
+        }
+        else = {
+            if = {
+                limit = { free_personal_tenet_slots > 0 }
+                wzsy_personal_set_tenet_scoped_effect = { TENET = var:wzsy_yanxue_selected_tenet PAGE_STRESS_GUARD = $PAGE_STRESS_GUARD$ }
+                if = {
+                    limit = { has_personal_tenet = var:wzsy_yanxue_selected_tenet }
+                    set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_personal_set }
+                }
+                else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+            }
+            else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_personal_full } }
+        }
+    }
+    wzsy_yanxue_build_personal_tenets_effect = yes
+
+}
+wzsy_yanxue_force_personal_tenet_effect = {
+    if = {
+        limit = { exists = var:wzsy_yanxue_selected_tenet }
+        if = {
+            limit = { has_personal_tenet = var:wzsy_yanxue_selected_tenet }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_already_known }
+        }
+        else = {
+            force_set_personal_tenet = var:wzsy_yanxue_selected_tenet
+            if = {
+                limit = { has_personal_tenet = var:wzsy_yanxue_selected_tenet }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_personal_set }
+            }
+            else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+        }
+    }
+    wzsy_yanxue_build_personal_tenets_effect = yes
+
+}
+wzsy_yanxue_remove_personal_tenet_effect = {
+    if = {
+        limit = { exists = scope:tenet has_personal_tenet = scope:tenet }
+        remove_personal_tenet = scope:tenet
+        if = {
+            limit = { NOT = { has_personal_tenet = scope:tenet } }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_personal_removed }
+        }
+        else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+    }
+    else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_already_clear } }
+    wzsy_yanxue_build_personal_tenets_effect = yes
+
+}
+wzsy_yanxue_remove_worst_personal_tenet_effect = {
+    wzsy_yanxue_build_personal_tenets_effect = yes
+    set_variable = { name = wzsy_yanxue_personal_before_count value = var:wzsy_yanxue_personal_count }
+    if = { limit = { var:wzsy_yanxue_personal_count > 0 }
+        remove_worst_personal_tenet = yes
+        wzsy_yanxue_build_personal_tenets_effect = yes
+        if = { limit = { var:wzsy_yanxue_personal_count < var:wzsy_yanxue_personal_before_count } set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_personal_removed } }
+        else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+    }
+    else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_already_clear } }
+    remove_variable = wzsy_yanxue_personal_before_count
+}
+# F03c（用户选B）：信仰层五态；礼仪自身核心不阻断信仰立场操作。
+# 写入结果由GUI Faith.HasTenetStatus独立显示；脚本不以礼仪有效立场伪报信仰层成功。
+wzsy_yanxue_set_faith_tenet_status_effect = {
+    if = { limit = { wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_tenet exists = scope:status }
+        if = { limit = { scope:status = flag:unknown }
+            var:wzsy_yanxue_edit_faith = { set_tenet_status = { tenet = root.var:wzsy_yanxue_edit_tenet status = unknown } }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_faith_status_set }
+        }
+        else_if = { limit = { scope:status = flag:known }
+            var:wzsy_yanxue_edit_faith = { set_tenet_status = { tenet = root.var:wzsy_yanxue_edit_tenet status = known } }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_faith_status_set }
+        }
+        else_if = { limit = { scope:status = flag:permitted }
+            var:wzsy_yanxue_edit_faith = { set_tenet_status = { tenet = root.var:wzsy_yanxue_edit_tenet status = permitted } }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_faith_status_set }
+        }
+        else_if = { limit = { scope:status = flag:prohibited }
+            var:wzsy_yanxue_edit_faith = { set_tenet_status = { tenet = root.var:wzsy_yanxue_edit_tenet status = prohibited } }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_faith_status_set }
+        }
+        else_if = { limit = { scope:status = flag:core }
+            var:wzsy_yanxue_edit_faith = { set_tenet_status = { tenet = root.var:wzsy_yanxue_edit_tenet status = core } }
+            set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_faith_status_set }
+        }
+        else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+    }
+    else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+}

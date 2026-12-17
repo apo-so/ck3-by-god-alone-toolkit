@@ -1,0 +1,152 @@
+﻿wz07_search = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+trigger_event = wz07_search.1
+} }
+}
+wz07_clear_search = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+remove_localized_text = wz07_query
+} }
+}
+
+wz07_personal_group_core = {
+scope = character
+saved_scopes = { tenet }
+is_shown = { exists = scope:tenet rite = { has_tenet_status = { tenet = scope:tenet status = core } } }
+}
+
+wz07_personal_group_permitted = {
+scope = character
+saved_scopes = { tenet }
+is_shown = { exists = scope:tenet rite = { has_tenet_status = { tenet = scope:tenet status = permitted } } }
+}
+
+wz07_personal_group_prohibited = {
+scope = character
+saved_scopes = { tenet }
+is_shown = { exists = scope:tenet rite = { has_tenet_status = { tenet = scope:tenet status = prohibited } } }
+}
+
+wz07_personal_group_known = {
+scope = character
+saved_scopes = { tenet }
+is_shown = { exists = scope:tenet rite = { has_tenet_status = { tenet = scope:tenet status = known } } }
+}
+
+wz07_personal_group_unknown = {
+scope = character
+saved_scopes = { tenet }
+is_shown = { exists = scope:tenet rite = { has_tenet_status = { tenet = scope:tenet status = unknown } } }
+}
+
+wz07_catalogue_tenet = {
+scope = character
+saved_scopes = { tenet }
+is_valid = { exists = scope:tenet }
+effect = { if = { limit = { exists = scope:tenet }
+remove_variable = wz12_query_doctrine
+remove_variable = wz12_query_tenet
+set_variable = { name = wz12_query_tenet value = scope:tenet }
+set_variable = { name = wzsy_yanxue_knowledge_page value = flag:tenet }
+set_variable = { name = wz12_query value = flag:adopt }
+wz12_collect_rites_effect = yes
+wz13_stances_effect = yes
+
+} }
+}
+
+wz07_catalogue_doctrine = {
+scope = character
+saved_scopes = { doctrine }
+is_valid = { exists = scope:doctrine }
+effect = { if = { limit = { exists = scope:doctrine }
+remove_variable = wz12_query_doctrine
+remove_variable = wz12_query_tenet
+set_variable = { name = wz12_query_doctrine value = scope:doctrine }
+set_variable = { name = wzsy_yanxue_knowledge_page value = flag:doctrine }
+set_variable = { name = wz12_query value = flag:adopt }
+wz12_collect_rites_effect = yes
+wz13_stances_effect = yes
+
+} }
+}
+
+wz07_rite_detail = {
+scope = character
+saved_scopes = { rite }
+is_valid = { exists = scope:rite }
+effect = { if = { limit = { exists = scope:rite }
+set_variable = { name = wz12_return value = var:wzsy_yanxue_page }
+set_variable = { name = wzsy_yanxue_page value = flag:related }
+set_variable = { name = wz12_read_rite value = scope:rite }
+remove_variable = wz07_only_unknown
+} }
+}
+
+wz07_unknown_view = {
+scope = character
+is_valid = { exists = var:wz12_read_rite }
+effect = { if = { limit = { exists = var:wz12_read_rite }
+set_variable = { name = wz07_only_unknown value = yes }
+} }
+}
+
+wz07_full_view = {
+scope = character
+is_valid = { exists = var:wz12_read_rite }
+effect = { if = { limit = { exists = var:wz12_read_rite }
+remove_variable = wz07_only_unknown
+} }
+}
+
+wz07_is_result = {
+scope = character
+saved_scopes = { rite }
+is_shown = { exists = scope:rite any_in_list = { variable = wz12_results this = scope:rite } }
+}
+
+wz07_tree_owner = {
+scope = character
+is_shown = { exists = var:wz07_tree_page exists = var:wzsy_yanxue_page var:wz07_tree_page = var:wzsy_yanxue_page }
+}
+
+wz07_sort_name = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+set_variable = { name = wz07_sort value = flag:name } wz07_sorted_effect = yes
+} }
+}
+wz07_sort_pop = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+set_variable = { name = wz07_sort value = flag:pop } wz07_sorted_effect = yes
+} }
+}
+wz07_sort_ful = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+set_variable = { name = wz07_sort value = flag:ful } wz07_sorted_effect = yes
+} }
+}
+wz07_reverse = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+if = { limit = { has_variable = wz07_desc } remove_variable = wz07_desc } else = { set_variable = { name = wz07_desc value = yes } } wz07_sorted_effect = yes
+} }
+}
+wz07_hold_personal = {
+scope = character
+is_shown = { OR = { AND = { var:wzsy_yanxue_page ?= flag:related var:wz12_return ?= flag:personal } AND = { var:wzsy_yanxue_page ?= flag:catalogue var:wz13_history_1_wzsy_yanxue_page ?= flag:personal } } }
+}
+wz07_hold_catalogue = {
+scope = character
+is_shown = { var:wzsy_yanxue_page ?= flag:related var:wz12_return ?= flag:catalogue }
+}

@@ -1,0 +1,86 @@
+﻿window = {
+name = "wzsy_rite_picker_window" layer = windows_layer size = { 860 88% } position = { 420 50 } movable = yes using = Window_Background using = Window_Decoration visible = "[And(GetPlayer.IsValid,GetScriptedGui('wz11_show_rites').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+vbox = {
+layoutpolicy_horizontal = expanding spacing = 4 ignoreinvisible = yes using = Window_Margins layoutpolicy_vertical = expanding
+header_pattern = {
+layoutpolicy_horizontal = expanding
+blockoverride "header_text" { text = "wz11_rites" }
+blockoverride "button_close" { onclick = "[GetScriptedGui('wz11_cancel').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+}
+vbox = {
+layoutpolicy_horizontal = expanding spacing = 4 ignoreinvisible = yes layoutpolicy_vertical = expanding
+hbox = {
+layoutpolicy_horizontal = expanding spacing = 6 ignoreinvisible = yes 
+vbox = {
+layoutpolicy_horizontal = expanding spacing = 4 ignoreinvisible = yes 
+text_label_left = { layoutpolicy_horizontal = expanding align = left|vcenter text = "wz11_title_research" visible = "[GetScriptedGui('wz11_mode_research').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+text_label_left = { layoutpolicy_horizontal = expanding align = left|vcenter text = "wz11_title_convert" visible = "[GetScriptedGui('wz11_mode_convert').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+}
+button_standard = {
+size = { 140 35 } text = "wz11_back" shortcut = close_window
+enabled = "[GetScriptedGui('wz11_cancel').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+onclick = "[GetScriptedGui('wz11_cancel').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+}
+}
+hbox = {
+layoutpolicy_horizontal = expanding spacing = 6 ignoreinvisible = yes layoutpolicy_vertical = expanding
+vbox = {
+min_width = 255 max_width = 255 layoutpolicy_vertical = expanding
+text_label_left = { layoutpolicy_horizontal = expanding align = left|vcenter text = "wz11_faith"  }
+scrollbox = {
+layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding
+blockoverride "scrollbox_content" {
+vbox = {
+layoutpolicy_horizontal = expanding spacing = 4 ignoreinvisible = yes datamodel = "[GetPlayer.MakeScope.GetList('wz11_faiths')]"
+item = {
+
+button_standard_hover = {
+datacontext = "[Scope.Faith]" layoutpolicy_horizontal = expanding size = { 0 45 }
+down = "[GetScriptedGui('wz11_current_faith').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('group', Faith.MakeScope).End)]"
+onclick = "[GetScriptedGui('wz11_group_faith').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('group', Faith.MakeScope).End)]"
+hbox = {
+layoutpolicy_horizontal = expanding spacing = 6 ignoreinvisible = yes margin = { 6 3 }
+icon = { size = { 30 30 } texture = "[Faith.GetIcon]" }
+text_label_left = { layoutpolicy_horizontal = expanding align = left|vcenter text = "[Faith.GetNameNoTooltip]"  }
+}
+}
+}
+}
+}
+blockoverride "scrollbox_background" {}
+}
+}
+vbox = {
+layoutpolicy_horizontal = expanding spacing = 4 ignoreinvisible = yes layoutpolicy_vertical = expanding
+text_label_left = { layoutpolicy_horizontal = expanding align = left|vcenter text = "wz11_choose_rite"  }
+scrollbox = {
+layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding
+blockoverride "scrollbox_content" {
+vbox = {
+layoutpolicy_horizontal = expanding spacing = 4 ignoreinvisible = yes datamodel = "[GetPlayer.MakeScope.GetList('wz11_rites')]"
+item = {
+
+button_standard_hover = {
+datacontext = "[Scope.Rite]" layoutpolicy_horizontal = expanding size = { 0 58 }
+enabled = "[GetScriptedGui('wz11_pick_rites').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_rite', Rite.MakeScope).End)]"
+onclick = "[GetScriptedGui('wz11_pick_rites').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_rite', Rite.MakeScope).End)]"
+hbox = {
+layoutpolicy_horizontal = expanding spacing = 6 ignoreinvisible = yes margin = { 6 3 }
+icon = { size = { 38 38 } texture = "[Rite.GetIcon]" }
+vbox = {
+layoutpolicy_horizontal = expanding spacing = 4 ignoreinvisible = yes 
+text_label_left = { layoutpolicy_horizontal = expanding align = left|vcenter text = "[Rite.GetNameNoTooltip]"  }
+text_label_left = { layoutpolicy_horizontal = expanding align = left|vcenter text = "wz11_counties"  }
+}
+}
+}
+}
+}
+}
+blockoverride "scrollbox_background" {}
+}
+}
+}
+}
+}
+}

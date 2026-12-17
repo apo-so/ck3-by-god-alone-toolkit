@@ -1,0 +1,237 @@
+﻿# 持久状态唯一所有者：打开窗口的玩家character；不写全局状态或目标人物变量。
+wzsy_yanxue_clear_state_effect = {
+    wz13_reset_effect = yes
+    remove_variable = wz12_query remove_variable = wz12_return remove_variable = wz12_read_rite remove_variable = wz12_query_doctrine remove_variable = wz12_query_tenet remove_variable = wz12_detail_tenet remove_variable = wz12_detail_doctrine remove_variable = wz12_old_personal clear_variable_list = wz12_results clear_variable_list = wz12_queryset_faiths
+    remove_variable = wz12_tree
+remove_variable = wz12_right
+remove_variable = wz12_edit
+remove_variable = wz12_old
+
+remove_variable = wz12_status
+remove_variable = wz12_promote
+remove_variable = wz12_legacy
+remove_variable = wz12_religion
+remove_variable = wz12_tree_faith
+    clear_variable_list = wz12_religions clear_variable_list = wz12_tree_faiths clear_variable_list = wz12_cores
+    remove_variable = wz11_request remove_variable = wz11_owner remove_variable = wz11_rite remove_variable = wz11_group remove_variable = wz11_faith remove_variable = wz11_reference clear_variable_list = wz11_faiths clear_variable_list = wz11_rites clear_variable_list = wz11_tenets remove_variable = wz11_knowledge_selection
+    remove_variable = wz9_pick_target
+    remove_variable = wz9_show_followers
+    remove_variable = wz9_detail_tenet
+    remove_variable = wz9_detail_doctrine
+    remove_variable = wz9_detail_rite
+    remove_variable = wz9_editor_tab
+    remove_variable = wzsy_yanxue_open
+    remove_variable = wzsy_yanxue_page
+    remove_variable = wzsy_yanxue_knowledge_page
+    remove_variable = wzsy_yanxue_related_filter
+    remove_variable = wzsy_yanxue_has_related
+    remove_variable = wzsy_yanxue_edit_tenet
+    remove_variable = wzsy_yanxue_edit_doctrine
+    remove_variable = wzsy_yanxue_edit_rite
+    remove_variable = wzsy_yanxue_edit_character
+    remove_variable = wzsy_yanxue_selected_character
+    remove_variable = wzsy_yanxue_selected_rite
+    remove_variable = wzsy_yanxue_destination_rite
+    remove_variable = wzsy_yanxue_selected_tenet
+    remove_variable = wzsy_yanxue_selected_doctrine
+    remove_variable = wzsy_yanxue_puppeteer
+    remove_variable = wzsy_yanxue_result
+    remove_variable = wzsy_yanxue_has_rite_tenets
+    remove_variable = wzsy_yanxue_has_snapshot
+    remove_variable = wzsy_yanxue_has_followers
+    remove_variable = wzsy_yanxue_follower_count
+    clear_variable_list = wzsy_yanxue_related_rites
+    clear_variable_list = wzsy_yanxue_rite_tenets
+    clear_variable_list = wzsy_yanxue_tenet_snapshot
+    clear_variable_list = wzsy_yanxue_rite_followers
+    remove_variable = wzsy_yanxue_edit_faith
+    remove_variable = wzsy_yanxue_snapshot_rite
+    remove_variable = wzsy_yanxue_snapshot_character
+    remove_variable = wzsy_yanxue_query_rite
+    remove_variable = wzsy_yanxue_followers_loaded
+    remove_variable = wzsy_yanxue_personal_count
+    remove_variable = wzsy_yanxue_personal_before_count
+    remove_variable = wzsy_yanxue_reform_faith
+    clear_variable_list = wzsy_yanxue_personal_tenets
+
+    clear_variable_list = wzsy_yanxue_study_candidates
+
+}
+wzsy_yanxue_refresh_target_effect = {
+    remove_variable = wzsy_yanxue_selected_rite
+    remove_variable = wzsy_yanxue_puppeteer
+    # 刷新仅更新目标快照；独立目的地、知识选择和关联列表保留。
+    if = {
+        limit = {
+            exists = var:wzsy_yanxue_selected_character
+            var:wzsy_yanxue_selected_character = { is_alive = yes }
+        }
+        if = {
+            limit = { exists = var:wzsy_yanxue_selected_character.rite }
+            set_variable = { name = wzsy_yanxue_selected_rite value = var:wzsy_yanxue_selected_character.rite }
+        }
+        if = {
+            limit = { exists = var:wzsy_yanxue_selected_character.puppeteer }
+            set_variable = { name = wzsy_yanxue_puppeteer value = var:wzsy_yanxue_selected_character.puppeteer }
+        }
+    }
+    wzsy_yanxue_validate_editor_effect = yes
+
+}
+# 从全量历史礼仪构建筛选结果；all不排除无信徒或未启用礼仪。
+wzsy_yanxue_build_rites_effect = {
+    remove_variable = wzsy_yanxue_has_related
+    clear_variable_list = wzsy_yanxue_related_rites
+    save_temporary_scope_as = wzsy_yanxue_owner
+    every_religion_global = {
+        every_faith = {
+            every_faith_rite = {
+                limit = { OR = { scope:wzsy_yanxue_owner = { var:wzsy_yanxue_related_filter ?= flag:all }
+AND = {
+        scope:wzsy_yanxue_owner = { var:wzsy_yanxue_related_filter ?= flag:unknown exists = var:wzsy_yanxue_selected_tenet }
+        has_tenet_status = { tenet = scope:wzsy_yanxue_owner.var:wzsy_yanxue_selected_tenet status = unknown }
+    }
+AND = {
+        scope:wzsy_yanxue_owner = { var:wzsy_yanxue_related_filter ?= flag:known exists = var:wzsy_yanxue_selected_tenet }
+        has_tenet_status = { tenet = scope:wzsy_yanxue_owner.var:wzsy_yanxue_selected_tenet status = known }
+    }
+AND = {
+        scope:wzsy_yanxue_owner = { var:wzsy_yanxue_related_filter ?= flag:permitted exists = var:wzsy_yanxue_selected_tenet }
+        has_tenet_status = { tenet = scope:wzsy_yanxue_owner.var:wzsy_yanxue_selected_tenet status = permitted }
+    }
+AND = {
+        scope:wzsy_yanxue_owner = { var:wzsy_yanxue_related_filter ?= flag:prohibited exists = var:wzsy_yanxue_selected_tenet }
+        has_tenet_status = { tenet = scope:wzsy_yanxue_owner.var:wzsy_yanxue_selected_tenet status = prohibited }
+    }
+AND = {
+        scope:wzsy_yanxue_owner = { var:wzsy_yanxue_related_filter ?= flag:core exists = var:wzsy_yanxue_selected_tenet }
+        has_tenet_status = { tenet = scope:wzsy_yanxue_owner.var:wzsy_yanxue_selected_tenet status = core }
+    }
+AND = {
+    scope:wzsy_yanxue_owner = { var:wzsy_yanxue_related_filter ?= flag:doctrine exists = var:wzsy_yanxue_selected_doctrine }
+    rite_has_doctrine = scope:wzsy_yanxue_owner.var:wzsy_yanxue_selected_doctrine
+} } }
+                save_temporary_scope_as = wzsy_yanxue_row_rite
+                scope:wzsy_yanxue_owner = {
+                    set_variable = { name = wzsy_yanxue_has_related value = yes }
+                    add_to_variable_list = { name = wzsy_yanxue_related_rites target = scope:wzsy_yanxue_row_rite }
+                }
+            }
+        }
+    }
+}
+
+wzsy_yanxue_build_rite_tenets_effect = {
+    clear_variable_list = wzsy_yanxue_rite_tenets
+    remove_variable = wzsy_yanxue_has_rite_tenets
+    if = {
+        limit = { wzsy_yanxue_edit_current_trigger = yes }
+        save_temporary_scope_as = wzsy_yanxue_tenet_owner
+        var:wzsy_yanxue_edit_rite = {
+            every_rite_tenet = {
+                save_scope_as = wzsy_yanxue_tenet_row
+                scope:wzsy_yanxue_tenet_owner = {
+                    set_variable = { name = wzsy_yanxue_has_rite_tenets value = yes }
+                    add_to_variable_list = { name = wzsy_yanxue_rite_tenets target = scope:wzsy_yanxue_tenet_row }
+                }
+            }
+        }
+    }
+}
+# 仅枚举快照，不移除任何信条；移除由用户逐条确认。
+wzsy_yanxue_snapshot_rite_tenets_effect = {
+    if = {
+        limit = { wzsy_yanxue_edit_current_trigger = yes }
+        wzsy_yanxue_clear_snapshot_effect = yes
+        set_variable = { name = wzsy_yanxue_snapshot_rite value = var:wzsy_yanxue_edit_rite }
+        set_variable = { name = wzsy_yanxue_snapshot_character value = var:wzsy_yanxue_edit_character }
+        # Empty is also a valid snapshot; existence is separate from member count.
+        set_variable = { name = wzsy_yanxue_has_snapshot value = yes }
+        save_temporary_scope_as = wzsy_yanxue_snap_owner
+        var:wzsy_yanxue_edit_rite = { every_rite_tenet = {
+            save_temporary_scope_as = wzsy_yanxue_snap_row
+            scope:wzsy_yanxue_snap_owner = { add_to_variable_list = { name = wzsy_yanxue_tenet_snapshot target = scope:wzsy_yanxue_snap_row } }
+        } }
+        set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_snapshotted }
+    }
+}
+
+wzsy_yanxue_build_followers_effect = {
+    clear_variable_list = wzsy_yanxue_rite_followers
+    remove_variable = wzsy_yanxue_has_followers
+    remove_variable = wzsy_yanxue_followers_loaded
+    set_variable = { name = wzsy_yanxue_follower_count value = 0 }
+    if = {
+        limit = { exists = var:wzsy_yanxue_query_rite }
+        save_temporary_scope_as = wzsy_yanxue_follower_owner
+        # Explicit user query only: includes unlanded characters, no display cap.
+        every_living_character = {
+            limit = { exists = rite rite = scope:wzsy_yanxue_follower_owner.var:wzsy_yanxue_query_rite }
+            save_temporary_scope_as = wzsy_yanxue_follower_row
+            scope:wzsy_yanxue_follower_owner = {
+                set_variable = { name = wzsy_yanxue_has_followers value = yes }
+                add_to_variable_list = { name = wzsy_yanxue_rite_followers target = scope:wzsy_yanxue_follower_row }
+                change_variable = { name = wzsy_yanxue_follower_count add = 1 }
+            }
+        }
+        set_variable = { name = wzsy_yanxue_followers_loaded value = yes }
+        set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_followers_listed }
+    }
+}
+
+wzsy_yanxue_clear_editor_effect = {
+    remove_variable = wzsy_yanxue_edit_tenet
+    remove_variable = wzsy_yanxue_edit_doctrine
+    remove_variable = wzsy_yanxue_edit_rite
+    remove_variable = wzsy_yanxue_edit_character
+    remove_variable = wzsy_yanxue_edit_faith
+    remove_variable = wzsy_yanxue_has_rite_tenets
+    clear_variable_list = wzsy_yanxue_rite_tenets
+}
+wzsy_yanxue_clear_snapshot_effect = {
+    remove_variable = wzsy_yanxue_snapshot_rite
+    remove_variable = wzsy_yanxue_snapshot_character
+    remove_variable = wzsy_yanxue_has_snapshot
+    clear_variable_list = wzsy_yanxue_tenet_snapshot
+}
+wzsy_yanxue_validate_editor_effect = {
+    if = { limit = { NOT = { wzsy_yanxue_edit_current_trigger = yes } } wzsy_yanxue_clear_editor_effect = yes }
+    if = { limit = { NOT = { wzsy_yanxue_snapshot_current_trigger = yes } } wzsy_yanxue_clear_snapshot_effect = yes }
+}
+wzsy_yanxue_prepare_rite_editor_effect = {
+    wzsy_yanxue_validate_editor_effect = yes
+    if = { limit = { wzsy_yanxue_target_current_trigger = yes }
+        # Core list/snapshot access does not require selecting a catalogue tenet first.
+        set_variable = { name = wzsy_yanxue_edit_character value = var:wzsy_yanxue_selected_character }
+        set_variable = { name = wzsy_yanxue_edit_rite value = var:wzsy_yanxue_selected_rite }
+        set_variable = { name = wzsy_yanxue_edit_faith value = var:wzsy_yanxue_selected_rite.faith }
+    }
+    wzsy_yanxue_build_rite_tenets_effect = yes
+}
+wzsy_yanxue_build_personal_tenets_effect = {
+    clear_variable_list = wzsy_yanxue_personal_tenets
+    set_variable = { name = wzsy_yanxue_personal_count value = 0 }
+    save_temporary_scope_as = wzsy_yanxue_personal_owner
+    every_personal_tenet = {
+        save_temporary_scope_as = wzsy_yanxue_personal_row
+        scope:wzsy_yanxue_personal_owner = {
+            add_to_variable_list = { name = wzsy_yanxue_personal_tenets target = scope:wzsy_yanxue_personal_row }
+            change_variable = { name = wzsy_yanxue_personal_count add = 1 }
+        }
+    }
+}
+
+# Restore the displayed list after returning from a native event or entering its tab.
+wzsy_yanxue_refresh_visible_catalogue_effect = {
+    if = {
+        limit = { var:wzsy_yanxue_page ?= flag:related has_variable = wz12_legacy_related }
+        if = { limit = { NOT = { has_variable = wzsy_yanxue_related_filter } }
+            set_variable = { name = wzsy_yanxue_related_filter value = flag:all }
+        }
+        wzsy_yanxue_build_rites_effect = yes
+    }
+    else_if = {
+        limit = { var:wzsy_yanxue_page ?= flag:catalogue NOT = { has_variable = wzsy_yanxue_knowledge_page } }
+        set_variable = { name = wzsy_yanxue_knowledge_page value = flag:tenet }
+    }
+}

@@ -1,0 +1,701 @@
+﻿wzsy_yanxue_reset_conversion_sgui = {
+    scope = character
+    is_valid = { is_ai = no  }
+    effect = {
+        if = {
+            limit = { is_ai = no  }
+            wzsy_yanxue_reset_conversion_effect = yes
+        }
+    }
+}
+
+wzsy_yanxue_has_conversion_sgui = {
+    scope = character
+    is_shown = { has_character_flag = faith_conversion_recently_converted }
+}
+
+wzsy_yanxue_reset_edit_rite_sgui = {
+    scope = character
+    is_valid = { is_ai = no  }
+    effect = {
+        if = {
+            limit = { is_ai = no  }
+            wzsy_yanxue_reset_edit_rite_effect = yes
+        }
+    }
+}
+
+wzsy_yanxue_has_edit_rite_sgui = {
+    scope = character
+    is_shown = { has_variable = has_edited_a_rite }
+}
+
+wzsy_yanxue_reset_create_faith_sgui = {
+    scope = character
+    is_valid = { is_ai = no  }
+    effect = {
+        if = {
+            limit = { is_ai = no  }
+            wzsy_yanxue_reset_create_faith_effect = yes
+        }
+    }
+}
+
+wzsy_yanxue_has_create_faith_sgui = {
+    scope = character
+    is_shown = { has_variable = has_created_a_faith }
+}
+
+wzsy_yanxue_knows_tenet_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_shown = { exists = scope:tenet knows_tenet = scope:tenet }
+}
+
+wzsy_yanxue_plan_tenet_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_valid = { is_ai = no wzsy_yanxue_target_current_trigger = yes exists = scope:tenet }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_target_current_trigger = yes exists = scope:tenet }
+            remove_variable = wzsy_yanxue_edit_tenet
+            remove_variable = wzsy_yanxue_edit_doctrine
+            set_variable = { name = wzsy_yanxue_edit_tenet value = scope:tenet }
+            set_variable = { name = wzsy_yanxue_edit_rite value = var:wzsy_yanxue_selected_rite }
+            set_variable = { name = wzsy_yanxue_edit_character value = var:wzsy_yanxue_selected_character }
+            set_variable = { name = wzsy_yanxue_edit_faith value = var:wzsy_yanxue_selected_rite.faith }
+            wzsy_yanxue_validate_editor_effect = yes
+            wzsy_yanxue_build_rite_tenets_effect = yes
+            set_variable = { name = wzsy_yanxue_page value = flag:editor } set_variable = { name = wz9_editor_tab value = flag:core }
+        }
+    }
+}
+
+wzsy_yanxue_has_plan_tenet_sgui = {
+    scope = character
+    is_shown = { exists = var:wzsy_yanxue_edit_tenet }
+}
+
+wzsy_yanxue_plan_tenet_dlc_sgui = {
+    scope = character
+    is_shown = { exists = var:wzsy_yanxue_edit_tenet var:wzsy_yanxue_edit_tenet = { wzsy_yanxue_tenet_dlc_source_trigger = yes } }
+}
+
+wzsy_yanxue_plan_tenet_source_blocked_sgui = {
+    scope = character
+    is_shown = { exists = var:wzsy_yanxue_edit_tenet NOT = { var:wzsy_yanxue_edit_tenet = { wzsy_yanxue_tenet_dlc_source_trigger = yes } } }
+}
+
+wzsy_yanxue_learn_tenet_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_valid = { is_ai = no exists = scope:tenet is_playable_character = yes }
+    effect = {
+        if = {
+            limit = { is_ai = no exists = scope:tenet is_playable_character = yes }
+            if = {
+                limit = { knows_tenet = scope:tenet }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_already_known }
+            }
+            else = {
+                add_known_tenet = scope:tenet
+                if = {
+                    limit = { knows_tenet = scope:tenet }
+                    set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_known }
+                }
+                else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+            }
+        }
+    }
+}
+
+wzsy_yanxue_select_tenet_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_valid = { is_ai = no exists = scope:tenet }
+    effect = {
+        if = {
+            limit = { is_ai = no exists = scope:tenet }
+            remove_variable = wzsy_yanxue_selected_tenet
+            remove_variable = wzsy_yanxue_selected_doctrine
+            set_variable = { name = wzsy_yanxue_selected_tenet value = scope:tenet }
+            set_variable = { name = wzsy_yanxue_related_filter value = flag:known }
+            set_variable = { name = wz12_legacy_related value = yes }
+            wzsy_yanxue_build_rites_effect = yes
+            set_variable = { name = wzsy_yanxue_page value = flag:related }
+        }
+    }
+}
+
+wzsy_yanxue_selected_tenet_sgui = {
+    scope = character
+    is_shown = { exists = var:wzsy_yanxue_selected_tenet }
+}
+
+wzsy_yanxue_knows_doctrine_sgui = {
+    scope = character
+    saved_scopes = { doctrine }
+    is_shown = { exists = scope:doctrine knows_doctrine = scope:doctrine }
+}
+
+wzsy_yanxue_plan_doctrine_sgui = {
+    scope = character
+    saved_scopes = { doctrine }
+    is_valid = { is_ai = no wzsy_yanxue_target_current_trigger = yes exists = scope:doctrine }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_target_current_trigger = yes exists = scope:doctrine }
+            remove_variable = wzsy_yanxue_edit_tenet
+            remove_variable = wzsy_yanxue_edit_doctrine
+            set_variable = { name = wzsy_yanxue_edit_doctrine value = scope:doctrine }
+            set_variable = { name = wzsy_yanxue_edit_rite value = var:wzsy_yanxue_selected_rite }
+            set_variable = { name = wzsy_yanxue_edit_character value = var:wzsy_yanxue_selected_character }
+            set_variable = { name = wzsy_yanxue_edit_faith value = var:wzsy_yanxue_selected_rite.faith }
+            wzsy_yanxue_validate_editor_effect = yes
+            wzsy_yanxue_build_rite_tenets_effect = yes
+            set_variable = { name = wzsy_yanxue_page value = flag:editor } set_variable = { name = wz9_editor_tab value = flag:doctrine }
+        }
+    }
+}
+
+wzsy_yanxue_has_plan_doctrine_sgui = {
+    scope = character
+    is_shown = { exists = var:wzsy_yanxue_edit_doctrine }
+}
+
+wzsy_yanxue_plan_doctrine_dlc_sgui = {
+    scope = character
+    is_shown = { exists = var:wzsy_yanxue_edit_doctrine var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_dlc_source_trigger = yes } }
+}
+
+wzsy_yanxue_plan_doctrine_source_blocked_sgui = {
+    scope = character
+    is_shown = { exists = var:wzsy_yanxue_edit_doctrine NOT = { var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_dlc_source_trigger = yes } } }
+}
+
+wzsy_yanxue_learn_doctrine_sgui = {
+    scope = character
+    saved_scopes = { doctrine }
+    is_valid = { is_ai = no exists = scope:doctrine is_playable_character = yes }
+    effect = {
+        if = {
+            limit = { is_ai = no exists = scope:doctrine is_playable_character = yes }
+            if = {
+                limit = { knows_doctrine = scope:doctrine }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_already_known }
+            }
+            else = {
+                add_known_doctrine = scope:doctrine
+                if = {
+                    limit = { knows_doctrine = scope:doctrine }
+                    set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_known }
+                }
+                else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+            }
+        }
+    }
+}
+
+wzsy_yanxue_select_doctrine_sgui = {
+    scope = character
+    saved_scopes = { doctrine }
+    is_valid = { is_ai = no exists = scope:doctrine }
+    effect = {
+        if = {
+            limit = { is_ai = no exists = scope:doctrine }
+            remove_variable = wzsy_yanxue_selected_tenet
+            remove_variable = wzsy_yanxue_selected_doctrine
+            set_variable = { name = wzsy_yanxue_selected_doctrine value = scope:doctrine }
+            set_variable = { name = wzsy_yanxue_related_filter value = flag:doctrine }
+            set_variable = { name = wz12_legacy_related value = yes }
+            wzsy_yanxue_build_rites_effect = yes
+            set_variable = { name = wzsy_yanxue_page value = flag:related }
+        }
+    }
+}
+
+wzsy_yanxue_selected_doctrine_sgui = {
+    scope = character
+    is_shown = { exists = var:wzsy_yanxue_selected_doctrine }
+}
+
+wzsy_yanxue_confirm_add_tenet_sgui = {
+    scope = character
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes var:wzsy_yanxue_edit_rite = { any_rite_tenet = { count < 3 always = yes } }
+            exists = var:wzsy_yanxue_edit_tenet
+            var:wzsy_yanxue_edit_tenet = { wzsy_yanxue_tenet_dlc_source_trigger = yes }
+            var:wzsy_yanxue_edit_rite = { NOT = { rite_has_tenet = root.var:wzsy_yanxue_edit_tenet } } }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes var:wzsy_yanxue_edit_rite = { any_rite_tenet = { count < 3 always = yes } }
+            exists = var:wzsy_yanxue_edit_tenet
+            var:wzsy_yanxue_edit_tenet = { wzsy_yanxue_tenet_dlc_source_trigger = yes }
+            var:wzsy_yanxue_edit_rite = { NOT = { rite_has_tenet = root.var:wzsy_yanxue_edit_tenet } } }
+            var:wzsy_yanxue_edit_rite = { add_rite_tenet = root.var:wzsy_yanxue_edit_tenet }
+            wzsy_yanxue_build_rite_tenets_effect = yes
+            if = {
+                limit = { var:wzsy_yanxue_edit_rite = { rite_has_tenet = root.var:wzsy_yanxue_edit_tenet } }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_edited }
+            }
+            else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+        }
+    }
+}
+
+wzsy_yanxue_confirm_remove_tenet_sgui = {
+    scope = character
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes
+            exists = var:wzsy_yanxue_edit_tenet
+            var:wzsy_yanxue_edit_tenet = { wzsy_yanxue_tenet_dlc_source_trigger = yes }
+            var:wzsy_yanxue_edit_rite = { rite_has_tenet = root.var:wzsy_yanxue_edit_tenet } }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes
+            exists = var:wzsy_yanxue_edit_tenet
+            var:wzsy_yanxue_edit_tenet = { wzsy_yanxue_tenet_dlc_source_trigger = yes }
+            var:wzsy_yanxue_edit_rite = { rite_has_tenet = root.var:wzsy_yanxue_edit_tenet } }
+            var:wzsy_yanxue_edit_rite = { remove_rite_tenet = root.var:wzsy_yanxue_edit_tenet }
+            wzsy_yanxue_build_rite_tenets_effect = yes
+            if = {
+                limit = { var:wzsy_yanxue_edit_rite = { NOT = { rite_has_tenet = root.var:wzsy_yanxue_edit_tenet } } }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_edited }
+            }
+            else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+        }
+    }
+}
+
+wzsy_yanxue_confirm_change_doctrine_sgui = {
+    scope = character
+    saved_scopes = { main_only }
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes
+            exists = var:wzsy_yanxue_edit_doctrine
+            var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_dlc_source_trigger = yes }
+            var:wzsy_yanxue_edit_rite = { NOT = { rite_has_doctrine = root.var:wzsy_yanxue_edit_doctrine } }
+            OR = {
+                AND = { scope:main_only = flag:no var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_main_no_trigger = yes } }
+                AND = {
+                    scope:main_only = flag:yes
+                    var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_main_yes_trigger = yes }
+                    var:wzsy_yanxue_edit_rite = var:wzsy_yanxue_edit_rite.faith.main_rite
+                }
+            } }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes
+            exists = var:wzsy_yanxue_edit_doctrine
+            var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_dlc_source_trigger = yes }
+            var:wzsy_yanxue_edit_rite = { NOT = { rite_has_doctrine = root.var:wzsy_yanxue_edit_doctrine } }
+            OR = {
+                AND = { scope:main_only = flag:no var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_main_no_trigger = yes } }
+                AND = {
+                    scope:main_only = flag:yes
+                    var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_main_yes_trigger = yes }
+                    var:wzsy_yanxue_edit_rite = var:wzsy_yanxue_edit_rite.faith.main_rite
+                }
+            } }
+            var:wzsy_yanxue_edit_rite = { change_rite_doctrine = root.var:wzsy_yanxue_edit_doctrine }
+            if = {
+                limit = { var:wzsy_yanxue_edit_rite = { rite_has_doctrine = root.var:wzsy_yanxue_edit_doctrine } }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_edited }
+            }
+            else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+        }
+    }
+}
+
+wzsy_yanxue_confirm_remove_doctrine_sgui = {
+    scope = character
+    saved_scopes = { main_only }
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes
+            exists = var:wzsy_yanxue_edit_doctrine
+            var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_dlc_source_trigger = yes }
+            var:wzsy_yanxue_edit_rite = { rite_has_doctrine = root.var:wzsy_yanxue_edit_doctrine }
+            OR = {
+                AND = { scope:main_only = flag:no var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_main_no_trigger = yes } }
+                AND = {
+                    scope:main_only = flag:yes
+                    var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_main_yes_trigger = yes }
+                    var:wzsy_yanxue_edit_rite = var:wzsy_yanxue_edit_rite.faith.main_rite
+                }
+            } }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes
+            exists = var:wzsy_yanxue_edit_doctrine
+            var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_dlc_source_trigger = yes }
+            var:wzsy_yanxue_edit_rite = { rite_has_doctrine = root.var:wzsy_yanxue_edit_doctrine }
+            OR = {
+                AND = { scope:main_only = flag:no var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_main_no_trigger = yes } }
+                AND = {
+                    scope:main_only = flag:yes
+                    var:wzsy_yanxue_edit_doctrine = { wzsy_yanxue_doctrine_main_yes_trigger = yes }
+                    var:wzsy_yanxue_edit_rite = var:wzsy_yanxue_edit_rite.faith.main_rite
+                }
+            } }
+            var:wzsy_yanxue_edit_rite = { remove_rite_doctrine = root.var:wzsy_yanxue_edit_doctrine }
+            if = {
+                limit = { var:wzsy_yanxue_edit_rite = { NOT = { rite_has_doctrine = root.var:wzsy_yanxue_edit_doctrine } } }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_edited }
+            }
+            else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+        }
+    }
+}
+
+wzsy_yanxue_convert_player_sgui = {
+    scope = character
+    is_valid = { is_ai = no exists = rite wzsy_yanxue_target_valid_trigger = yes }
+    effect = {
+        if = {
+            limit = { is_ai = no exists = rite wzsy_yanxue_target_valid_trigger = yes }
+            wzsy_yanxue_convert_to_player_effect = yes
+        }
+    }
+}
+
+wzsy_yanxue_convert_destination_sgui = {
+    scope = character
+    is_valid = { is_ai = no exists = var:wzsy_yanxue_destination_rite wzsy_yanxue_target_valid_trigger = yes }
+    effect = {
+        if = {
+            limit = { is_ai = no exists = var:wzsy_yanxue_destination_rite wzsy_yanxue_target_valid_trigger = yes }
+            wzsy_yanxue_convert_effect = yes
+        }
+    }
+}
+
+wzsy_yanxue_tenet_unknown_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_shown = { exists = scope:tenet wzsy_yanxue_target_current_trigger = yes var:wzsy_yanxue_selected_rite = { has_tenet_status = { tenet = scope:tenet status = unknown } } }
+}
+
+wzsy_yanxue_related_tenet_unknown_sgui = {
+    scope = character
+    saved_scopes = { selected_rite }
+    is_shown = { exists = scope:selected_rite exists = var:wzsy_yanxue_selected_tenet scope:selected_rite = { has_tenet_status = { tenet = root.var:wzsy_yanxue_selected_tenet status = unknown } } }
+}
+
+wzsy_yanxue_tenet_known_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_shown = { exists = scope:tenet wzsy_yanxue_target_current_trigger = yes var:wzsy_yanxue_selected_rite = { has_tenet_status = { tenet = scope:tenet status = known } } }
+}
+
+wzsy_yanxue_related_tenet_known_sgui = {
+    scope = character
+    saved_scopes = { selected_rite }
+    is_shown = { exists = scope:selected_rite exists = var:wzsy_yanxue_selected_tenet scope:selected_rite = { has_tenet_status = { tenet = root.var:wzsy_yanxue_selected_tenet status = known } } }
+}
+
+wzsy_yanxue_tenet_permitted_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_shown = { exists = scope:tenet wzsy_yanxue_target_current_trigger = yes var:wzsy_yanxue_selected_rite = { has_tenet_status = { tenet = scope:tenet status = permitted } } }
+}
+
+wzsy_yanxue_related_tenet_permitted_sgui = {
+    scope = character
+    saved_scopes = { selected_rite }
+    is_shown = { exists = scope:selected_rite exists = var:wzsy_yanxue_selected_tenet scope:selected_rite = { has_tenet_status = { tenet = root.var:wzsy_yanxue_selected_tenet status = permitted } } }
+}
+
+wzsy_yanxue_tenet_prohibited_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_shown = { exists = scope:tenet wzsy_yanxue_target_current_trigger = yes var:wzsy_yanxue_selected_rite = { has_tenet_status = { tenet = scope:tenet status = prohibited } } }
+}
+
+wzsy_yanxue_related_tenet_prohibited_sgui = {
+    scope = character
+    saved_scopes = { selected_rite }
+    is_shown = { exists = scope:selected_rite exists = var:wzsy_yanxue_selected_tenet scope:selected_rite = { has_tenet_status = { tenet = root.var:wzsy_yanxue_selected_tenet status = prohibited } } }
+}
+
+wzsy_yanxue_tenet_core_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_shown = { exists = scope:tenet wzsy_yanxue_target_current_trigger = yes var:wzsy_yanxue_selected_rite = { has_tenet_status = { tenet = scope:tenet status = core } } }
+}
+
+wzsy_yanxue_related_tenet_core_sgui = {
+    scope = character
+    saved_scopes = { selected_rite }
+    is_shown = { exists = scope:selected_rite exists = var:wzsy_yanxue_selected_tenet scope:selected_rite = { has_tenet_status = { tenet = root.var:wzsy_yanxue_selected_tenet status = core } } }
+}
+
+wzsy_yanxue_related_doctrine_sgui = {
+    scope = character
+    saved_scopes = { selected_rite }
+    is_shown = { exists = scope:selected_rite exists = var:wzsy_yanxue_selected_doctrine scope:selected_rite = { rite_has_doctrine = root.var:wzsy_yanxue_selected_doctrine } }
+}
+
+wzsy_yanxue_rite_inactive_sgui = {
+    scope = character
+    saved_scopes = { selected_rite }
+    is_shown = { exists = scope:selected_rite scope:selected_rite = { is_inactive_rite = yes } }
+}
+
+wzsy_yanxue_set_faith_status_unknown_sgui = {
+    scope = character
+    saved_scopes = { status }
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_tenet scope:status = flag:unknown }
+    effect = { if = { limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_tenet scope:status = flag:unknown }
+        wzsy_yanxue_set_faith_tenet_status_effect = yes
+    } }
+}
+
+wzsy_yanxue_set_faith_status_known_sgui = {
+    scope = character
+    saved_scopes = { status }
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_tenet scope:status = flag:known }
+    effect = { if = { limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_tenet scope:status = flag:known }
+        wzsy_yanxue_set_faith_tenet_status_effect = yes
+    } }
+}
+
+wzsy_yanxue_set_faith_status_permitted_sgui = {
+    scope = character
+    saved_scopes = { status }
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_tenet scope:status = flag:permitted }
+    effect = { if = { limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_tenet scope:status = flag:permitted }
+        wzsy_yanxue_set_faith_tenet_status_effect = yes
+    } }
+}
+
+wzsy_yanxue_set_faith_status_prohibited_sgui = {
+    scope = character
+    saved_scopes = { status }
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_tenet scope:status = flag:prohibited }
+    effect = { if = { limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_tenet scope:status = flag:prohibited }
+        wzsy_yanxue_set_faith_tenet_status_effect = yes
+    } }
+}
+
+wzsy_yanxue_rite_holds_core_sgui = {
+    scope = character
+    is_shown = { exists = var:wzsy_yanxue_edit_rite exists = var:wzsy_yanxue_edit_tenet var:wzsy_yanxue_edit_rite = { rite_has_tenet = root.var:wzsy_yanxue_edit_tenet } }
+}
+
+wzsy_yanxue_rite_not_holds_core_sgui = {
+    scope = character
+    is_shown = { exists = var:wzsy_yanxue_edit_rite exists = var:wzsy_yanxue_edit_tenet NOT = { var:wzsy_yanxue_edit_rite = { rite_has_tenet = root.var:wzsy_yanxue_edit_tenet } } }
+}
+
+wzsy_yanxue_set_personal_tenet_sgui = {
+    scope = character
+    is_valid = { is_ai = no exists = var:wzsy_yanxue_selected_tenet }
+    effect = {
+        if = {
+            limit = { is_ai = no exists = var:wzsy_yanxue_selected_tenet }
+            wzsy_yanxue_set_personal_tenet_effect = yes
+        }
+    }
+}
+
+wzsy_yanxue_force_personal_tenet_sgui = {
+    scope = character
+    is_valid = { is_ai = no exists = var:wzsy_yanxue_selected_tenet }
+    effect = {
+        if = {
+            limit = { is_ai = no exists = var:wzsy_yanxue_selected_tenet }
+            wzsy_yanxue_force_personal_tenet_effect = yes
+        }
+    }
+}
+
+wzsy_yanxue_remove_personal_tenet_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_valid = { is_ai = no exists = scope:tenet }
+    effect = {
+        if = {
+            limit = { is_ai = no exists = scope:tenet }
+            wzsy_yanxue_remove_personal_tenet_effect = yes if = { limit = { var:wz13_old_slot ?= scope:tenet } remove_variable = wz13_old_slot }
+        }
+    }
+}
+
+wzsy_yanxue_remove_worst_personal_tenet_sgui = {
+    scope = character
+    is_valid = { is_ai = no  }
+    effect = {
+        if = {
+            limit = { is_ai = no  }
+            wzsy_yanxue_remove_worst_personal_tenet_effect = yes
+        }
+    }
+}
+
+wzsy_yanxue_build_followers_sgui = {
+    scope = character
+    is_valid = { is_ai = no exists = var:wzsy_yanxue_query_rite }
+    effect = {
+        if = {
+            limit = { is_ai = no exists = var:wzsy_yanxue_query_rite }
+            wzsy_yanxue_build_followers_effect = yes
+        }
+    }
+}
+
+wzsy_yanxue_has_followers_sgui = {
+    scope = character
+    is_shown = { has_variable = wzsy_yanxue_has_followers }
+}
+
+wzsy_yanxue_no_followers_sgui = { scope = character is_shown = { has_variable = wzsy_yanxue_followers_loaded NOT = { has_variable = wzsy_yanxue_has_followers } } }
+
+wzsy_yanxue_has_personal_tenet_sgui = {
+    scope = character
+    is_shown = { any_personal_tenet = { count >= 1 } }
+}
+
+wzsy_yanxue_no_personal_tenet_sgui = {
+    scope = character
+    is_shown = { NOT = { any_personal_tenet = { count >= 1 } } }
+}
+
+wzsy_yanxue_snapshot_rite_tenets_sgui = {
+    scope = character
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_rite }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_rite }
+            wzsy_yanxue_snapshot_rite_tenets_effect = yes
+        }
+    }
+}
+
+wzsy_yanxue_build_rite_tenets_sgui = {
+    scope = character
+    is_valid = { is_ai = no  }
+    effect = {
+        if = {
+            limit = { is_ai = no  }
+            wzsy_yanxue_build_rite_tenets_effect = yes
+        }
+    }
+}
+
+wzsy_yanxue_has_rite_tenets_sgui = {
+    scope = character
+    is_shown = { has_variable = wzsy_yanxue_has_rite_tenets }
+}
+
+wzsy_yanxue_has_snapshot_sgui = {
+    scope = character
+    is_shown = { has_variable = wzsy_yanxue_has_snapshot }
+}
+
+wzsy_yanxue_remove_core_tenet_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_rite exists = scope:tenet var:wzsy_yanxue_edit_rite = { rite_has_tenet = scope:tenet } }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_rite exists = scope:tenet var:wzsy_yanxue_edit_rite = { rite_has_tenet = scope:tenet } }
+            var:wzsy_yanxue_edit_rite = { remove_rite_tenet = scope:tenet }
+            if = {
+                limit = { var:wzsy_yanxue_edit_rite = { NOT = { rite_has_tenet = scope:tenet } } }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_edited }
+                wzsy_yanxue_build_rite_tenets_effect = yes
+            }
+            else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+        }
+    }
+}
+
+wzsy_yanxue_restore_core_tenet_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes var:wzsy_yanxue_edit_rite = { any_rite_tenet = { count < 3 always = yes } } wzsy_yanxue_snapshot_member_trigger = yes exists = var:wzsy_yanxue_edit_rite exists = scope:tenet var:wzsy_yanxue_edit_rite = { NOT = { rite_has_tenet = scope:tenet } } scope:tenet = { wzsy_yanxue_tenet_dlc_source_trigger = yes } }
+    effect = {
+        if = {
+            limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes var:wzsy_yanxue_edit_rite = { any_rite_tenet = { count < 3 always = yes } } wzsy_yanxue_snapshot_member_trigger = yes exists = var:wzsy_yanxue_edit_rite exists = scope:tenet var:wzsy_yanxue_edit_rite = { NOT = { rite_has_tenet = scope:tenet } } scope:tenet = { wzsy_yanxue_tenet_dlc_source_trigger = yes } }
+            var:wzsy_yanxue_edit_rite = { add_rite_tenet = scope:tenet }
+            if = {
+                limit = { var:wzsy_yanxue_edit_rite = { rite_has_tenet = scope:tenet } }
+                set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_edited }
+                wzsy_yanxue_build_rite_tenets_effect = yes
+            }
+            else = { set_variable = { name = wzsy_yanxue_result value = flag:wzsy_yanxue_result_failed } }
+        }
+    }
+}
+
+wzsy_yanxue_set_faith_status_core_sgui = {
+    scope = character
+    saved_scopes = { status }
+    is_valid = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_tenet scope:status = flag:core }
+    effect = { if = { limit = { is_ai = no wzsy_yanxue_edit_current_trigger = yes exists = var:wzsy_yanxue_edit_tenet scope:status = flag:core }
+        if = {
+            limit = { var:wzsy_yanxue_edit_faith.main_rite = { NOT = { rite_has_tenet = root.var:wzsy_yanxue_edit_tenet } any_rite_tenet = { count >= 3 always = yes } } }
+            remove_variable = wz12_legacy
+            set_variable = { name = wz12_edit value = var:wzsy_yanxue_edit_rite }
+            set_variable = { name = wz12_status value = var:wzsy_yanxue_edit_tenet }
+            set_variable = { name = wz12_promote value = yes }
+            set_variable = { name = wz12_right value = yes }
+            set_variable = { name = wz12_right_mode value = flag:faith }
+            clear_variable_list = wz12_main_cores save_temporary_scope_as = wz12_player
+            var:wz12_edit.faith.main_rite = { every_rite_tenet = { save_temporary_scope_as = wz12_row scope:wz12_player = { add_to_variable_list = { name = wz12_main_cores target = scope:wz12_row } } } }
+            wz12_refresh_cores_effect = yes
+        }
+        else = { wzsy_yanxue_set_faith_tenet_status_effect = yes }
+    } }
+}
+
+wzsy_yanxue_followers_pending_sgui = { scope = character is_shown = { NOT = { has_variable = wzsy_yanxue_followers_loaded } } }
+
+wzsy_yanxue_has_query_rite_sgui = { scope = character is_shown = { exists = var:wzsy_yanxue_query_rite } }
+
+wzsy_yanxue_query_rite_sgui = {
+    scope = character
+    saved_scopes = { selected_rite }
+    is_valid = { is_ai = no exists = scope:selected_rite }
+    effect = { if = { limit = { is_ai = no exists = scope:selected_rite }
+        set_variable = { name = wz9_show_followers value = yes } set_variable = { name = wzsy_yanxue_query_rite value = scope:selected_rite }
+        wzsy_yanxue_build_followers_effect = yes
+    } }
+}
+
+wzsy_yanxue_open_finder_sgui = {
+    scope = character
+    
+    is_valid = { is_ai = no  }
+    effect = { if = { limit = { is_ai = no  }
+        open_view = { view = character_finder player = root }
+    } }
+}
+
+wzsy_yanxue_plan_personal_tenet_sgui = {
+    scope = character
+    saved_scopes = { tenet }
+    is_valid = { is_ai = no exists = scope:tenet }
+    effect = { if = { limit = { is_ai = no exists = scope:tenet }
+        set_variable = { name = wzsy_yanxue_selected_tenet value = scope:tenet }
+        wzsy_yanxue_build_personal_tenets_effect = yes
+        set_variable = { name = wzsy_yanxue_page value = flag:personal }
+    } }
+}
+
+wzsy_yanxue_has_reformed_faith_sgui = { scope = character is_shown = { exists = faith faith = { has_variable = has_been_reformed } } }
+
+wzsy_yanxue_clear_current_reform_sgui = {
+    scope = character
+    is_valid = { exists = faith faith = { has_variable = has_been_reformed } }
+    effect = {
+        faith = { remove_variable = has_been_reformed }
+        remove_variable = wzsy_yanxue_reform_faith
+    }
+}
+
+wzsy_yanxue_study_rite_sgui = {
+    scope = character
+    saved_scopes = { selected_rite }
+    is_valid = { is_ai = no exists = scope:selected_rite }
+    effect = { if = { limit = { is_ai = no exists = scope:selected_rite }
+        wzsy_yanxue_open_study_choices_effect = yes
+    } }
+}

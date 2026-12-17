@@ -1,0 +1,34 @@
+﻿
+wz11_list_faiths_effect = {
+ clear_variable_list = wz11_faiths
+ save_scope_as = wz11_player
+ if = { limit = { exists = var:wz11_reference.faith }
+    set_variable = { name = wz11_faith value = var:wz11_reference.faith }
+    add_to_variable_list = { name = wz11_faiths target = var:wz11_faith }
+ }
+ every_religion_global = { every_faith = {
+    limit = { any_faith_rite = { always = yes } NOT = { this = scope:wz11_player.var:wz11_faith } }
+    save_scope_as = wz11_item
+    scope:wz11_player = { add_to_variable_list = { name = wz11_faiths target = scope:wz11_item } }
+ } }
+ wz11_list_rites_effect = yes
+}
+wz11_list_rites_effect = {
+ clear_variable_list = wz11_rites
+ save_scope_as = wz11_player
+ var:wz11_faith ?= { every_faith_rite = {
+    save_scope_as = wz11_item
+    scope:wz11_player = { add_to_variable_list = { name = wz11_rites target = scope:wz11_item } }
+ } }
+}
+wz11_list_tenets_effect = {
+ clear_variable_list = wz11_tenets
+ save_scope_as = wz11_player
+ var:wz11_reference ?= { save_scope_as = wz11_ref }
+ every_tenet = {
+    save_scope_as = wz11_item
+    if = { limit = { OR = { scope:wz11_player = { var:wz11_group = flag:all } AND = { scope:wz11_player = { var:wz11_group = flag:core } scope:wz11_ref = { has_tenet_status = { tenet = scope:wz11_item status = core } } } AND = { scope:wz11_player = { var:wz11_group = flag:permitted } scope:wz11_ref = { has_tenet_status = { tenet = scope:wz11_item status = permitted } } } AND = { scope:wz11_player = { var:wz11_group = flag:known } scope:wz11_ref = { has_tenet_status = { tenet = scope:wz11_item status = known } } } AND = { scope:wz11_player = { var:wz11_group = flag:prohibited } scope:wz11_ref = { has_tenet_status = { tenet = scope:wz11_item status = prohibited } } } AND = { scope:wz11_player = { var:wz11_group = flag:unknown } scope:wz11_ref = { has_tenet_status = { tenet = scope:wz11_item status = unknown } } } } }
+      scope:wz11_player = { add_to_variable_list = { name = wz11_tenets target = scope:wz11_item } }
+    }
+ }
+}

@@ -1,0 +1,15 @@
+﻿namespace = wz07_search
+wz07_search.1 = {
+    type = character_event
+    title = wz07_search_title
+    desc = wz07_search_help
+    theme = default
+    window = wz07_search_event
+    widget = {
+        gui = "wz07_search_text"
+        container = "wz07_search_input"
+        controller = { type = text data = { key = wz07_query default = { localization_key = wz07_current_query trigger = { always = yes } } } }
+        setup_scope = { root = { save_scope_as = text_target } }
+    }
+    option = { name = wz07_show_matches }
+}

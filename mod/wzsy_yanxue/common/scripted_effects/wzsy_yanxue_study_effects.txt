@@ -1,0 +1,72 @@
+﻿# Player-owned temporary list; chosen scopes belong to this event chain, not GUI variables.
+wzsy_yanxue_build_study_choices_effect = {
+    clear_saved_scope = wzsy_yanxue_study_teacher_1
+    clear_saved_scope = wzsy_yanxue_study_teacher_2
+    clear_saved_scope = wzsy_yanxue_study_teacher_3
+    clear_variable_list = wzsy_yanxue_study_candidates
+    if = { limit = { is_ai = no this = scope:wzsy_yanxue_study_student exists = scope:wzsy_yanxue_study_rite }
+        every_living_character = {
+            limit = { wzsy_yanxue_study_candidate_trigger = yes }
+            save_temporary_scope_as = wzsy_yanxue_study_candidate
+            scope:wzsy_yanxue_study_student = { add_to_variable_list = { name = wzsy_yanxue_study_candidates target = scope:wzsy_yanxue_study_candidate } }
+        }
+    }
+    ordered_in_list = {
+        variable = wzsy_yanxue_study_candidates
+        order_by = wz12_study_priority
+        position = 0
+        check_range_bounds = no
+        save_scope_as = wzsy_yanxue_study_teacher_1
+    }
+    ordered_in_list = {
+        variable = wzsy_yanxue_study_candidates
+        order_by = wz12_study_priority
+        position = 1
+        check_range_bounds = no
+        save_scope_as = wzsy_yanxue_study_teacher_2
+    }
+    ordered_in_list = {
+        variable = wzsy_yanxue_study_candidates
+        order_by = wz12_study_priority
+        position = 2
+        check_range_bounds = no
+        save_scope_as = wzsy_yanxue_study_teacher_3
+    }
+    clear_variable_list = wzsy_yanxue_study_candidates
+}
+wzsy_yanxue_open_study_choices_effect = {
+    if = { limit = { is_ai = no exists = scope:selected_rite }
+        save_scope_as = wzsy_yanxue_study_student
+        scope:selected_rite = { save_scope_as = wzsy_yanxue_study_rite }
+        wzsy_yanxue_build_study_choices_effect = yes
+        remove_variable = wzsy_yanxue_open
+        trigger_event = wzsy_yanxue_study.0001
+    }
+}
+wzsy_yanxue_reroll_study_choices_effect = {
+    if = { limit = { is_ai = no this = scope:wzsy_yanxue_study_student exists = scope:wzsy_yanxue_study_rite }
+        wzsy_yanxue_build_study_choices_effect = yes
+        trigger_event = wzsy_yanxue_study.0001
+    }
+    else = { wzsy_yanxue_refresh_visible_catalogue_effect = yes set_variable = { name = wzsy_yanxue_open value = yes } }
+}
+# Recheck exact rite, current native eligibility and learner identity on the actual option click.
+# Only opens the vanilla confirmation window. No run_interaction, start_scheme or resource edit.
+wzsy_yanxue_choose_study_teacher_effect = {
+    if = {
+        limit = {
+            is_ai = no
+            this = scope:wzsy_yanxue_study_student
+            exists = $TEACHER$
+            $TEACHER$ = { wzsy_yanxue_study_candidate_trigger = yes }
+        }
+        remove_variable = wzsy_yanxue_open
+        open_interaction_window = {
+            interaction = study_faith_interaction
+            actor = root
+            recipient = $TEACHER$
+            redirect = no
+        }
+    }
+    else = { trigger_event = wzsy_yanxue_study.0002 }
+}

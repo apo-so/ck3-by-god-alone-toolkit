@@ -1,0 +1,200 @@
+{
+  "game": "Crusader Kings III",
+  "version": "1.21.2",
+  "build": 27406151,
+  "reference_zip_sha256": "c6192755a6b6654c645029d4511d62500ad8094ca82068411b7df7d3bb8b7b8e",
+  "additional_mod": "旧神圣菜单 0.4.0",
+  "single_player": true,
+  "character": "雅典 · 尼基弗鲁斯",
+  "save_game_version": "1.21.1",
+  "checks": [
+    {
+      "step": 6,
+      "action": "为配偶选择目的礼仪",
+      "observed": "右键欧多基娅，在「研学」互动中选择目的礼仪。",
+      "image": "verification/images/6.jpg"
+    },
+    {
+      "step": 9,
+      "action": "打开目标人物的礼仪树",
+      "observed": "当前人物为欧多基娅，采用希腊礼。"
+    },
+    {
+      "step": 10,
+      "action": "关闭选择树",
+      "observed": "没有执行改信，欧多基娅仍采用希腊礼。"
+    },
+    {
+      "step": 14,
+      "action": "预选罗马礼",
+      "observed": "选中罗马礼后，当前礼仪仍是希腊礼。",
+      "image": "docs/gallery/05-target.jpg"
+    },
+    {
+      "step": 15,
+      "action": "确认后才改信",
+      "observed": "目标人物当前礼仪变为罗马礼。",
+      "image": "verification/images/15.jpg"
+    },
+    {
+      "step": 18,
+      "action": "换回希腊礼",
+      "observed": "选择东正教下的希腊礼，确认后恢复。",
+      "image": "verification/images/18.jpg"
+    },
+    {
+      "step": 20,
+      "action": "先把目标换回本人",
+      "observed": "故意换掉原目标，排除沿用旧人物导致的误判。"
+    },
+    {
+      "step": 31,
+      "action": "从原有礼仪工具再选人",
+      "observed": "旧目录保持打开，右键欧多基娅。"
+    },
+    {
+      "step": 34,
+      "action": "第二次进入人物页",
+      "observed": "已选中配偶，左侧礼仪树和当前希腊礼均可见。"
+    },
+    {
+      "step": 39,
+      "action": "返回罗马礼目录",
+      "observed": "回到目录后，在世信徒为 7962 人，涉及 609 个郡。",
+      "image": "verification/images/39.jpg"
+    },
+    {
+      "step": 45,
+      "action": "礼仪编辑 · 性别观点",
+      "observed": "当前为男性主导，另有男女平等、女性主导。未变更教义。",
+      "image": "docs/gallery/04-doctrine.jpg"
+    },
+    {
+      "step": 46,
+      "action": "礼仪编辑 · 圣职专权传统",
+      "observed": "侧栏随所选教义切换，当前为神权制。未变更教义。"
+    },
+    {
+      "step": 50,
+      "action": "个人信条初始状态",
+      "observed": "大日课占据唯一槽位。灵性满足 30，已掌握 41 项。",
+      "image": "docs/gallery/01-personal.jpg"
+    },
+    {
+      "step": 52,
+      "action": "取消预选",
+      "observed": "大日课仍在用，灵性满足仍为 30。"
+    },
+    {
+      "step": 54,
+      "action": "先选新信条，再选旧槽",
+      "observed": "换入共融圣事，灵性满足为 40，原版卸旧通知可见。",
+      "image": "verification/images/54.jpg"
+    },
+    {
+      "step": 59,
+      "action": "先点旧槽，再搜索大日课",
+      "observed": "共融圣事留在原槽，检索得到一条可替换项。"
+    },
+    {
+      "step": 60,
+      "action": "反向换回大日课",
+      "observed": "大日课恢复在用，灵性满足回到 30。",
+      "image": "verification/images/60.jpg"
+    },
+    {
+      "step": 67,
+      "action": "满槽换入宗教法",
+      "observed": "在用信条变为宗教法，灵性满足为 25。",
+      "image": "verification/images/67.jpg"
+    },
+    {
+      "step": 69,
+      "action": "获得宗教学者",
+      "observed": "游戏原生通知确认获得宗教学者特质。",
+      "image": "verification/images/69.jpg"
+    }
+  ],
+  "stress_measurement": {
+    "additional_measurement_files": 5,
+    "steps": [
+      {
+        "action": "大日课换成共融圣事",
+        "pressure": "96 → 96",
+        "observation": "卸旧、装新各读 96"
+      },
+      {
+        "action": "再换回大日课",
+        "pressure": "96 → 96",
+        "observation": "灵性满足恢复到 30"
+      },
+      {
+        "action": "满槽首次换入宗教法",
+        "pressure": "96 → 96",
+        "observation": "获得宗教学者"
+      },
+      {
+        "action": "随后单独移除宗教法",
+        "pressure": "96 → 156",
+        "observation": "压力加 60，触发一级"
+      },
+      {
+        "action": "已有宗教学者时再装入",
+        "pressure": "156 → 156",
+        "observation": "没有重复加压"
+      },
+      {
+        "action": "单独移除大日课",
+        "pressure": "0 → 60",
+        "observation": "正常加压，腾出空槽"
+      },
+      {
+        "action": "空槽首次装入宗教法",
+        "pressure": "96 → 96",
+        "observation": "获得宗教学者"
+      },
+      {
+        "action": "再单独移除宗教法",
+        "pressure": "96 → 156",
+        "observation": "正常增加 60"
+      },
+      {
+        "action": "空槽装入共融圣事",
+        "pressure": "156 → 156",
+        "observation": "共融圣事在用"
+      },
+      {
+        "action": "原版确认移除共融圣事",
+        "pressure": "156 → 216",
+        "observation": "原版照常增加 60"
+      }
+    ]
+  },
+  "logs": {
+    "gameplay": {
+      "error.log": {
+        "mod_hits": 4,
+        "delta_before_exit": 0,
+        "flush": 0
+      },
+      "gui_warnings.log": {
+        "mod_hits": 0,
+        "delta_before_exit": 0,
+        "flush": 2213
+      }
+    },
+    "measurement": {
+      "error.log": {
+        "mod_hits": 4,
+        "delta_before_exit": 0,
+        "flush": 0
+      },
+      "gui_warnings.log": {
+        "mod_hits": 0,
+        "delta_before_exit": 0,
+        "flush": 2213
+      }
+    }
+  },
+  "tested_public_zip_in_game": false
+}

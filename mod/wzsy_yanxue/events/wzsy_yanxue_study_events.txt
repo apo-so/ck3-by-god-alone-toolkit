@@ -1,0 +1,61 @@
+﻿namespace = wzsy_yanxue_study
+
+wzsy_yanxue_study.0001 = {
+    type = character_event
+    title = wzsy_yanxue_study.0001.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = scope:wzsy_yanxue_study_teacher_1 } }
+                desc = wzsy_yanxue_study.0001.empty
+            }
+            desc = wzsy_yanxue_study.0001.desc
+        }
+    }
+    theme = learning_theology_focus
+    left_portrait = { character = root }
+    option = {
+        name = wzsy_yanxue_study.0001.choose_1
+        trigger = { exists = scope:wzsy_yanxue_study_teacher_1 }
+        custom_tooltip = wzsy_yanxue_study_open_tt
+        hidden_effect = { wzsy_yanxue_choose_study_teacher_effect = { TEACHER = scope:wzsy_yanxue_study_teacher_1 } }
+    }
+    option = {
+        name = wzsy_yanxue_study.0001.choose_2
+        trigger = { exists = scope:wzsy_yanxue_study_teacher_2 }
+        custom_tooltip = wzsy_yanxue_study_open_tt
+        hidden_effect = { wzsy_yanxue_choose_study_teacher_effect = { TEACHER = scope:wzsy_yanxue_study_teacher_2 } }
+    }
+    option = {
+        name = wzsy_yanxue_study.0001.choose_3
+        trigger = { exists = scope:wzsy_yanxue_study_teacher_3 }
+        custom_tooltip = wzsy_yanxue_study_open_tt
+        hidden_effect = { wzsy_yanxue_choose_study_teacher_effect = { TEACHER = scope:wzsy_yanxue_study_teacher_3 } }
+    }
+    option = {
+        name = wzsy_yanxue_study.reroll
+        trigger = { exists = scope:wzsy_yanxue_study_rite this = scope:wzsy_yanxue_study_student }
+        hidden_effect = { wzsy_yanxue_reroll_study_choices_effect = yes }
+    }
+    option = {
+        name = wzsy_yanxue_study.cancel
+        hidden_effect = { wzsy_yanxue_refresh_visible_catalogue_effect = yes set_variable = { name = wzsy_yanxue_open value = yes } }
+    }
+}
+
+wzsy_yanxue_study.0002 = {
+    type = character_event
+    title = wzsy_yanxue_study.0002.t
+    desc = wzsy_yanxue_study.0002.desc
+    theme = learning_theology_focus
+    left_portrait = { character = root }
+    option = {
+        name = wzsy_yanxue_study.reroll
+        trigger = { exists = scope:wzsy_yanxue_study_rite this = scope:wzsy_yanxue_study_student }
+        hidden_effect = { wzsy_yanxue_reroll_study_choices_effect = yes }
+    }
+    option = {
+        name = wzsy_yanxue_study.cancel
+        hidden_effect = { wzsy_yanxue_refresh_visible_catalogue_effect = yes set_variable = { name = wzsy_yanxue_open value = yes } }
+    }
+}

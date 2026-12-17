@@ -1,0 +1,1044 @@
+﻿wz13_busy = {
+scope = character
+is_shown = { any_scheme = { scheme_type = study_faith } }
+}
+
+wz13_empty = {
+scope = character
+is_shown = { NOT = { any_in_list = { variable = wzsy_yanxue_personal_tenets always = yes } } }
+}
+
+wz13_can_study = {
+scope = character
+is_shown = { exists = var:wz12_read_rite var:wz12_read_rite.faith != faith study_faith_has_anything_to_learn_trigger = { RITE = root.var:wz12_read_rite } }
+}
+
+wz13_same_faith = {
+scope = character
+is_shown = { var:wz12_read_rite ?= { faith = root.faith } }
+}
+
+wz13_teacher = {
+scope = character
+saved_scopes = { wz13_teacher }
+is_valid = { is_ai = no exists = scope:wz13_teacher scope:wz13_teacher.rite = var:wz12_read_rite exists = var:wz12_read_rite var:wz12_read_rite.faith != faith study_faith_has_anything_to_learn_trigger = { RITE = root.var:wz12_read_rite } }
+effect = { if = { limit = { is_ai = no exists = scope:wz13_teacher scope:wz13_teacher.rite = var:wz12_read_rite exists = var:wz12_read_rite var:wz12_read_rite.faith != faith study_faith_has_anything_to_learn_trigger = { RITE = root.var:wz12_read_rite } }
+save_scope_as = wzsy_yanxue_study_student
+var:wz12_read_rite = { save_scope_as = wzsy_yanxue_study_rite }
+wzsy_yanxue_choose_study_teacher_effect = { TEACHER = scope:wz13_teacher }
+} }
+}
+
+wz13_refresh_teachers = {
+scope = character
+is_valid = { exists = var:wz12_read_rite var:wz12_read_rite.faith != faith study_faith_has_anything_to_learn_trigger = { RITE = root.var:wz12_read_rite } }
+effect = { if = { limit = { exists = var:wz12_read_rite var:wz12_read_rite.faith != faith study_faith_has_anything_to_learn_trigger = { RITE = root.var:wz12_read_rite } }
+wz13_teachers_effect = yes
+} }
+}
+
+wz13_view_all = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+remove_variable = wz07_only_unknown
+remove_variable = wz13_compare
+remove_variable = wz13_teacher_1
+remove_variable = wz13_teacher_2
+remove_variable = wz13_teacher_3
+
+} }
+}
+
+wz13_view_study = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+remove_variable = wz13_compare
+remove_variable = wz9_show_followers
+set_variable = { name = wz07_only_unknown value = yes }
+wz13_teachers_effect = yes
+} }
+}
+
+wz13_view_compare = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+remove_variable = wz07_only_unknown
+remove_variable = wz9_show_followers
+remove_variable = wz13_teacher_1
+remove_variable = wz13_teacher_2
+remove_variable = wz13_teacher_3
+set_variable = { name = wz13_compare value = yes }
+
+} }
+}
+
+wz13_back = {
+scope = character
+is_valid = { has_variable = wz13_history_1_wzsy_yanxue_page }
+effect = { if = { limit = { has_variable = wz13_history_1_wzsy_yanxue_page }
+remove_variable = wz12_query_tenet
+if = { limit = { has_variable = wz13_history_1_wz12_query_tenet } set_variable = { name = wz12_query_tenet value = var:wz13_history_1_wz12_query_tenet }
+}
+remove_variable = wz12_query_doctrine
+if = { limit = { has_variable = wz13_history_1_wz12_query_doctrine } set_variable = { name = wz12_query_doctrine value = var:wz13_history_1_wz12_query_doctrine }
+}
+remove_variable = wz12_read_rite
+if = { limit = { has_variable = wz13_history_1_wz12_read_rite } set_variable = { name = wz12_read_rite value = var:wz13_history_1_wz12_read_rite }
+}
+remove_variable = wz12_query
+if = { limit = { has_variable = wz13_history_1_wz12_query } set_variable = { name = wz12_query value = var:wz13_history_1_wz12_query }
+}
+remove_variable = wz12_return
+if = { limit = { has_variable = wz13_history_1_wz12_return } set_variable = { name = wz12_return value = var:wz13_history_1_wz12_return }
+}
+remove_variable = wzsy_yanxue_knowledge_page
+if = { limit = { has_variable = wz13_history_1_wzsy_yanxue_knowledge_page } set_variable = { name = wzsy_yanxue_knowledge_page value = var:wz13_history_1_wzsy_yanxue_knowledge_page }
+}
+remove_variable = wzsy_yanxue_page
+if = { limit = { has_variable = wz13_history_1_wzsy_yanxue_page } set_variable = { name = wzsy_yanxue_page value = var:wz13_history_1_wzsy_yanxue_page }
+}
+remove_variable = wz13_compare
+if = { limit = { has_variable = wz13_history_1_wz13_compare } set_variable = { name = wz13_compare value = var:wz13_history_1_wz13_compare }
+}
+remove_variable = wz07_only_unknown
+if = { limit = { has_variable = wz13_history_1_wz07_only_unknown } set_variable = { name = wz07_only_unknown value = var:wz13_history_1_wz07_only_unknown }
+}
+remove_variable = wz9_show_followers
+if = { limit = { has_variable = wz13_history_1_wz9_show_followers } set_variable = { name = wz9_show_followers value = var:wz13_history_1_wz9_show_followers }
+}
+remove_variable = wz12_tree
+if = { limit = { has_variable = wz13_history_1_wz12_tree } set_variable = { name = wz12_tree value = var:wz13_history_1_wz12_tree }
+}
+remove_variable = wz07_tree_page
+if = { limit = { has_variable = wz13_history_1_wz07_tree_page } set_variable = { name = wz07_tree_page value = var:wz13_history_1_wz07_tree_page }
+}
+remove_variable = wz13_hold_rite
+if = { limit = { has_variable = wz13_history_1_wz13_hold_rite } set_variable = { name = wz13_hold_rite value = var:wz13_history_1_wz13_hold_rite }
+}
+remove_variable = wz13_mark
+if = { limit = { has_variable = wz13_history_1_wz13_mark } set_variable = { name = wz13_mark value = var:wz13_history_1_wz13_mark }
+}
+remove_variable = wz13_history_1_wz12_query_tenet
+if = { limit = { has_variable = wz13_history_2_wz12_query_tenet } set_variable = { name = wz13_history_1_wz12_query_tenet value = var:wz13_history_2_wz12_query_tenet }
+}
+remove_variable = wz13_history_1_wz12_query_doctrine
+if = { limit = { has_variable = wz13_history_2_wz12_query_doctrine } set_variable = { name = wz13_history_1_wz12_query_doctrine value = var:wz13_history_2_wz12_query_doctrine }
+}
+remove_variable = wz13_history_1_wz12_read_rite
+if = { limit = { has_variable = wz13_history_2_wz12_read_rite } set_variable = { name = wz13_history_1_wz12_read_rite value = var:wz13_history_2_wz12_read_rite }
+}
+remove_variable = wz13_history_1_wz12_query
+if = { limit = { has_variable = wz13_history_2_wz12_query } set_variable = { name = wz13_history_1_wz12_query value = var:wz13_history_2_wz12_query }
+}
+remove_variable = wz13_history_1_wz12_return
+if = { limit = { has_variable = wz13_history_2_wz12_return } set_variable = { name = wz13_history_1_wz12_return value = var:wz13_history_2_wz12_return }
+}
+remove_variable = wz13_history_1_wzsy_yanxue_knowledge_page
+if = { limit = { has_variable = wz13_history_2_wzsy_yanxue_knowledge_page } set_variable = { name = wz13_history_1_wzsy_yanxue_knowledge_page value = var:wz13_history_2_wzsy_yanxue_knowledge_page }
+}
+remove_variable = wz13_history_1_wzsy_yanxue_page
+if = { limit = { has_variable = wz13_history_2_wzsy_yanxue_page } set_variable = { name = wz13_history_1_wzsy_yanxue_page value = var:wz13_history_2_wzsy_yanxue_page }
+}
+remove_variable = wz13_history_1_wz13_compare
+if = { limit = { has_variable = wz13_history_2_wz13_compare } set_variable = { name = wz13_history_1_wz13_compare value = var:wz13_history_2_wz13_compare }
+}
+remove_variable = wz13_history_1_wz07_only_unknown
+if = { limit = { has_variable = wz13_history_2_wz07_only_unknown } set_variable = { name = wz13_history_1_wz07_only_unknown value = var:wz13_history_2_wz07_only_unknown }
+}
+remove_variable = wz13_history_1_wz9_show_followers
+if = { limit = { has_variable = wz13_history_2_wz9_show_followers } set_variable = { name = wz13_history_1_wz9_show_followers value = var:wz13_history_2_wz9_show_followers }
+}
+remove_variable = wz13_history_1_wz12_tree
+if = { limit = { has_variable = wz13_history_2_wz12_tree } set_variable = { name = wz13_history_1_wz12_tree value = var:wz13_history_2_wz12_tree }
+}
+remove_variable = wz13_history_1_wz07_tree_page
+if = { limit = { has_variable = wz13_history_2_wz07_tree_page } set_variable = { name = wz13_history_1_wz07_tree_page value = var:wz13_history_2_wz07_tree_page }
+}
+remove_variable = wz13_history_1_wz13_hold_rite
+if = { limit = { has_variable = wz13_history_2_wz13_hold_rite } set_variable = { name = wz13_history_1_wz13_hold_rite value = var:wz13_history_2_wz13_hold_rite }
+}
+remove_variable = wz13_history_1_wz13_mark
+if = { limit = { has_variable = wz13_history_2_wz13_mark } set_variable = { name = wz13_history_1_wz13_mark value = var:wz13_history_2_wz13_mark }
+}
+remove_variable = wz13_history_2_wz12_query_tenet
+if = { limit = { has_variable = wz13_history_3_wz12_query_tenet } set_variable = { name = wz13_history_2_wz12_query_tenet value = var:wz13_history_3_wz12_query_tenet }
+}
+remove_variable = wz13_history_2_wz12_query_doctrine
+if = { limit = { has_variable = wz13_history_3_wz12_query_doctrine } set_variable = { name = wz13_history_2_wz12_query_doctrine value = var:wz13_history_3_wz12_query_doctrine }
+}
+remove_variable = wz13_history_2_wz12_read_rite
+if = { limit = { has_variable = wz13_history_3_wz12_read_rite } set_variable = { name = wz13_history_2_wz12_read_rite value = var:wz13_history_3_wz12_read_rite }
+}
+remove_variable = wz13_history_2_wz12_query
+if = { limit = { has_variable = wz13_history_3_wz12_query } set_variable = { name = wz13_history_2_wz12_query value = var:wz13_history_3_wz12_query }
+}
+remove_variable = wz13_history_2_wz12_return
+if = { limit = { has_variable = wz13_history_3_wz12_return } set_variable = { name = wz13_history_2_wz12_return value = var:wz13_history_3_wz12_return }
+}
+remove_variable = wz13_history_2_wzsy_yanxue_knowledge_page
+if = { limit = { has_variable = wz13_history_3_wzsy_yanxue_knowledge_page } set_variable = { name = wz13_history_2_wzsy_yanxue_knowledge_page value = var:wz13_history_3_wzsy_yanxue_knowledge_page }
+}
+remove_variable = wz13_history_2_wzsy_yanxue_page
+if = { limit = { has_variable = wz13_history_3_wzsy_yanxue_page } set_variable = { name = wz13_history_2_wzsy_yanxue_page value = var:wz13_history_3_wzsy_yanxue_page }
+}
+remove_variable = wz13_history_2_wz13_compare
+if = { limit = { has_variable = wz13_history_3_wz13_compare } set_variable = { name = wz13_history_2_wz13_compare value = var:wz13_history_3_wz13_compare }
+}
+remove_variable = wz13_history_2_wz07_only_unknown
+if = { limit = { has_variable = wz13_history_3_wz07_only_unknown } set_variable = { name = wz13_history_2_wz07_only_unknown value = var:wz13_history_3_wz07_only_unknown }
+}
+remove_variable = wz13_history_2_wz9_show_followers
+if = { limit = { has_variable = wz13_history_3_wz9_show_followers } set_variable = { name = wz13_history_2_wz9_show_followers value = var:wz13_history_3_wz9_show_followers }
+}
+remove_variable = wz13_history_2_wz12_tree
+if = { limit = { has_variable = wz13_history_3_wz12_tree } set_variable = { name = wz13_history_2_wz12_tree value = var:wz13_history_3_wz12_tree }
+}
+remove_variable = wz13_history_2_wz07_tree_page
+if = { limit = { has_variable = wz13_history_3_wz07_tree_page } set_variable = { name = wz13_history_2_wz07_tree_page value = var:wz13_history_3_wz07_tree_page }
+}
+remove_variable = wz13_history_2_wz13_hold_rite
+if = { limit = { has_variable = wz13_history_3_wz13_hold_rite } set_variable = { name = wz13_history_2_wz13_hold_rite value = var:wz13_history_3_wz13_hold_rite }
+}
+remove_variable = wz13_history_2_wz13_mark
+if = { limit = { has_variable = wz13_history_3_wz13_mark } set_variable = { name = wz13_history_2_wz13_mark value = var:wz13_history_3_wz13_mark }
+}
+remove_variable = wz13_history_3_wz12_query_tenet
+if = { limit = { has_variable = wz13_history_4_wz12_query_tenet } set_variable = { name = wz13_history_3_wz12_query_tenet value = var:wz13_history_4_wz12_query_tenet }
+}
+remove_variable = wz13_history_3_wz12_query_doctrine
+if = { limit = { has_variable = wz13_history_4_wz12_query_doctrine } set_variable = { name = wz13_history_3_wz12_query_doctrine value = var:wz13_history_4_wz12_query_doctrine }
+}
+remove_variable = wz13_history_3_wz12_read_rite
+if = { limit = { has_variable = wz13_history_4_wz12_read_rite } set_variable = { name = wz13_history_3_wz12_read_rite value = var:wz13_history_4_wz12_read_rite }
+}
+remove_variable = wz13_history_3_wz12_query
+if = { limit = { has_variable = wz13_history_4_wz12_query } set_variable = { name = wz13_history_3_wz12_query value = var:wz13_history_4_wz12_query }
+}
+remove_variable = wz13_history_3_wz12_return
+if = { limit = { has_variable = wz13_history_4_wz12_return } set_variable = { name = wz13_history_3_wz12_return value = var:wz13_history_4_wz12_return }
+}
+remove_variable = wz13_history_3_wzsy_yanxue_knowledge_page
+if = { limit = { has_variable = wz13_history_4_wzsy_yanxue_knowledge_page } set_variable = { name = wz13_history_3_wzsy_yanxue_knowledge_page value = var:wz13_history_4_wzsy_yanxue_knowledge_page }
+}
+remove_variable = wz13_history_3_wzsy_yanxue_page
+if = { limit = { has_variable = wz13_history_4_wzsy_yanxue_page } set_variable = { name = wz13_history_3_wzsy_yanxue_page value = var:wz13_history_4_wzsy_yanxue_page }
+}
+remove_variable = wz13_history_3_wz13_compare
+if = { limit = { has_variable = wz13_history_4_wz13_compare } set_variable = { name = wz13_history_3_wz13_compare value = var:wz13_history_4_wz13_compare }
+}
+remove_variable = wz13_history_3_wz07_only_unknown
+if = { limit = { has_variable = wz13_history_4_wz07_only_unknown } set_variable = { name = wz13_history_3_wz07_only_unknown value = var:wz13_history_4_wz07_only_unknown }
+}
+remove_variable = wz13_history_3_wz9_show_followers
+if = { limit = { has_variable = wz13_history_4_wz9_show_followers } set_variable = { name = wz13_history_3_wz9_show_followers value = var:wz13_history_4_wz9_show_followers }
+}
+remove_variable = wz13_history_3_wz12_tree
+if = { limit = { has_variable = wz13_history_4_wz12_tree } set_variable = { name = wz13_history_3_wz12_tree value = var:wz13_history_4_wz12_tree }
+}
+remove_variable = wz13_history_3_wz07_tree_page
+if = { limit = { has_variable = wz13_history_4_wz07_tree_page } set_variable = { name = wz13_history_3_wz07_tree_page value = var:wz13_history_4_wz07_tree_page }
+}
+remove_variable = wz13_history_3_wz13_hold_rite
+if = { limit = { has_variable = wz13_history_4_wz13_hold_rite } set_variable = { name = wz13_history_3_wz13_hold_rite value = var:wz13_history_4_wz13_hold_rite }
+}
+remove_variable = wz13_history_3_wz13_mark
+if = { limit = { has_variable = wz13_history_4_wz13_mark } set_variable = { name = wz13_history_3_wz13_mark value = var:wz13_history_4_wz13_mark }
+}
+remove_variable = wz13_history_4_wz12_query_tenet
+remove_variable = wz13_history_4_wz12_query_doctrine
+remove_variable = wz13_history_4_wz12_read_rite
+remove_variable = wz13_history_4_wz12_query
+remove_variable = wz13_history_4_wz12_return
+remove_variable = wz13_history_4_wzsy_yanxue_knowledge_page
+remove_variable = wz13_history_4_wzsy_yanxue_page
+remove_variable = wz13_history_4_wz13_compare
+remove_variable = wz13_history_4_wz07_only_unknown
+remove_variable = wz13_history_4_wz9_show_followers
+remove_variable = wz13_history_4_wz12_tree
+remove_variable = wz13_history_4_wz07_tree_page
+remove_variable = wz13_history_4_wz13_hold_rite
+remove_variable = wz13_history_4_wz13_mark
+remove_variable = wz13_teacher_1
+remove_variable = wz13_teacher_2
+remove_variable = wz13_teacher_3
+
+if = { limit = { var:wzsy_yanxue_page = flag:catalogue }
+ wz12_collect_rites_effect = yes wz13_stances_effect = yes
+}
+if = { limit = { var:wzsy_yanxue_page = flag:related }
+ if = { limit = { has_variable = wz07_only_unknown } wz13_teachers_effect = yes }
+ if = { limit = { NOT = { exists = var:wz12_read_rite } } wz12_collect_rites_effect = yes }
+}
+
+} }
+}
+
+wz13_stance = {
+scope = character
+saved_scopes = { tenet }
+is_valid = { exists = scope:tenet }
+effect = { if = { limit = { exists = scope:tenet }
+wz13_push_effect = yes remove_variable = wz13_hold_rite remove_variable = wz12_query_tenet remove_variable = wz12_query_doctrine
+set_variable = { name = wz12_query_tenet value = scope:tenet }
+set_variable = { name = wz12_return value = var:wzsy_yanxue_page }
+set_variable = { name = wz12_query value = flag:stance }
+remove_variable = wz12_read_rite remove_variable = wz12_tree
+set_variable = { name = wzsy_yanxue_page value = flag:related }
+clear_variable_list = wz12_queryset_faiths save_temporary_scope_as = wz12_p every_religion_global = { every_faith = { save_temporary_scope_as = wz12_f scope:wz12_p = { add_to_variable_list = { name = wz12_queryset_faiths target = scope:wz12_f } } } }
+} }
+}
+wz13_single = {
+scope = character
+is_shown = { any_in_list = { variable = wz12_results count = 1 always = yes } }
+}
+
+wz13_source_tenet = {
+scope = character
+saved_scopes = { tenet }
+is_valid = { exists = scope:tenet }
+effect = { if = { limit = { exists = scope:tenet }
+wz13_push_effect = yes remove_variable = wz13_hold_rite remove_variable = wz07_only_unknown remove_variable = wz13_compare remove_variable = wz13_mark remove_variable = wz12_query_tenet remove_variable = wz12_query_doctrine
+set_variable = { name = wz12_query_tenet value = scope:tenet }
+set_variable = { name = wz12_return value = var:wzsy_yanxue_page }
+set_variable = { name = wz12_query value = flag:source }
+remove_variable = wz12_read_rite remove_variable = wz12_tree
+set_variable = { name = wzsy_yanxue_page value = flag:related }
+wz12_collect_rites_effect = yes
+} }
+}
+wz13_study_tenet = {
+scope = character
+saved_scopes = { tenet }
+is_shown = { exists = scope:tenet NOT = { knows_tenet = scope:tenet } }
+}
+
+wz13_inspect_tenet = {
+scope = character
+saved_scopes = { tenet }
+is_valid = { exists = scope:tenet }
+effect = { if = { limit = { exists = scope:tenet }
+wz13_push_effect = yes
+remove_localized_text = wz14_q_reverse
+if = { limit = { var:wzsy_yanxue_page = flag:related } set_variable = { name = wz13_hold_rite value = yes }
+}
+set_variable = { name = wzsy_yanxue_page value = flag:catalogue }
+remove_variable = wz12_return
+remove_variable = wz12_legacy_catalogue
+remove_variable = wz12_query_doctrine
+remove_variable = wz12_query_tenet
+set_variable = { name = wz12_query_tenet value = scope:tenet }
+set_variable = { name = wzsy_yanxue_knowledge_page value = flag:tenet }
+set_variable = { name = wz12_query value = flag:adopt }
+wz12_collect_rites_effect = yes
+wz13_stances_effect = yes
+if = { limit = { NOT = { has_variable_list = wz07_sorted } } wz07_sorted_effect = yes }
+} }
+}
+
+wz13_player_tenet = {
+scope = character
+saved_scopes = { tenet }
+is_shown = { rite = { rite_has_tenet = scope:tenet } }
+}
+
+wz13_source_doctrine = {
+scope = character
+saved_scopes = { doctrine }
+is_valid = { exists = scope:doctrine }
+effect = { if = { limit = { exists = scope:doctrine }
+wz13_push_effect = yes remove_variable = wz13_hold_rite remove_variable = wz07_only_unknown remove_variable = wz13_compare remove_variable = wz13_mark remove_variable = wz12_query_tenet remove_variable = wz12_query_doctrine
+set_variable = { name = wz12_query_doctrine value = scope:doctrine }
+set_variable = { name = wz12_return value = var:wzsy_yanxue_page }
+set_variable = { name = wz12_query value = flag:source }
+remove_variable = wz12_read_rite remove_variable = wz12_tree
+set_variable = { name = wzsy_yanxue_page value = flag:related }
+wz12_collect_rites_effect = yes
+} }
+}
+wz13_study_doctrine = {
+scope = character
+saved_scopes = { doctrine }
+is_shown = { exists = scope:doctrine NOT = { knows_doctrine = scope:doctrine } scope:doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } }
+}
+
+wz13_inspect_doctrine = {
+scope = character
+saved_scopes = { doctrine }
+is_valid = { exists = scope:doctrine }
+effect = { if = { limit = { exists = scope:doctrine }
+wz13_push_effect = yes
+remove_localized_text = wz14_q_reverse
+if = { limit = { var:wzsy_yanxue_page = flag:related } set_variable = { name = wz13_hold_rite value = yes }
+}
+set_variable = { name = wzsy_yanxue_page value = flag:catalogue }
+remove_variable = wz12_return
+remove_variable = wz12_legacy_catalogue
+remove_variable = wz12_query_doctrine
+remove_variable = wz12_query_tenet
+set_variable = { name = wz12_query_doctrine value = scope:doctrine }
+set_variable = { name = wzsy_yanxue_knowledge_page value = flag:doctrine }
+set_variable = { name = wz12_query value = flag:adopt }
+wz12_collect_rites_effect = yes
+wz13_stances_effect = yes
+if = { limit = { NOT = { has_variable_list = wz07_sorted } } wz07_sorted_effect = yes }
+} }
+}
+
+wz13_player_doctrine = {
+scope = character
+saved_scopes = { doctrine }
+is_shown = { rite = { rite_has_doctrine = scope:doctrine } }
+}
+
+wz13_visit = {
+scope = character
+saved_scopes = { rite }
+is_valid = { exists = scope:rite }
+effect = { if = { limit = { exists = scope:rite }
+wz13_push_effect = yes
+set_variable = { name = wzsy_yanxue_page value = flag:related }
+set_variable = { name = wz12_return value = flag:catalogue }
+set_variable = { name = wz12_read_rite value = scope:rite }
+set_variable = { name = wz13_mark value = yes }
+remove_variable = wz12_legacy_related
+remove_variable = wz07_only_unknown
+remove_variable = wz13_compare
+remove_variable = wz9_show_followers
+remove_variable = wz13_hold_rite
+remove_variable = wz13_teacher_1
+remove_variable = wz13_teacher_2
+remove_variable = wz13_teacher_3
+
+} }
+}
+
+wz13_editor_read = {
+scope = character
+is_valid = { exists = var:wz12_edit }
+effect = { if = { limit = { exists = var:wz12_edit }
+wz13_push_effect = yes
+set_variable = { name = wzsy_yanxue_page value = flag:related }
+set_variable = { name = wz12_read_rite value = var:wz12_edit }
+set_variable = { name = wz12_query value = flag:all }
+remove_variable = wz12_legacy_related
+remove_variable = wz07_only_unknown
+remove_variable = wz13_compare
+remove_variable = wz9_show_followers
+remove_variable = wz13_mark
+remove_variable = wz13_hold_rite
+remove_variable = wz13_teacher_1
+remove_variable = wz13_teacher_2
+remove_variable = wz13_teacher_3
+
+} }
+}
+
+wz13_filter_known = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+remove_variable = wz13_known
+remove_variable = wz13_unknown
+set_variable = { name = wz13_known value = yes }
+
+} }
+}
+
+wz13_filter_unknown = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+remove_variable = wz13_known
+remove_variable = wz13_unknown
+set_variable = { name = wz13_unknown value = yes }
+
+} }
+}
+
+wz13_filter_all = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+remove_variable = wz13_known
+remove_variable = wz13_unknown
+
+} }
+}
+
+wz13_clear_swap = {
+scope = character
+is_valid = { is_ai = no }
+effect = { if = { limit = { is_ai = no }
+remove_variable = wz13_new_slot
+remove_variable = wz13_old_slot
+
+} }
+}
+
+wz13_pick_old = {
+scope = character
+saved_scopes = { tenet }
+is_valid = { exists = scope:tenet has_personal_tenet = scope:tenet }
+effect = { if = { limit = { exists = scope:tenet has_personal_tenet = scope:tenet }
+set_variable = { name = wz13_old_slot value = scope:tenet }
+if = { limit = { exists = var:wz13_new_slot } wz13_apply_swap_effect = yes }
+} }
+}
+
+wz13_pick_new = {
+scope = character
+saved_scopes = { tenet }
+is_valid = { exists = scope:tenet NOT = { has_personal_tenet = scope:tenet } }
+effect = { if = { limit = { exists = scope:tenet NOT = { has_personal_tenet = scope:tenet } }
+set_variable = { name = wz13_new_slot value = scope:tenet }
+if = { limit = { exists = var:wz13_old_slot } wz13_apply_swap_effect = yes }
+} }
+}
+
+wz13_visible_doctrine_gender = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_gender_male_dominated } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_gender_male_dominated } doctrine:doctrine_gender_male_dominated = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_gender_equal } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_gender_equal } doctrine:doctrine_gender_equal = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_gender_female_dominated } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_gender_female_dominated } doctrine:doctrine_gender_female_dominated = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_gender = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_gender = yes }
+}
+
+wz13_visible_doctrine_pluralism = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_pluralism_fundamentalist } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_pluralism_fundamentalist } doctrine:doctrine_pluralism_fundamentalist = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_pluralism_righteous } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_pluralism_righteous } doctrine:doctrine_pluralism_righteous = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_pluralism_pluralistic } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_pluralism_pluralistic } doctrine:doctrine_pluralism_pluralistic = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_pluralism = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_pluralism = yes }
+}
+
+wz13_visible_doctrine_theocracy = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_theocracy_temporal } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_theocracy_temporal } doctrine:doctrine_theocracy_temporal = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_theocracy_lay_clergy } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_theocracy_lay_clergy } doctrine:doctrine_theocracy_lay_clergy = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_theocracy = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_theocracy = yes }
+}
+
+wz13_visible_doctrine_head_of_faith = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_no_head } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_no_head } doctrine:doctrine_no_head = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_spiritual_head } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_spiritual_head } doctrine:doctrine_spiritual_head = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_temporal_head } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_temporal_head } doctrine:doctrine_temporal_head = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_head_of_faith = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_head_of_faith = yes }
+}
+
+wz13_visible_doctrine_pilgrimage = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_pilgrimage_forbidden } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_pilgrimage_forbidden } doctrine:doctrine_pilgrimage_forbidden = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_pilgrimage_encouraged } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_pilgrimage_encouraged } doctrine:doctrine_pilgrimage_encouraged = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_pilgrimage_local_rites } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_pilgrimage_local_rites } doctrine:doctrine_pilgrimage_local_rites = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_pilgrimage_mandatory } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_pilgrimage_mandatory } doctrine:doctrine_pilgrimage_mandatory = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_pilgrimage_mandatory_hajj } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_pilgrimage_mandatory_hajj } doctrine:doctrine_pilgrimage_mandatory_hajj = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_pilgrimage = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_pilgrimage = yes }
+}
+
+wz13_visible_doctrine_theism = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_monotheist } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_monotheist } doctrine:doctrine_monotheist = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_polytheist } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_polytheist } doctrine:doctrine_polytheist = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_theism = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_theism = yes }
+}
+
+wz13_visible_doctrine_muhammad_succession = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = muhammad_succession_sunni_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:muhammad_succession_sunni_doctrine } doctrine:muhammad_succession_sunni_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = muhammad_succession_shia_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:muhammad_succession_shia_doctrine } doctrine:muhammad_succession_shia_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = muhammad_succession_muhakkima_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:muhammad_succession_muhakkima_doctrine } doctrine:muhammad_succession_muhakkima_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = muhammad_succession_zandaqa_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:muhammad_succession_zandaqa_doctrine } doctrine:muhammad_succession_zandaqa_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_muhammad_succession = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_muhammad_succession = yes }
+}
+
+wz13_visible_doctrine_temple_authority = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = temple_authority_rabbinic_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:temple_authority_rabbinic_doctrine } doctrine:temple_authority_rabbinic_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = temple_authority_toric_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:temple_authority_toric_doctrine } doctrine:temple_authority_toric_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = temple_authority_kohanim_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:temple_authority_kohanim_doctrine } doctrine:temple_authority_kohanim_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = temple_authority_samaritan_torah_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:temple_authority_samaritan_torah_doctrine } doctrine:temple_authority_samaritan_torah_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_temple_authority = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_temple_authority = yes }
+}
+
+wz13_visible_doctrine_zoroastrian_branches = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_major_branch_behdin } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_major_branch_behdin } doctrine:doctrine_major_branch_behdin = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_heretic_branch_zandik } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_heretic_branch_zandik } doctrine:doctrine_heretic_branch_zandik = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_zoroastrian_branches = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_zoroastrian_branches = yes }
+}
+
+wz13_visible_special_tolerance = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_ecumenical_christian } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_ecumenical_christian } doctrine:special_doctrine_ecumenical_christian = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_ecumenical_miaphysite } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_ecumenical_miaphysite } doctrine:special_doctrine_ecumenical_miaphysite = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_special_tolerance = {
+scope = character
+is_shown = { wz13_has_diff_special_tolerance = yes }
+}
+
+wz13_visible_is_christian_faith = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_is_christian_faith } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_is_christian_faith } doctrine:special_doctrine_is_christian_faith = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_is_christian_faith = {
+scope = character
+is_shown = { wz13_has_diff_is_christian_faith = yes }
+}
+
+wz13_visible_is_islamic_faith = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_is_islamic_faith } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_is_islamic_faith } doctrine:special_doctrine_is_islamic_faith = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_is_islamic_faith = {
+scope = character
+is_shown = { wz13_has_diff_is_islamic_faith = yes }
+}
+
+wz13_visible_is_jewish_faith = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_is_jewish_faith } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_is_jewish_faith } doctrine:special_doctrine_is_jewish_faith = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_is_jewish_faith = {
+scope = character
+is_shown = { wz13_has_diff_is_jewish_faith = yes }
+}
+
+wz13_visible_is_eastern_faith = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_is_eastern_faith } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_is_eastern_faith } doctrine:special_doctrine_is_eastern_faith = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_is_eastern_faith = {
+scope = character
+is_shown = { wz13_has_diff_is_eastern_faith = yes }
+}
+
+wz13_visible_is_sinitic_faith = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_is_sinitic_faith } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_is_sinitic_faith } doctrine:special_doctrine_is_sinitic_faith = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_is_sinitic_faith = {
+scope = character
+is_shown = { wz13_has_diff_is_sinitic_faith = yes }
+}
+
+wz13_visible_is_gnostic_faith = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_is_gnostic_faith } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_is_gnostic_faith } doctrine:special_doctrine_is_gnostic_faith = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_is_gnostic_faith = {
+scope = character
+is_shown = { wz13_has_diff_is_gnostic_faith = yes }
+}
+
+wz13_visible_is_yazidi_faith = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_is_yazidi_faith } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_is_yazidi_faith } doctrine:special_doctrine_is_yazidi_faith = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_is_yazidi_faith = {
+scope = character
+is_shown = { wz13_has_diff_is_yazidi_faith = yes }
+}
+
+wz13_visible_nudity_doctrine = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_naked_priests } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_naked_priests } doctrine:special_doctrine_naked_priests = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_nudity_doctrine = {
+scope = character
+is_shown = { wz13_has_diff_nudity_doctrine = yes }
+}
+
+wz13_visible_ahimsa_doctrine = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_ahimsa } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_ahimsa } doctrine:special_doctrine_ahimsa = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_ahimsa_doctrine = {
+scope = character
+is_shown = { wz13_has_diff_ahimsa_doctrine = yes }
+}
+
+wz13_visible_divine_destiny = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = divine_destiny_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:divine_destiny_doctrine } doctrine:divine_destiny_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_divine_destiny = {
+scope = character
+is_shown = { wz13_has_diff_divine_destiny = yes }
+}
+
+wz13_visible_adoptionist_school = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_adoptionist_school_elipandic_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_adoptionist_school_elipandic_doctrine } doctrine:special_doctrine_adoptionist_school_elipandic_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_adoptionist_school_felicitous_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_adoptionist_school_felicitous_doctrine } doctrine:special_doctrine_adoptionist_school_felicitous_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_adoptionist_school_radical_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_adoptionist_school_radical_doctrine } doctrine:special_doctrine_adoptionist_school_radical_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_adoptionist_school = {
+scope = character
+is_shown = { wz13_has_diff_adoptionist_school = yes }
+}
+
+wz13_visible_not_allowed_to_hof = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_not_allowed_to_hof } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_not_allowed_to_hof } doctrine:special_doctrine_not_allowed_to_hof = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_prophecy_of_malachi } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_prophecy_of_malachi } doctrine:special_doctrine_prophecy_of_malachi = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_not_allowed_to_hof = {
+scope = character
+is_shown = { wz13_has_diff_not_allowed_to_hof = yes }
+}
+
+wz13_visible_full_tolerance = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_full_tolerance } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_full_tolerance } doctrine:special_doctrine_full_tolerance = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_full_tolerance = {
+scope = character
+is_shown = { wz13_has_diff_full_tolerance = yes }
+}
+
+wz13_visible_has_jizya_doctrine = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_jizya } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_jizya } doctrine:special_doctrine_jizya = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_has_jizya_doctrine = {
+scope = character
+is_shown = { wz13_has_diff_has_jizya_doctrine = yes }
+}
+
+wz13_visible_immaterial_harmony = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_immaterial_harmony } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_immaterial_harmony } doctrine:special_doctrine_immaterial_harmony = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_immaterial_harmony = {
+scope = character
+is_shown = { wz13_has_diff_immaterial_harmony = yes }
+}
+
+wz13_visible_pope_blessing = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_pope_blessing } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_pope_blessing } doctrine:special_doctrine_pope_blessing = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_pope_blessing = {
+scope = character
+is_shown = { wz13_has_diff_pope_blessing = yes }
+}
+
+wz13_visible_doctrine_marriage_type = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_monogamy } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_monogamy } doctrine:doctrine_monogamy = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_polygamy } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_polygamy } doctrine:doctrine_polygamy = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_concubines } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_concubines } doctrine:doctrine_concubines = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_marriage_type = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_marriage_type = yes }
+}
+
+wz13_visible_doctrine_divorce = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_divorce_disallowed } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_divorce_disallowed } doctrine:doctrine_divorce_disallowed = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_divorce_approval } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_divorce_approval } doctrine:doctrine_divorce_approval = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_divorce_allowed } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_divorce_allowed } doctrine:doctrine_divorce_allowed = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_divorce = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_divorce = yes }
+}
+
+wz13_visible_doctrine_bastardry = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_bastardry_none } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_bastardry_none } doctrine:doctrine_bastardry_none = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_bastardry_legitimization } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_bastardry_legitimization } doctrine:doctrine_bastardry_legitimization = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_bastardry_all } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_bastardry_all } doctrine:doctrine_bastardry_all = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_bastardry = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_bastardry = yes }
+}
+
+wz13_visible_doctrine_consanguinity = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_consanguinity_dynastic } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_consanguinity_dynastic } doctrine:doctrine_consanguinity_dynastic = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_consanguinity_restricted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_consanguinity_restricted } doctrine:doctrine_consanguinity_restricted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_consanguinity_cousins } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_consanguinity_cousins } doctrine:doctrine_consanguinity_cousins = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_consanguinity_aunt_nephew_and_uncle_niece } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_consanguinity_aunt_nephew_and_uncle_niece } doctrine:doctrine_consanguinity_aunt_nephew_and_uncle_niece = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_consanguinity_unrestricted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_consanguinity_unrestricted } doctrine:doctrine_consanguinity_unrestricted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_consanguinity = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_consanguinity = yes }
+}
+
+wz13_visible_doctrine_homosexuality = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_homosexuality_crime } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_homosexuality_crime } doctrine:doctrine_homosexuality_crime = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_homosexuality_shunned } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_homosexuality_shunned } doctrine:doctrine_homosexuality_shunned = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_homosexuality_accepted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_homosexuality_accepted } doctrine:doctrine_homosexuality_accepted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_homosexuality = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_homosexuality = yes }
+}
+
+wz13_visible_doctrine_deviancy = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_deviancy_crime } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_deviancy_crime } doctrine:doctrine_deviancy_crime = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_deviancy_shunned } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_deviancy_shunned } doctrine:doctrine_deviancy_shunned = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_deviancy_accepted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_deviancy_accepted } doctrine:doctrine_deviancy_accepted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_deviancy_virtuous } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_deviancy_virtuous } doctrine:doctrine_deviancy_virtuous = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_deviancy = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_deviancy = yes }
+}
+
+wz13_visible_doctrine_adultery_men = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_adultery_men_crime } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_adultery_men_crime } doctrine:doctrine_adultery_men_crime = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_adultery_men_shunned } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_adultery_men_shunned } doctrine:doctrine_adultery_men_shunned = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_adultery_men_accepted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_adultery_men_accepted } doctrine:doctrine_adultery_men_accepted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_adultery_men = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_adultery_men = yes }
+}
+
+wz13_visible_doctrine_adultery_women = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_adultery_women_crime } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_adultery_women_crime } doctrine:doctrine_adultery_women_crime = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_adultery_women_shunned } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_adultery_women_shunned } doctrine:doctrine_adultery_women_shunned = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_adultery_women_accepted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_adultery_women_accepted } doctrine:doctrine_adultery_women_accepted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_adultery_women = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_adultery_women = yes }
+}
+
+wz13_visible_doctrine_kinslaying = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_kinslaying_any_dynasty_member_crime } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_kinslaying_any_dynasty_member_crime } doctrine:doctrine_kinslaying_any_dynasty_member_crime = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_kinslaying_extended_family_crime } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_kinslaying_extended_family_crime } doctrine:doctrine_kinslaying_extended_family_crime = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_kinslaying_close_kin_crime } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_kinslaying_close_kin_crime } doctrine:doctrine_kinslaying_close_kin_crime = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_kinslaying_shunned } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_kinslaying_shunned } doctrine:doctrine_kinslaying_shunned = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_kinslaying_accepted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_kinslaying_accepted } doctrine:doctrine_kinslaying_accepted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_kinslaying = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_kinslaying = yes }
+}
+
+wz13_visible_doctrine_witchcraft = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_witchcraft_crime } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_witchcraft_crime } doctrine:doctrine_witchcraft_crime = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_witchcraft_shunned } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_witchcraft_shunned } doctrine:doctrine_witchcraft_shunned = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_witchcraft_accepted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_witchcraft_accepted } doctrine:doctrine_witchcraft_accepted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_witchcraft_virtuous } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_witchcraft_virtuous } doctrine:doctrine_witchcraft_virtuous = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_witchcraft = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_witchcraft = yes }
+}
+
+wz13_visible_doctrine_clerical_function = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_function_taxation } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_function_taxation } doctrine:doctrine_clerical_function_taxation = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_function_alms_and_pacification } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_function_alms_and_pacification } doctrine:doctrine_clerical_function_alms_and_pacification = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_function_recruitment } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_function_recruitment } doctrine:doctrine_clerical_function_recruitment = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_clerical_function = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_clerical_function = yes }
+}
+
+wz13_visible_doctrine_clerical_gender = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_gender_male_only } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_gender_male_only } doctrine:doctrine_clerical_gender_male_only = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_gender_female_only } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_gender_female_only } doctrine:doctrine_clerical_gender_female_only = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_gender_either } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_gender_either } doctrine:doctrine_clerical_gender_either = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_clerical_gender = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_clerical_gender = yes }
+}
+
+wz13_visible_doctrine_clerical_marriage = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_marriage_allowed } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_marriage_allowed } doctrine:doctrine_clerical_marriage_allowed = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_marriage_disallowed } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_marriage_disallowed } doctrine:doctrine_clerical_marriage_disallowed = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_clerical_marriage = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_clerical_marriage = yes }
+}
+
+wz13_visible_doctrine_clerical_succession = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_succession_temporal_appointment } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_succession_temporal_appointment } doctrine:doctrine_clerical_succession_temporal_appointment = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_succession_spiritual_appointment } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_succession_spiritual_appointment } doctrine:doctrine_clerical_succession_spiritual_appointment = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_succession_temporal_fixed_appointment } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_succession_temporal_fixed_appointment } doctrine:doctrine_clerical_succession_temporal_fixed_appointment = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_succession_spiritual_fixed_appointment } doctrine:doctrine_clerical_succession_spiritual_fixed_appointment = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_clerical_succession_conditional } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_clerical_succession_conditional } doctrine:doctrine_clerical_succession_conditional = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_clerical_succession = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_clerical_succession = yes }
+}
+
+wz13_visible_monasticism_group = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_monasticism_encouraged } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_monasticism_encouraged } doctrine:doctrine_monasticism_encouraged = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_monasticism_accepted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_monasticism_accepted } doctrine:doctrine_monasticism_accepted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_monasticism_absent } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_monasticism_absent } doctrine:doctrine_monasticism_absent = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_monasticism_forbidden } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_monasticism_forbidden } doctrine:doctrine_monasticism_forbidden = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_monasticism_group = {
+scope = character
+is_shown = { wz13_has_diff_monasticism_group = yes }
+}
+
+wz13_visible_sacraments_group = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_sacraments_central } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_sacraments_central } doctrine:doctrine_sacraments_central = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_sacraments_absent } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_sacraments_absent } doctrine:doctrine_sacraments_absent = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_sacraments_group = {
+scope = character
+is_shown = { wz13_has_diff_sacraments_group = yes }
+}
+
+wz13_visible_doctrine_funeral = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_funeral_stoic } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_funeral_stoic } doctrine:doctrine_funeral_stoic = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_funeral_bewailment } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_funeral_bewailment } doctrine:doctrine_funeral_bewailment = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_funeral_cremation } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_funeral_cremation } doctrine:doctrine_funeral_cremation = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_funeral_sky_burial } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_funeral_sky_burial } doctrine:doctrine_funeral_sky_burial = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_funeral_mummification } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_funeral_mummification } doctrine:doctrine_funeral_mummification = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_family_rites } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_family_rites } doctrine:doctrine_family_rites = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_funeral = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_funeral = yes }
+}
+
+wz13_visible_doctrine_coronation = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_no_anointment } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_no_anointment } doctrine:doctrine_no_anointment = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_anointment_permitted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_anointment_permitted } doctrine:doctrine_anointment_permitted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_imperial_anointment } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_imperial_anointment } doctrine:doctrine_imperial_anointment = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_coronation = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_coronation = yes }
+}
+
+wz13_visible_alcohol_restrictions = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_alcohol_permitted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_alcohol_permitted } doctrine:doctrine_alcohol_permitted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_alcohol_highborn_only } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_alcohol_highborn_only } doctrine:doctrine_alcohol_highborn_only = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_alcohol_forbidden } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_alcohol_forbidden } doctrine:special_doctrine_alcohol_forbidden = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_alcohol_restrictions = {
+scope = character
+is_shown = { wz13_has_diff_alcohol_restrictions = yes }
+}
+
+wz13_visible_dietary_restrictions = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_meat_only } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_meat_only } doctrine:special_doctrine_meat_only = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_diet_unrestricted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_diet_unrestricted } doctrine:doctrine_diet_unrestricted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_meat_forbidden_temples } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_meat_forbidden_temples } doctrine:special_doctrine_meat_forbidden_temples = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_meat_forbidden_temples_fish } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_meat_forbidden_temples_fish } doctrine:special_doctrine_meat_forbidden_temples_fish = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_meat_forbidden_fish } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_meat_forbidden_fish } doctrine:special_doctrine_meat_forbidden_fish = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_meat_forbidden } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_meat_forbidden } doctrine:special_doctrine_meat_forbidden = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_nothing_of_the_slain } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_nothing_of_the_slain } doctrine:special_doctrine_nothing_of_the_slain = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_dietary_restrictions = {
+scope = character
+is_shown = { wz13_has_diff_dietary_restrictions = yes }
+}
+
+wz13_visible_doctrine_usury = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_usury_accepted } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_usury_accepted } doctrine:doctrine_usury_accepted = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_usury_discouraged } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_usury_discouraged } doctrine:doctrine_usury_discouraged = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_usury_outsiders_only } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_usury_outsiders_only } doctrine:doctrine_usury_outsiders_only = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_usury_forbidden } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_usury_forbidden } doctrine:doctrine_usury_forbidden = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_doctrine_usury = {
+scope = character
+is_shown = { wz13_has_diff_doctrine_usury = yes }
+}
+
+wz13_visible_hostility_group = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = abrahamic_hostility_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:abrahamic_hostility_doctrine } doctrine:abrahamic_hostility_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = pagan_hostility_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:pagan_hostility_doctrine } doctrine:pagan_hostility_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = eastern_hostility_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:eastern_hostility_doctrine } doctrine:eastern_hostility_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = sinitic_hostility_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:sinitic_hostility_doctrine } doctrine:sinitic_hostility_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_hostility_group = {
+scope = character
+is_shown = { wz13_has_diff_hostility_group = yes }
+}
+
+wz13_visible_is_hostile_to_maitreya = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_maitreya_hostility } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_maitreya_hostility } doctrine:special_doctrine_maitreya_hostility = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_is_maitreya } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_is_maitreya } doctrine:special_doctrine_is_maitreya = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_is_hostile_to_maitreya = {
+scope = character
+is_shown = { wz13_has_diff_is_hostile_to_maitreya = yes }
+}
+
+wz13_visible_christian_tradition_classification = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_is_western_christian_faith } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_is_western_christian_faith } doctrine:special_doctrine_is_western_christian_faith = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_is_eastern_christian_faith } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_is_eastern_christian_faith } doctrine:special_doctrine_is_eastern_christian_faith = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_christian_tradition_classification = {
+scope = character
+is_shown = { wz13_has_diff_christian_tradition_classification = yes }
+}
+
+wz13_visible_preservation = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_scriptural } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_scriptural } doctrine:doctrine_scriptural = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_mythic_literary } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_mythic_literary } doctrine:doctrine_mythic_literary = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = doctrine_oral_storytelling } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:doctrine_oral_storytelling } doctrine:doctrine_oral_storytelling = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_preservation = {
+scope = character
+is_shown = { wz13_has_diff_preservation = yes }
+}
+
+wz13_visible_has_clerical_electors = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = special_doctrine_has_clerical_electors } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:special_doctrine_has_clerical_electors } doctrine:special_doctrine_has_clerical_electors = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_has_clerical_electors = {
+scope = character
+is_shown = { wz13_has_diff_has_clerical_electors = yes }
+}
+
+wz13_visible_heresy_hostility = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = heresy_hostility_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:heresy_hostility_doctrine } doctrine:heresy_hostility_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_heresy_hostility = {
+scope = character
+is_shown = { wz13_has_diff_heresy_hostility = yes }
+}
+
+wz13_visible_unreformed_faith = {
+scope = character
+is_shown = { exists = var:wz12_read_rite OR = { AND = { var:wz12_read_rite = { rite_has_doctrine = unreformed_faith_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:unreformed_faith_doctrine } doctrine:unreformed_faith_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } AND = { var:wz12_read_rite = { rite_has_doctrine = west_african_unreformed_faith_doctrine } OR = { NOT = { has_variable = wz07_only_unknown } AND = { NOT = { knows_doctrine = doctrine:west_african_unreformed_faith_doctrine } doctrine:west_african_unreformed_faith_doctrine = { passive_rite_learning_doctrine_is_learnable_trigger = yes } } } } } }
+}
+
+wz13_diff_unreformed_faith = {
+scope = character
+is_shown = { wz13_has_diff_unreformed_faith = yes }
+}
+
+wz13_has_differences = {
+scope = character
+is_shown = { OR = { wz13_has_diff_doctrine_gender = yes wz13_has_diff_doctrine_pluralism = yes wz13_has_diff_doctrine_theocracy = yes wz13_has_diff_doctrine_head_of_faith = yes wz13_has_diff_doctrine_pilgrimage = yes wz13_has_diff_doctrine_theism = yes wz13_has_diff_doctrine_muhammad_succession = yes wz13_has_diff_doctrine_temple_authority = yes wz13_has_diff_doctrine_zoroastrian_branches = yes wz13_has_diff_special_tolerance = yes wz13_has_diff_is_christian_faith = yes wz13_has_diff_is_islamic_faith = yes wz13_has_diff_is_jewish_faith = yes wz13_has_diff_is_eastern_faith = yes wz13_has_diff_is_sinitic_faith = yes wz13_has_diff_is_gnostic_faith = yes wz13_has_diff_is_yazidi_faith = yes wz13_has_diff_nudity_doctrine = yes wz13_has_diff_ahimsa_doctrine = yes wz13_has_diff_divine_destiny = yes wz13_has_diff_adoptionist_school = yes wz13_has_diff_not_allowed_to_hof = yes wz13_has_diff_full_tolerance = yes wz13_has_diff_has_jizya_doctrine = yes wz13_has_diff_immaterial_harmony = yes wz13_has_diff_pope_blessing = yes wz13_has_diff_doctrine_marriage_type = yes wz13_has_diff_doctrine_divorce = yes wz13_has_diff_doctrine_bastardry = yes wz13_has_diff_doctrine_consanguinity = yes wz13_has_diff_doctrine_homosexuality = yes wz13_has_diff_doctrine_deviancy = yes wz13_has_diff_doctrine_adultery_men = yes wz13_has_diff_doctrine_adultery_women = yes wz13_has_diff_doctrine_kinslaying = yes wz13_has_diff_doctrine_witchcraft = yes wz13_has_diff_doctrine_clerical_function = yes wz13_has_diff_doctrine_clerical_gender = yes wz13_has_diff_doctrine_clerical_marriage = yes wz13_has_diff_doctrine_clerical_succession = yes wz13_has_diff_monasticism_group = yes wz13_has_diff_sacraments_group = yes wz13_has_diff_doctrine_funeral = yes wz13_has_diff_doctrine_coronation = yes wz13_has_diff_alcohol_restrictions = yes wz13_has_diff_dietary_restrictions = yes wz13_has_diff_doctrine_usury = yes wz13_has_diff_hostility_group = yes wz13_has_diff_is_hostile_to_maitreya = yes wz13_has_diff_christian_tradition_classification = yes wz13_has_diff_preservation = yes wz13_has_diff_has_clerical_electors = yes wz13_has_diff_heresy_hostility = yes wz13_has_diff_unreformed_faith = yes } }
+}

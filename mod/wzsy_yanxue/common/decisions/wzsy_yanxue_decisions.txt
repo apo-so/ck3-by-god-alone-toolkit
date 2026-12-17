@@ -1,0 +1,27 @@
+﻿wzsy_yanxue_open_manager_decision = {
+    decision_group_type = major
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
+    is_shown = { is_ai = no }
+    is_valid = { always = yes }
+    effect = {
+        custom_tooltip = wz07_open_summary
+        hidden_effect = {
+        wzsy_yanxue_clear_state_effect = yes wz07_sorted_effect = yes
+        if = {
+            limit = { exists = var:wz12_marked var:wz12_marked = { is_alive = yes } }
+            set_variable = { name = wzsy_yanxue_selected_character value = var:wz12_marked }
+        }
+        else = {
+            remove_variable = wz12_marked
+            set_variable = { name = wzsy_yanxue_selected_character value = this }
+        }
+        wzsy_yanxue_refresh_target_effect = yes
+        if = { limit = { has_variable = wz9_last_page } set_variable = { name = wzsy_yanxue_page value = var:wz9_last_page } } else = { set_variable = { name = wzsy_yanxue_page value = flag:personal } }
+        if = { limit = { var:wzsy_yanxue_page ?= flag:related } set_variable = { name = wz12_query value = flag:all } wz07_init_directory_effect = yes } wzsy_yanxue_refresh_visible_catalogue_effect = yes if = { limit = { var:wzsy_yanxue_page ?= flag:personal } wz14_open_effect = yes } if = { limit = { var:wzsy_yanxue_page ?= flag:editor } wzsy_yanxue_prepare_rite_editor_effect = yes if = { limit = { NOT = { exists = var:wz12_edit } } set_variable = { name = wz12_edit value = rite } } wz12_refresh_cores_effect = yes }
+        set_variable = { name = wzsy_yanxue_knowledge_page value = flag:tenet }
+        if = { limit = { var:wzsy_yanxue_page ?= flag:catalogue } rite = { random_rite_tenet = { save_scope_as = wz13_default } } if = { limit = { exists = scope:wz13_default } set_variable = { name = wz12_query_tenet value = scope:wz13_default } set_variable = { name = wz12_query value = flag:adopt } wz12_collect_rites_effect = yes wz13_stances_effect = yes } }
+        set_variable = { name = wzsy_yanxue_open value = yes }
+        }
+    }
+    ai_check_interval = 0
+}

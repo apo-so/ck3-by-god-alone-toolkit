@@ -1,0 +1,11 @@
+window = {
+    name = "wz07_search_event"
+    parentanchor = center widgetanchor = center layer = events
+    datacontext = "[EventWindow.AccessEventWindowData]"
+    using = Window_Background using = Window_Decoration
+    vbox = { set_parent_size_to_minimum = yes margin = { 24 18 } spacing = 8
+        text_label_left = { text = "[EventWindowData.GetTitle]" }
+        hbox = { name = "wz07_search_input" size = { 348 40 } }
+        vbox = { datamodel = "[EventWindowData.GetOptions]" item = { button_eventoption = { blockoverride "button_size" { size = { 348 34 } } } } }
+    }
+}

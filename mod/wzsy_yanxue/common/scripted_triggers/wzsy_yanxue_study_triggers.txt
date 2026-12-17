@@ -1,0 +1,17 @@
+﻿# Current scope = candidate character. Event chain freezes STUDENT and exact RITE.
+# Native eligibility is required by the user's "能研习" shortlist, not an invented gameplay gate.
+wzsy_yanxue_study_candidate_trigger = {
+    exists = scope:wzsy_yanxue_study_student
+    exists = scope:wzsy_yanxue_study_rite
+    is_alive = yes
+    in_diplomatic_range = scope:wzsy_yanxue_study_student
+    opinion = { target = scope:wzsy_yanxue_study_student value >= wz12_envoy_opinion_needed }
+    exists = rite
+    rite = scope:wzsy_yanxue_study_rite
+    scope:wzsy_yanxue_study_student = {
+        is_character_interaction_valid = {
+            interaction = study_faith_interaction
+            recipient = prev
+        }
+    }
+}
