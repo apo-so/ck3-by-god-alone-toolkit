@@ -187,7 +187,7 @@ wzsy_yanxue_open_personal_sgui = {
             wz13_reset_effect = yes
             set_variable = { name = wzsy_yanxue_page value = flag:personal }
             remove_variable = wz9_pick_target remove_variable = wz9_show_followers remove_variable = wzsy_yanxue_result
-            set_variable = { name = wz9_last_page value = flag:personal } wz07_sorted_effect = yes
+            set_variable = { name = wz9_last_page value = flag:personal }
             wz14_open_effect = yes
         }
     }

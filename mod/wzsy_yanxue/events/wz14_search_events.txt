@@ -11,7 +11,7 @@ wz14_search.1 = {
         controller = { type = text data = { key = wz14_tquery default = { localization_key = wz14_current_t trigger = { has_variable = wz14_tquery } } } }
         setup_scope = { root = { save_scope_as = text_target } }
     }
-    option = { name = wz07_show_matches }
+    option = { name = wz07_show_matches hidden_effect = { set_variable = { name = wzcs_b_dirty value = 1 } } }
 }
 wz14_search.2 = {
     type = character_event
@@ -39,7 +39,7 @@ wz14_search.3 = {
         controller = { type = text data = { key = wz14_fquery default = { localization_key = wz14_current_f trigger = { has_variable = wz14_fquery } } } }
         setup_scope = { root = { save_scope_as = text_target } }
     }
-    option = { name = wz07_show_matches }
+    option = { name = wz07_show_matches hidden_effect = { set_variable = { name = wzcs_b_dirty value = 1 } } }
 }
 wz14_search.4 = {
     type = character_event

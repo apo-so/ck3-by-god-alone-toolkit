@@ -285,6 +285,7 @@ wz14_find = {
         if = {
             limit = { is_ai = no var:wzsy_yanxue_page ?= flag:personal  }
             wz14_clear_pick_effect = yes
+            set_variable = { name = wzcs_b_dirty value = 1 }
             if = {
                 limit = { has_variable = wz14_find }
                 wz14_clear_detail_effect = yes
@@ -649,6 +650,8 @@ wz14_tab_d = {
             wz14_clear_pick_effect = yes
             wz14_clear_detail_effect = yes
             wz14_findback_effect = yes
+            wz14_docs_effect = yes
+            wz14_count_doctrines_r2_effect = yes
             set_variable = { name = wz14_docs value = yes }
         }
     }
@@ -896,6 +899,7 @@ wz14_empty_t = {
             limit = { is_ai = no var:wzsy_yanxue_page ?= flag:personal  }
             remove_variable = wz14_menu
             remove_localized_text = wz14_tquery
+            wzcs_b_clear_effect = yes
         }
     }
 }
@@ -952,6 +956,7 @@ wz14_empty_f = {
             limit = { is_ai = no var:wzsy_yanxue_page ?= flag:personal  }
             remove_variable = wz14_menu
             remove_localized_text = wz14_fquery
+            wzcs_b_clear_effect = yes
         }
     }
 }

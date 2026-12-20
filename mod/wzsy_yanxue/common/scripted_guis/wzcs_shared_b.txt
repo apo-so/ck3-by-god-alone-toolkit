@@ -1,0 +1,92 @@
+﻿wzcs_b_live_member_gui = {
+    scope = character
+    saved_scopes = { wzcs_item }
+    is_shown = { exists = scope:wzcs_item wzcs_b_live_member = yes }
+}
+wzcs_b_row_gui = {
+    scope = character
+    saved_scopes = { wzcs_item }
+    is_shown = { exists = scope:wzcs_item wzcs_b_live_member = yes wzcs_b_any_mode_filters = yes }
+}
+wzcs_b_has_rows = {
+    scope = character
+    is_shown = {
+        wzcs_b_shown_count > 0
+    }
+}
+wzcs_b_need_row = {
+    scope = character
+    saved_scopes = { wzcs_item }
+    is_shown = { wzcs_b_needs_row = yes }
+}
+wzcs_b_init_needed = {
+    scope = character
+    is_shown = { NOT = { has_variable = wzcs_b_base_n } any_in_list = { variable = wz14_t_all always = yes } }
+}
+wzcs_b_init = {
+    scope = character
+    effect = { if = { limit = { NOT = { has_variable = wzcs_b_base_n } } wzcs_b_base_refresh_effect = yes } }
+}
+wzcs_b_needed = {
+    scope = character
+    is_shown = {
+        NOT = { has_variable = wzcs_b_busy }
+        OR = { NOT = { has_variable = wzcs_b_ready } has_variable = wzcs_b_dirty }
+        has_variable = wzcs_b_base_n
+        var:wzcs_b_base_n > 0
+    }
+}
+wzcs_b_begin = {
+    scope = character
+    effect = {
+        if = {
+            limit = { NOT = { has_variable = wzcs_b_busy } }
+            wzcs_b_request_effect = yes
+        }
+    }
+}
+wzcs_b_accept = {
+    scope = character
+    saved_scopes = { wzcs_item wzcs_hit wzcs_epoch }
+    effect = {
+        if = {
+            limit = {
+                wzcs_b_needs_row = yes
+                scope:wzcs_epoch ?= var:wzcs_b_epoch
+            }
+            add_to_variable_list = { name = wzcs_b_seen target = scope:wzcs_item }
+            change_variable = { name = wzcs_b_seen_n add = 1 }
+            if = {
+                limit = { scope:wzcs_hit ?= flag:yes }
+                add_to_variable_list = { name = wzcs_b_stage target = scope:wzcs_item }
+            }
+        }
+    }
+}
+wzcs_b_complete = {
+    scope = character
+    is_shown = { wzcs_b_complete_trigger = yes }
+}
+wzcs_b_publish = {
+    scope = character
+    effect = {
+        if = {
+            limit = { wzcs_b_complete_trigger = yes }
+            wzcs_b_publish_effect = yes
+        }
+    }
+}
+wzcs_b_clear = {
+    scope = character
+    effect = { wzcs_b_clear_effect = yes }
+}
+
+wzcs_b_restart = {
+    scope = character
+    effect = {
+        if = {
+            limit = { has_variable = wzcs_b_busy has_variable = wzcs_b_dirty }
+            wzcs_b_request_effect = yes
+        }
+    }
+}

@@ -1,7 +1,7 @@
 ﻿# Shared row/screen/heading count predicates: keep the displayed filters identical.
 template wz14_t_filtered_match {
     datacontext = "[Scope.TenetType]"
-    visible = "[And(And(Or(Or(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))), EqualTo_string(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')), TenetType.GetNameNoTooltip(GetPlayer.GetRite))), Or(EqualTo_string(Localize(Concatenate('wz14_match_t_', TenetType.GetKey)), '1'), Or(Or(And(GetScriptedGui('wz07_personal_group_core').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_core'), '1')), And(GetScriptedGui('wz07_personal_group_permitted').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_permitted'), '1'))), Or(And(GetScriptedGui('wz07_personal_group_known').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_known'), '1')), Or(And(GetScriptedGui('wz07_personal_group_prohibited').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_prohibited'), '1')), And(GetScriptedGui('wz07_personal_group_unknown').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_unknown'), '1'))))))), Or(Not(GetPlayer.MakeScope.Var('wz14_t_known').IsSet), GetScriptedGui('wzsy_yanxue_knows_tenet_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End))), And(Or(Not(GetPlayer.MakeScope.Var('wz14_t_unknown').IsSet), Not(GetScriptedGui('wzsy_yanxue_knows_tenet_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End))), Or(Not(GetPlayer.MakeScope.Var('wz14_t_held').IsSet), GetScriptedGui('wz12_is_personal').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End))))]"
+    visible = "[GetScriptedGui('wzcs_b_row_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wzcs_item', TenetType.MakeScope).End)]"
 }
 
 template wz14_d_filtered_match {
@@ -841,6 +841,95 @@ types Wz14PersonalBeliefsTypes {
                     size = { 55% 100% }
                     parentanchor = top|right widgetanchor = top|right
                     name = "wz14_personal_right"
+                    # Dot1 SharedViewB search projection; fixed overlay only, not a layout child.
+
+                    widget = {
+                        name = "wzcs_b_stage_one"
+                        size = { 0 0 }
+                        alwaystransparent = yes
+                        datamodel = "[GetPlayer.MakeScope.GetList(Select_CString(And(And(And(Not(GetPlayer.MakeScope.Var('wz14_docs').IsSet), Not(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))))),GetPlayer.MakeScope.Var('wzcs_b_busy').IsSet),GetPlayer.MakeScope.Var('wzcs_b_alt').IsSet), 'wz14_t_all', 'wzcs_b_never'))]"
+                        item = {
+                            widget = {
+                                size = { 0 0 }
+                                alwaystransparent = yes
+                                datacontext = "[Scope.TenetType]"
+                                state = {
+                                    name = "wzcs_b_sample_one"
+                                    trigger_when = "[GetScriptedGui('wzcs_b_need_row').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wzcs_item', TenetType.MakeScope).End)]"
+                                    on_start = "[GetScriptedGui('wzcs_b_accept').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wzcs_item', TenetType.MakeScope).AddScope('wzcs_hit', MakeScopeFlag(Select_CString(Or(Or(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))), EqualTo_string(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')), TenetType.GetNameNoTooltip(GetPlayer.GetRite))), Or(EqualTo_string(Localize(Concatenate('wz14_match_t_', TenetType.GetKey)), '1'), Or(Or(And(GetScriptedGui('wz07_personal_group_core').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_core'), '1')), And(GetScriptedGui('wz07_personal_group_permitted').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_permitted'), '1'))), Or(And(GetScriptedGui('wz07_personal_group_known').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_known'), '1')), Or(And(GetScriptedGui('wz07_personal_group_prohibited').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_prohibited'), '1')), And(GetScriptedGui('wz07_personal_group_unknown').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_unknown'), '1'))))))), 'yes', 'no'))).AddScope('wzcs_epoch', MakeScopeValue(GetPlayer.MakeScope.Var('wzcs_b_epoch').GetValue)).End)]"
+                                }
+                            }
+                        }
+                    }
+
+                    widget = {
+                        name = "wzcs_b_stage_two"
+                        size = { 0 0 }
+                        alwaystransparent = yes
+                        datamodel = "[GetPlayer.MakeScope.GetList(Select_CString(And(And(And(Not(GetPlayer.MakeScope.Var('wz14_docs').IsSet), Not(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))))),GetPlayer.MakeScope.Var('wzcs_b_busy').IsSet),Not(GetPlayer.MakeScope.Var('wzcs_b_alt').IsSet)), 'wz14_t_all', 'wzcs_b_never'))]"
+                        item = {
+                            widget = {
+                                size = { 0 0 }
+                                alwaystransparent = yes
+                                datacontext = "[Scope.TenetType]"
+                                state = {
+                                    name = "wzcs_b_sample_two"
+                                    trigger_when = "[GetScriptedGui('wzcs_b_need_row').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wzcs_item', TenetType.MakeScope).End)]"
+                                    on_start = "[GetScriptedGui('wzcs_b_accept').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wzcs_item', TenetType.MakeScope).AddScope('wzcs_hit', MakeScopeFlag(Select_CString(Or(Or(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))), EqualTo_string(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')), TenetType.GetNameNoTooltip(GetPlayer.GetRite))), Or(EqualTo_string(Localize(Concatenate('wz14_match_t_', TenetType.GetKey)), '1'), Or(Or(And(GetScriptedGui('wz07_personal_group_core').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_core'), '1')), And(GetScriptedGui('wz07_personal_group_permitted').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_permitted'), '1'))), Or(And(GetScriptedGui('wz07_personal_group_known').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_known'), '1')), Or(And(GetScriptedGui('wz07_personal_group_prohibited').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_prohibited'), '1')), And(GetScriptedGui('wz07_personal_group_unknown').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_unknown'), '1'))))))), 'yes', 'no'))).AddScope('wzcs_epoch', MakeScopeValue(GetPlayer.MakeScope.Var('wzcs_b_epoch').GetValue)).End)]"
+                                }
+                            }
+                        }
+                    }
+
+                    widget = {
+                        name = "wzcs_b_drift_guard"
+                        size = { 0 0 }
+                        alwaystransparent = yes
+                        datamodel = "[GetPlayer.MakeScope.GetList(Select_CString(And(And(And(Not(GetPlayer.MakeScope.Var('wz14_docs').IsSet), Not(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))))),Not(GetPlayer.MakeScope.Var('wzcs_b_busy').IsSet)),GetPlayer.MakeScope.Var('wzcs_b_ready').IsSet), 'wz14_t_all', 'wzcs_b_never'))]"
+                        item = {
+                            widget = {
+                                size = { 0 0 }
+                                alwaystransparent = yes
+                                datacontext = "[Scope.TenetType]"
+                                state = {
+                                    name = "wzcs_b_request_on_drift"
+                                    trigger_when = "[Not(EqualTo_string(Select_CString(Or(Or(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))), EqualTo_string(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')), TenetType.GetNameNoTooltip(GetPlayer.GetRite))), Or(EqualTo_string(Localize(Concatenate('wz14_match_t_', TenetType.GetKey)), '1'), Or(Or(And(GetScriptedGui('wz07_personal_group_core').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_core'), '1')), And(GetScriptedGui('wz07_personal_group_permitted').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_permitted'), '1'))), Or(And(GetScriptedGui('wz07_personal_group_known').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_known'), '1')), Or(And(GetScriptedGui('wz07_personal_group_prohibited').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_prohibited'), '1')), And(GetScriptedGui('wz07_personal_group_unknown').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_unknown'), '1'))))))), 'yes', 'no'), Select_CString(GetScriptedGui('wzcs_b_live_member_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wzcs_item', TenetType.MakeScope).End), 'yes', 'no')))]"
+                                    on_start = "[GetScriptedGui('wzcs_b_begin').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                }
+                            }
+                        }
+                    }
+                    widget = {
+                        name = "wzcs_b_scheduler"
+                        alwaystransparent = yes
+                        size = { 0 0 }
+                        state = {
+                            name = "wzcs_b_initialize_missing_counts"
+                            trigger_when = "[GetScriptedGui('wzcs_b_init_needed').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                            on_start = "[GetScriptedGui('wzcs_b_init').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        }
+                        state = {
+                            name = "wzcs_b_begin_outstanding_query"
+                            trigger_when = "[And(And(Not(GetPlayer.MakeScope.Var('wz14_docs').IsSet), Not(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))))), GetScriptedGui('wzcs_b_needed').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+                            on_start = "[GetScriptedGui('wzcs_b_begin').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        }
+
+                        state = {
+                            name = "wzcs_b_refresh_dirty_epoch"
+                            trigger_when = "[And(And(Not(GetPlayer.MakeScope.Var('wz14_docs').IsSet), Not(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))))), And(GetPlayer.MakeScope.Var('wzcs_b_busy').IsSet, GetPlayer.MakeScope.Var('wzcs_b_dirty').IsSet))]"
+                            on_start = "[GetScriptedGui('wzcs_b_restart').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        }
+                        state = {
+                            name = "wzcs_b_publish_complete_query"
+                            trigger_when = "[And(And(Not(GetPlayer.MakeScope.Var('wz14_docs').IsSet), Not(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))))), GetScriptedGui('wzcs_b_complete').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+                            on_start = "[GetScriptedGui('wzcs_b_publish').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        }
+                        state = {
+                            name = "wzcs_b_clear_blank"
+                            trigger_when = "[And(And(Not(GetPlayer.MakeScope.Var('wz14_docs').IsSet), StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')))), Or(Or(GetPlayer.MakeScope.Var('wzcs_b_busy').IsSet, GetPlayer.MakeScope.Var('wzcs_b_ready').IsSet), GetPlayer.MakeScope.Var('wzcs_b_dirty').IsSet))]"
+                            on_start = "[GetScriptedGui('wzcs_b_clear').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                        }
+                    }
                     widget = {
                         size = { 100% 100% }
                         alpha = "[Select_float(Or(Or(GetPlayer.MakeScope.Var('wz14_plan').IsSet, GetPlayer.MakeScope.Var('wz14_info').IsSet), Or(GetPlayer.MakeScope.Var('wz14_topic_t').IsSet, GetPlayer.MakeScope.Var('wz14_topic_d').IsSet)), '(float)0.0', '(float)1.0')]"
@@ -1073,25 +1162,15 @@ types Wz14PersonalBeliefsTypes {
                                     }
                                 }
                                 hbox = {
+                                    alpha = "[Select_float(And(Not(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')))), Not(GetPlayer.MakeScope.Var('wzcs_b_ready').IsSet)), '(float)0.0', '(float)1.0')]"
+                                    alwaystransparent = "[And(Not(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')))), Not(GetPlayer.MakeScope.Var('wzcs_b_ready').IsSet))]"
                                     layoutpolicy_horizontal = expanding
                                     ignoreinvisible = yes
                                     spacing = 4
                                     widget = {
+                                        name = "wz14_ftall_box_a"
                                         size = { 0 33 }
                                         layoutpolicy_horizontal = expanding
-                                        widget = {
-                                            size = { 0 0 }
-                                            name = "wz14_count_tall"
-                                            alwaystransparent = yes
-                                            datamodel = "[GetPlayer.MakeScope.GetList('wz14_t_all')]"
-                                            item = {
-                                                widget = {
-                                                    size = { 0 0 }
-                                                    datacontext = "[Scope.TenetType]"
-                                                    visible = "[Or(Or(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))), EqualTo_string(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')), TenetType.GetNameNoTooltip(GetPlayer.GetRite))), Or(EqualTo_string(Localize(Concatenate('wz14_match_t_', TenetType.GetKey)), '1'), Or(Or(And(GetScriptedGui('wz07_personal_group_core').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_core'), '1')), And(GetScriptedGui('wz07_personal_group_permitted').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_permitted'), '1'))), Or(And(GetScriptedGui('wz07_personal_group_known').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_known'), '1')), Or(And(GetScriptedGui('wz07_personal_group_prohibited').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_prohibited'), '1')), And(GetScriptedGui('wz07_personal_group_unknown').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_unknown'), '1')))))))]"
-                                                }
-                                            }
-                                        }
                                         button_standard_small = {
                                             size = { 100% 33 }
                                             down = "[And(Not(GetPlayer.MakeScope.Var('wz14_t_known').IsSet), And(Not(GetPlayer.MakeScope.Var('wz14_t_unknown').IsSet), Not(GetPlayer.MakeScope.Var('wz14_t_held').IsSet)))]"
@@ -1109,21 +1188,9 @@ types Wz14PersonalBeliefsTypes {
                                         }
                                     }
                                     widget = {
+                                        name = "wz14_ftknown_box_a"
                                         size = { 0 33 }
                                         layoutpolicy_horizontal = expanding
-                                        widget = {
-                                            size = { 0 0 }
-                                            name = "wz14_count_tknown"
-                                            alwaystransparent = yes
-                                            datamodel = "[GetPlayer.MakeScope.GetList('wz14_t_all')]"
-                                            item = {
-                                                widget = {
-                                                    size = { 0 0 }
-                                                    datacontext = "[Scope.TenetType]"
-                                                    visible = "[And(Or(Or(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))), EqualTo_string(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')), TenetType.GetNameNoTooltip(GetPlayer.GetRite))), Or(EqualTo_string(Localize(Concatenate('wz14_match_t_', TenetType.GetKey)), '1'), Or(Or(And(GetScriptedGui('wz07_personal_group_core').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_core'), '1')), And(GetScriptedGui('wz07_personal_group_permitted').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_permitted'), '1'))), Or(And(GetScriptedGui('wz07_personal_group_known').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_known'), '1')), Or(And(GetScriptedGui('wz07_personal_group_prohibited').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_prohibited'), '1')), And(GetScriptedGui('wz07_personal_group_unknown').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_unknown'), '1'))))))), GetScriptedGui('wzsy_yanxue_knows_tenet_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End))]"
-                                                }
-                                            }
-                                        }
                                         button_standard_small = {
                                             size = { 100% 33 }
                                             down = "[GetPlayer.MakeScope.Var('wz14_t_known').IsSet]"
@@ -1143,19 +1210,6 @@ types Wz14PersonalBeliefsTypes {
                                     widget = {
                                         size = { 0 33 }
                                         layoutpolicy_horizontal = expanding
-                                        widget = {
-                                            size = { 0 0 }
-                                            name = "wz14_count_tunknown"
-                                            alwaystransparent = yes
-                                            datamodel = "[GetPlayer.MakeScope.GetList('wz14_t_all')]"
-                                            item = {
-                                                widget = {
-                                                    size = { 0 0 }
-                                                    datacontext = "[Scope.TenetType]"
-                                                    visible = "[And(Or(Or(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))), EqualTo_string(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')), TenetType.GetNameNoTooltip(GetPlayer.GetRite))), Or(EqualTo_string(Localize(Concatenate('wz14_match_t_', TenetType.GetKey)), '1'), Or(Or(And(GetScriptedGui('wz07_personal_group_core').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_core'), '1')), And(GetScriptedGui('wz07_personal_group_permitted').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_permitted'), '1'))), Or(And(GetScriptedGui('wz07_personal_group_known').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_known'), '1')), Or(And(GetScriptedGui('wz07_personal_group_prohibited').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_prohibited'), '1')), And(GetScriptedGui('wz07_personal_group_unknown').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_unknown'), '1'))))))), Not(GetScriptedGui('wzsy_yanxue_knows_tenet_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End)))]"
-                                                }
-                                            }
-                                        }
                                         button_standard_small = {
                                             size = { 100% 33 }
                                             down = "[GetPlayer.MakeScope.Var('wz14_t_unknown').IsSet]"
@@ -1175,19 +1229,6 @@ types Wz14PersonalBeliefsTypes {
                                     widget = {
                                         size = { 0 33 }
                                         layoutpolicy_horizontal = expanding
-                                        widget = {
-                                            size = { 0 0 }
-                                            name = "wz14_count_theld"
-                                            alwaystransparent = yes
-                                            datamodel = "[GetPlayer.MakeScope.GetList('wz14_t_all')]"
-                                            item = {
-                                                widget = {
-                                                    size = { 0 0 }
-                                                    datacontext = "[Scope.TenetType]"
-                                                    visible = "[And(Or(Or(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery'))), EqualTo_string(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')), TenetType.GetNameNoTooltip(GetPlayer.GetRite))), Or(EqualTo_string(Localize(Concatenate('wz14_match_t_', TenetType.GetKey)), '1'), Or(Or(And(GetScriptedGui('wz07_personal_group_core').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_core'), '1')), And(GetScriptedGui('wz07_personal_group_permitted').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_permitted'), '1'))), Or(And(GetScriptedGui('wz07_personal_group_known').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_known'), '1')), Or(And(GetScriptedGui('wz07_personal_group_prohibited').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_prohibited'), '1')), And(GetScriptedGui('wz07_personal_group_unknown').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End), EqualTo_string(Localize('wz14_match_group_unknown'), '1'))))))), GetScriptedGui('wz12_is_personal').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('tenet', TenetType.MakeScope).End))]"
-                                                }
-                                            }
-                                        }
                                         button_standard_small = {
                                             size = { 100% 33 }
                                             down = "[GetPlayer.MakeScope.Var('wz14_t_held').IsSet]"
@@ -1207,6 +1248,8 @@ types Wz14PersonalBeliefsTypes {
                                 }
                                 scrollbox = {
                                     name = "wz14_list_t"
+                                    alpha = "[Select_float(And(Not(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')))), Not(GetPlayer.MakeScope.Var('wzcs_b_ready').IsSet)), '(float)0.0', '(float)1.0')]"
+                                    alwaystransparent = "[And(Not(StringIsEmpty(Select_CString(GetPlayer.MakeScope.Var('wz14_find').IsSet, GetPlayer.GetLocalizedText('wz14_fquery'), GetPlayer.GetLocalizedText('wz14_tquery')))), Not(GetPlayer.MakeScope.Var('wzcs_b_ready').IsSet))]"
                                     layoutpolicy_horizontal = expanding
                                     layoutpolicy_vertical = expanding
                                     blockoverride "scrollbox_margins" { margin = { 4 4 } margin_right = 15 layoutpolicy_horizontal = expanding }
@@ -1218,60 +1261,12 @@ types Wz14PersonalBeliefsTypes {
                                             minimumsize = { 370 0 }
                                             widget = {
                                                 size = { 0 0 }
-                                                name = "wz14_screened_t"
                                                 alwaystransparent = yes
-                                                datamodel = "[GetPlayer.MakeScope.GetList('wz14_t_all')]"
-                                                item = {
-                                                    widget = {
-                                                        using = wz14_t_filtered_match
-                                                        size = { 0 0 }
-                                                    }
-                                                }
                                             }
                                             vbox = {
                                                 layoutpolicy_horizontal = expanding
                                                 ignoreinvisible = yes
                                                 spacing = 0
-                                                widget = {
-                                                    name = "wz14_fixed_bank_t"
-                                                    size = { 0 0 }
-                                                    alwaystransparent = yes
-                                                    widget = {
-                                                        name = "wz14_fixed_t_core"
-                                                        size = { 0 0 }
-                                                        alwaystransparent = yes
-                                                        datamodel = "[GetPlayer.MakeScope.GetList('wz14_g_core')]"
-                                                        item = { widget = { size = { 0 0 } using = wz14_t_filtered_match } }
-                                                    }
-                                                    widget = {
-                                                        name = "wz14_fixed_t_known"
-                                                        size = { 0 0 }
-                                                        alwaystransparent = yes
-                                                        datamodel = "[GetPlayer.MakeScope.GetList('wz14_g_known')]"
-                                                        item = { widget = { size = { 0 0 } using = wz14_t_filtered_match } }
-                                                    }
-                                                    widget = {
-                                                        name = "wz14_fixed_t_permitted"
-                                                        size = { 0 0 }
-                                                        alwaystransparent = yes
-                                                        datamodel = "[GetPlayer.MakeScope.GetList('wz14_g_permitted')]"
-                                                        item = { widget = { size = { 0 0 } using = wz14_t_filtered_match } }
-                                                    }
-                                                    widget = {
-                                                        name = "wz14_fixed_t_prohibited"
-                                                        size = { 0 0 }
-                                                        alwaystransparent = yes
-                                                        datamodel = "[GetPlayer.MakeScope.GetList('wz14_g_prohibited')]"
-                                                        item = { widget = { size = { 0 0 } using = wz14_t_filtered_match } }
-                                                    }
-                                                    widget = {
-                                                        name = "wz14_fixed_t_unknown"
-                                                        size = { 0 0 }
-                                                        alwaystransparent = yes
-                                                        datamodel = "[GetPlayer.MakeScope.GetList('wz14_g_unknown')]"
-                                                        item = { widget = { size = { 0 0 } using = wz14_t_filtered_match } }
-                                                    }
-                                                }
                                                 vbox = {
                                                     layoutpolicy_horizontal = expanding
                                                     ignoreinvisible = yes
@@ -1286,7 +1281,7 @@ types Wz14PersonalBeliefsTypes {
                                                             oncreate = "[BindFoldOutContext]"
                                                             oncreate = "[PdxGuiFoldOut.Unfold]"
                                                             button_expandable_toggle_field = {
-                                                                visible = "[Or(PdxGuiFoldOut.IsFolded, NotZero(PdxGuiWidget.AccessParent.AccessParent.AccessParent.FindChild('wz14_fixed_bank_t').FindChild(Concatenate('wz14_fixed_t_', Scope.GetFlagName)).CountVisibleChildren))]"
+                                                                visible = "[Or(PdxGuiFoldOut.IsFolded, GreaterThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wzcs_group', MakeScopeFlag(Scope.GetFlagName)).ScriptValue('wzcs_b_group_count'), '(CFixedPoint)0'))]"
                                                                 blockoverride "text" { text = "wz14_group_head_t" default_format = "#clickable" }
                                                             }
                                                             vbox = {
@@ -1309,7 +1304,7 @@ types Wz14PersonalBeliefsTypes {
                                                 layoutpolicy_horizontal = expanding
                                                 ignoreinvisible = yes
                                                 spacing = 6
-                                                visible = "[Not(NotZero(PdxGuiWidget.AccessParent.FindChild( 'wz14_screened_t' ).CountVisibleChildren))]"
+                                                visible = "[Not(GetScriptedGui('wzcs_b_has_rows').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
                                                 text_single = {
                                                     layoutpolicy_horizontal = expanding
                                                     size = { 0 35 }

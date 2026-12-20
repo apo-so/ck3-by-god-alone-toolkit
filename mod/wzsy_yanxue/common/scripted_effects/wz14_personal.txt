@@ -20,6 +20,8 @@ wz14_clear_detail_effect = {
 }
 
 wz14_reset_effect = {
+    wzcs_b_clear_effect = yes
+    remove_variable = wzcs_b_base_n
     wz14_clear_pick_effect = yes
     wz14_clear_detail_effect = yes
     clear_variable_list = wz14_g_core
@@ -477,148 +479,6 @@ wz14_count_effect = {
     set_variable = { name = wz14_n_tenet_sacred_destruction value = 0 }
     set_variable = { name = wz14_n_tenet_preservation value = 0 }
     set_variable = { name = wz14_n_tenet_takamin value = 0 }
-    set_variable = { name = wz14_n_doctrine_gender_male_dominated value = 0 }
-    set_variable = { name = wz14_n_doctrine_gender_equal value = 0 }
-    set_variable = { name = wz14_n_doctrine_gender_female_dominated value = 0 }
-    set_variable = { name = wz14_n_doctrine_pluralism_fundamentalist value = 0 }
-    set_variable = { name = wz14_n_doctrine_pluralism_righteous value = 0 }
-    set_variable = { name = wz14_n_doctrine_pluralism_pluralistic value = 0 }
-    set_variable = { name = wz14_n_doctrine_theocracy_temporal value = 0 }
-    set_variable = { name = wz14_n_doctrine_theocracy_lay_clergy value = 0 }
-    set_variable = { name = wz14_n_doctrine_no_head value = 0 }
-    set_variable = { name = wz14_n_doctrine_spiritual_head value = 0 }
-    set_variable = { name = wz14_n_doctrine_temporal_head value = 0 }
-    set_variable = { name = wz14_n_doctrine_pilgrimage_forbidden value = 0 }
-    set_variable = { name = wz14_n_doctrine_pilgrimage_encouraged value = 0 }
-    set_variable = { name = wz14_n_doctrine_pilgrimage_local_rites value = 0 }
-    set_variable = { name = wz14_n_doctrine_pilgrimage_mandatory value = 0 }
-    set_variable = { name = wz14_n_doctrine_pilgrimage_mandatory_hajj value = 0 }
-    set_variable = { name = wz14_n_doctrine_monotheist value = 0 }
-    set_variable = { name = wz14_n_doctrine_polytheist value = 0 }
-    set_variable = { name = wz14_n_muhammad_succession_sunni_doctrine value = 0 }
-    set_variable = { name = wz14_n_muhammad_succession_shia_doctrine value = 0 }
-    set_variable = { name = wz14_n_muhammad_succession_muhakkima_doctrine value = 0 }
-    set_variable = { name = wz14_n_muhammad_succession_zandaqa_doctrine value = 0 }
-    set_variable = { name = wz14_n_temple_authority_rabbinic_doctrine value = 0 }
-    set_variable = { name = wz14_n_temple_authority_toric_doctrine value = 0 }
-    set_variable = { name = wz14_n_temple_authority_kohanim_doctrine value = 0 }
-    set_variable = { name = wz14_n_temple_authority_samaritan_torah_doctrine value = 0 }
-    set_variable = { name = wz14_n_doctrine_major_branch_behdin value = 0 }
-    set_variable = { name = wz14_n_doctrine_heretic_branch_zandik value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_ecumenical_christian value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_ecumenical_miaphysite value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_is_christian_faith value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_is_islamic_faith value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_is_jewish_faith value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_is_eastern_faith value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_is_sinitic_faith value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_is_gnostic_faith value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_is_yazidi_faith value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_naked_priests value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_ahimsa value = 0 }
-    set_variable = { name = wz14_n_divine_destiny_doctrine value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_adoptionist_school_elipandic_doctrine value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_adoptionist_school_felicitous_doctrine value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_adoptionist_school_radical_doctrine value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_not_allowed_to_hof value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_prophecy_of_malachi value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_full_tolerance value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_jizya value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_immaterial_harmony value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_pope_blessing value = 0 }
-    set_variable = { name = wz14_n_doctrine_monogamy value = 0 }
-    set_variable = { name = wz14_n_doctrine_polygamy value = 0 }
-    set_variable = { name = wz14_n_doctrine_concubines value = 0 }
-    set_variable = { name = wz14_n_doctrine_divorce_disallowed value = 0 }
-    set_variable = { name = wz14_n_doctrine_divorce_approval value = 0 }
-    set_variable = { name = wz14_n_doctrine_divorce_allowed value = 0 }
-    set_variable = { name = wz14_n_doctrine_bastardry_none value = 0 }
-    set_variable = { name = wz14_n_doctrine_bastardry_legitimization value = 0 }
-    set_variable = { name = wz14_n_doctrine_bastardry_all value = 0 }
-    set_variable = { name = wz14_n_doctrine_consanguinity_dynastic value = 0 }
-    set_variable = { name = wz14_n_doctrine_consanguinity_restricted value = 0 }
-    set_variable = { name = wz14_n_doctrine_consanguinity_cousins value = 0 }
-    set_variable = { name = wz14_n_doctrine_consanguinity_aunt_nephew_and_uncle_niece value = 0 }
-    set_variable = { name = wz14_n_doctrine_consanguinity_unrestricted value = 0 }
-    set_variable = { name = wz14_n_doctrine_homosexuality_crime value = 0 }
-    set_variable = { name = wz14_n_doctrine_homosexuality_shunned value = 0 }
-    set_variable = { name = wz14_n_doctrine_homosexuality_accepted value = 0 }
-    set_variable = { name = wz14_n_doctrine_deviancy_crime value = 0 }
-    set_variable = { name = wz14_n_doctrine_deviancy_shunned value = 0 }
-    set_variable = { name = wz14_n_doctrine_deviancy_accepted value = 0 }
-    set_variable = { name = wz14_n_doctrine_deviancy_virtuous value = 0 }
-    set_variable = { name = wz14_n_doctrine_adultery_men_crime value = 0 }
-    set_variable = { name = wz14_n_doctrine_adultery_men_shunned value = 0 }
-    set_variable = { name = wz14_n_doctrine_adultery_men_accepted value = 0 }
-    set_variable = { name = wz14_n_doctrine_adultery_women_crime value = 0 }
-    set_variable = { name = wz14_n_doctrine_adultery_women_shunned value = 0 }
-    set_variable = { name = wz14_n_doctrine_adultery_women_accepted value = 0 }
-    set_variable = { name = wz14_n_doctrine_kinslaying_any_dynasty_member_crime value = 0 }
-    set_variable = { name = wz14_n_doctrine_kinslaying_extended_family_crime value = 0 }
-    set_variable = { name = wz14_n_doctrine_kinslaying_close_kin_crime value = 0 }
-    set_variable = { name = wz14_n_doctrine_kinslaying_shunned value = 0 }
-    set_variable = { name = wz14_n_doctrine_kinslaying_accepted value = 0 }
-    set_variable = { name = wz14_n_doctrine_witchcraft_crime value = 0 }
-    set_variable = { name = wz14_n_doctrine_witchcraft_shunned value = 0 }
-    set_variable = { name = wz14_n_doctrine_witchcraft_accepted value = 0 }
-    set_variable = { name = wz14_n_doctrine_witchcraft_virtuous value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_function_taxation value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_function_alms_and_pacification value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_function_recruitment value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_gender_male_only value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_gender_female_only value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_gender_either value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_marriage_allowed value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_marriage_disallowed value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_succession_temporal_appointment value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_succession_spiritual_appointment value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_succession_temporal_fixed_appointment value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_succession_spiritual_fixed_appointment value = 0 }
-    set_variable = { name = wz14_n_doctrine_clerical_succession_conditional value = 0 }
-    set_variable = { name = wz14_n_doctrine_monasticism_encouraged value = 0 }
-    set_variable = { name = wz14_n_doctrine_monasticism_accepted value = 0 }
-    set_variable = { name = wz14_n_doctrine_monasticism_absent value = 0 }
-    set_variable = { name = wz14_n_doctrine_monasticism_forbidden value = 0 }
-    set_variable = { name = wz14_n_doctrine_sacraments_central value = 0 }
-    set_variable = { name = wz14_n_doctrine_sacraments_absent value = 0 }
-    set_variable = { name = wz14_n_doctrine_funeral_stoic value = 0 }
-    set_variable = { name = wz14_n_doctrine_funeral_bewailment value = 0 }
-    set_variable = { name = wz14_n_doctrine_funeral_cremation value = 0 }
-    set_variable = { name = wz14_n_doctrine_funeral_sky_burial value = 0 }
-    set_variable = { name = wz14_n_doctrine_funeral_mummification value = 0 }
-    set_variable = { name = wz14_n_doctrine_family_rites value = 0 }
-    set_variable = { name = wz14_n_doctrine_no_anointment value = 0 }
-    set_variable = { name = wz14_n_doctrine_anointment_permitted value = 0 }
-    set_variable = { name = wz14_n_doctrine_imperial_anointment value = 0 }
-    set_variable = { name = wz14_n_doctrine_alcohol_permitted value = 0 }
-    set_variable = { name = wz14_n_doctrine_alcohol_highborn_only value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_alcohol_forbidden value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_meat_only value = 0 }
-    set_variable = { name = wz14_n_doctrine_diet_unrestricted value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_meat_forbidden_temples value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_meat_forbidden_temples_fish value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_meat_forbidden_fish value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_meat_forbidden value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_nothing_of_the_slain value = 0 }
-    set_variable = { name = wz14_n_doctrine_usury_accepted value = 0 }
-    set_variable = { name = wz14_n_doctrine_usury_discouraged value = 0 }
-    set_variable = { name = wz14_n_doctrine_usury_outsiders_only value = 0 }
-    set_variable = { name = wz14_n_doctrine_usury_forbidden value = 0 }
-    set_variable = { name = wz14_n_abrahamic_hostility_doctrine value = 0 }
-    set_variable = { name = wz14_n_pagan_hostility_doctrine value = 0 }
-    set_variable = { name = wz14_n_eastern_hostility_doctrine value = 0 }
-    set_variable = { name = wz14_n_sinitic_hostility_doctrine value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_maitreya_hostility value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_is_maitreya value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_is_western_christian_faith value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_is_eastern_christian_faith value = 0 }
-    set_variable = { name = wz14_n_doctrine_scriptural value = 0 }
-    set_variable = { name = wz14_n_doctrine_mythic_literary value = 0 }
-    set_variable = { name = wz14_n_doctrine_oral_storytelling value = 0 }
-    set_variable = { name = wz14_n_special_doctrine_has_clerical_electors value = 0 }
-    set_variable = { name = wz14_n_heresy_hostility_doctrine value = 0 }
-    set_variable = { name = wz14_n_unreformed_faith_doctrine value = 0 }
-    set_variable = { name = wz14_n_west_african_unreformed_faith_doctrine value = 0 }
     every_religion_global = {
         every_faith = {
             every_faith_rite = {
@@ -1010,6 +870,158 @@ wz14_count_effect = {
                     limit = { rite_has_tenet = tenet_takamin }
                     scope:wz14_p = { change_variable = { name = wz14_n_tenet_takamin add = 1 } }
                 }
+            }
+        }
+    }
+}
+
+wz14_count_doctrines_r2_effect = {
+    save_temporary_scope_as = wz14_p
+    set_variable = { name = wz14_n_doctrine_gender_male_dominated value = 0 }
+    set_variable = { name = wz14_n_doctrine_gender_equal value = 0 }
+    set_variable = { name = wz14_n_doctrine_gender_female_dominated value = 0 }
+    set_variable = { name = wz14_n_doctrine_pluralism_fundamentalist value = 0 }
+    set_variable = { name = wz14_n_doctrine_pluralism_righteous value = 0 }
+    set_variable = { name = wz14_n_doctrine_pluralism_pluralistic value = 0 }
+    set_variable = { name = wz14_n_doctrine_theocracy_temporal value = 0 }
+    set_variable = { name = wz14_n_doctrine_theocracy_lay_clergy value = 0 }
+    set_variable = { name = wz14_n_doctrine_no_head value = 0 }
+    set_variable = { name = wz14_n_doctrine_spiritual_head value = 0 }
+    set_variable = { name = wz14_n_doctrine_temporal_head value = 0 }
+    set_variable = { name = wz14_n_doctrine_pilgrimage_forbidden value = 0 }
+    set_variable = { name = wz14_n_doctrine_pilgrimage_encouraged value = 0 }
+    set_variable = { name = wz14_n_doctrine_pilgrimage_local_rites value = 0 }
+    set_variable = { name = wz14_n_doctrine_pilgrimage_mandatory value = 0 }
+    set_variable = { name = wz14_n_doctrine_pilgrimage_mandatory_hajj value = 0 }
+    set_variable = { name = wz14_n_doctrine_monotheist value = 0 }
+    set_variable = { name = wz14_n_doctrine_polytheist value = 0 }
+    set_variable = { name = wz14_n_muhammad_succession_sunni_doctrine value = 0 }
+    set_variable = { name = wz14_n_muhammad_succession_shia_doctrine value = 0 }
+    set_variable = { name = wz14_n_muhammad_succession_muhakkima_doctrine value = 0 }
+    set_variable = { name = wz14_n_muhammad_succession_zandaqa_doctrine value = 0 }
+    set_variable = { name = wz14_n_temple_authority_rabbinic_doctrine value = 0 }
+    set_variable = { name = wz14_n_temple_authority_toric_doctrine value = 0 }
+    set_variable = { name = wz14_n_temple_authority_kohanim_doctrine value = 0 }
+    set_variable = { name = wz14_n_temple_authority_samaritan_torah_doctrine value = 0 }
+    set_variable = { name = wz14_n_doctrine_major_branch_behdin value = 0 }
+    set_variable = { name = wz14_n_doctrine_heretic_branch_zandik value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_ecumenical_christian value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_ecumenical_miaphysite value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_is_christian_faith value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_is_islamic_faith value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_is_jewish_faith value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_is_eastern_faith value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_is_sinitic_faith value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_is_gnostic_faith value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_is_yazidi_faith value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_naked_priests value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_ahimsa value = 0 }
+    set_variable = { name = wz14_n_divine_destiny_doctrine value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_adoptionist_school_elipandic_doctrine value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_adoptionist_school_felicitous_doctrine value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_adoptionist_school_radical_doctrine value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_not_allowed_to_hof value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_prophecy_of_malachi value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_full_tolerance value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_jizya value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_immaterial_harmony value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_pope_blessing value = 0 }
+    set_variable = { name = wz14_n_doctrine_monogamy value = 0 }
+    set_variable = { name = wz14_n_doctrine_polygamy value = 0 }
+    set_variable = { name = wz14_n_doctrine_concubines value = 0 }
+    set_variable = { name = wz14_n_doctrine_divorce_disallowed value = 0 }
+    set_variable = { name = wz14_n_doctrine_divorce_approval value = 0 }
+    set_variable = { name = wz14_n_doctrine_divorce_allowed value = 0 }
+    set_variable = { name = wz14_n_doctrine_bastardry_none value = 0 }
+    set_variable = { name = wz14_n_doctrine_bastardry_legitimization value = 0 }
+    set_variable = { name = wz14_n_doctrine_bastardry_all value = 0 }
+    set_variable = { name = wz14_n_doctrine_consanguinity_dynastic value = 0 }
+    set_variable = { name = wz14_n_doctrine_consanguinity_restricted value = 0 }
+    set_variable = { name = wz14_n_doctrine_consanguinity_cousins value = 0 }
+    set_variable = { name = wz14_n_doctrine_consanguinity_aunt_nephew_and_uncle_niece value = 0 }
+    set_variable = { name = wz14_n_doctrine_consanguinity_unrestricted value = 0 }
+    set_variable = { name = wz14_n_doctrine_homosexuality_crime value = 0 }
+    set_variable = { name = wz14_n_doctrine_homosexuality_shunned value = 0 }
+    set_variable = { name = wz14_n_doctrine_homosexuality_accepted value = 0 }
+    set_variable = { name = wz14_n_doctrine_deviancy_crime value = 0 }
+    set_variable = { name = wz14_n_doctrine_deviancy_shunned value = 0 }
+    set_variable = { name = wz14_n_doctrine_deviancy_accepted value = 0 }
+    set_variable = { name = wz14_n_doctrine_deviancy_virtuous value = 0 }
+    set_variable = { name = wz14_n_doctrine_adultery_men_crime value = 0 }
+    set_variable = { name = wz14_n_doctrine_adultery_men_shunned value = 0 }
+    set_variable = { name = wz14_n_doctrine_adultery_men_accepted value = 0 }
+    set_variable = { name = wz14_n_doctrine_adultery_women_crime value = 0 }
+    set_variable = { name = wz14_n_doctrine_adultery_women_shunned value = 0 }
+    set_variable = { name = wz14_n_doctrine_adultery_women_accepted value = 0 }
+    set_variable = { name = wz14_n_doctrine_kinslaying_any_dynasty_member_crime value = 0 }
+    set_variable = { name = wz14_n_doctrine_kinslaying_extended_family_crime value = 0 }
+    set_variable = { name = wz14_n_doctrine_kinslaying_close_kin_crime value = 0 }
+    set_variable = { name = wz14_n_doctrine_kinslaying_shunned value = 0 }
+    set_variable = { name = wz14_n_doctrine_kinslaying_accepted value = 0 }
+    set_variable = { name = wz14_n_doctrine_witchcraft_crime value = 0 }
+    set_variable = { name = wz14_n_doctrine_witchcraft_shunned value = 0 }
+    set_variable = { name = wz14_n_doctrine_witchcraft_accepted value = 0 }
+    set_variable = { name = wz14_n_doctrine_witchcraft_virtuous value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_function_taxation value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_function_alms_and_pacification value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_function_recruitment value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_gender_male_only value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_gender_female_only value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_gender_either value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_marriage_allowed value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_marriage_disallowed value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_succession_temporal_appointment value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_succession_spiritual_appointment value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_succession_temporal_fixed_appointment value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_succession_spiritual_fixed_appointment value = 0 }
+    set_variable = { name = wz14_n_doctrine_clerical_succession_conditional value = 0 }
+    set_variable = { name = wz14_n_doctrine_monasticism_encouraged value = 0 }
+    set_variable = { name = wz14_n_doctrine_monasticism_accepted value = 0 }
+    set_variable = { name = wz14_n_doctrine_monasticism_absent value = 0 }
+    set_variable = { name = wz14_n_doctrine_monasticism_forbidden value = 0 }
+    set_variable = { name = wz14_n_doctrine_sacraments_central value = 0 }
+    set_variable = { name = wz14_n_doctrine_sacraments_absent value = 0 }
+    set_variable = { name = wz14_n_doctrine_funeral_stoic value = 0 }
+    set_variable = { name = wz14_n_doctrine_funeral_bewailment value = 0 }
+    set_variable = { name = wz14_n_doctrine_funeral_cremation value = 0 }
+    set_variable = { name = wz14_n_doctrine_funeral_sky_burial value = 0 }
+    set_variable = { name = wz14_n_doctrine_funeral_mummification value = 0 }
+    set_variable = { name = wz14_n_doctrine_family_rites value = 0 }
+    set_variable = { name = wz14_n_doctrine_no_anointment value = 0 }
+    set_variable = { name = wz14_n_doctrine_anointment_permitted value = 0 }
+    set_variable = { name = wz14_n_doctrine_imperial_anointment value = 0 }
+    set_variable = { name = wz14_n_doctrine_alcohol_permitted value = 0 }
+    set_variable = { name = wz14_n_doctrine_alcohol_highborn_only value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_alcohol_forbidden value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_meat_only value = 0 }
+    set_variable = { name = wz14_n_doctrine_diet_unrestricted value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_meat_forbidden_temples value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_meat_forbidden_temples_fish value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_meat_forbidden_fish value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_meat_forbidden value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_nothing_of_the_slain value = 0 }
+    set_variable = { name = wz14_n_doctrine_usury_accepted value = 0 }
+    set_variable = { name = wz14_n_doctrine_usury_discouraged value = 0 }
+    set_variable = { name = wz14_n_doctrine_usury_outsiders_only value = 0 }
+    set_variable = { name = wz14_n_doctrine_usury_forbidden value = 0 }
+    set_variable = { name = wz14_n_abrahamic_hostility_doctrine value = 0 }
+    set_variable = { name = wz14_n_pagan_hostility_doctrine value = 0 }
+    set_variable = { name = wz14_n_eastern_hostility_doctrine value = 0 }
+    set_variable = { name = wz14_n_sinitic_hostility_doctrine value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_maitreya_hostility value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_is_maitreya value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_is_western_christian_faith value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_is_eastern_christian_faith value = 0 }
+    set_variable = { name = wz14_n_doctrine_scriptural value = 0 }
+    set_variable = { name = wz14_n_doctrine_mythic_literary value = 0 }
+    set_variable = { name = wz14_n_doctrine_oral_storytelling value = 0 }
+    set_variable = { name = wz14_n_special_doctrine_has_clerical_electors value = 0 }
+    set_variable = { name = wz14_n_heresy_hostility_doctrine value = 0 }
+    set_variable = { name = wz14_n_unreformed_faith_doctrine value = 0 }
+    set_variable = { name = wz14_n_west_african_unreformed_faith_doctrine value = 0 }
+    every_religion_global = {
+        every_faith = {
+            every_faith_rite = {
                 if = {
                     limit = { rite_has_doctrine = doctrine_gender_male_dominated }
                     scope:wz14_p = { change_variable = { name = wz14_n_doctrine_gender_male_dominated add = 1 } }
@@ -1669,6 +1681,7 @@ wz14_tenets_effect = {
             }
         }
     }
+    wzcs_b_base_refresh_effect = yes
 }
 
 wz14_docs_effect = {
@@ -3282,7 +3295,6 @@ wz14_docs_effect = {
 wz14_open_effect = {
     wz14_inventory_effect = yes
     wz14_tenets_effect = yes
-    wz14_docs_effect = yes
     wz14_count_effect = yes
     wz14_study_effect = yes
 }

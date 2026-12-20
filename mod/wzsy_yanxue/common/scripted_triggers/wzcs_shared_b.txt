@@ -1,0 +1,30 @@
+﻿# All triggers take the actual character owner. wzcs_item is a current tenet scope.
+wzcs_b_live_member = {
+    OR = {
+        NOT = { has_variable = wzcs_b_ready }
+        is_target_in_variable_list = { name = wzcs_b_members target = scope:wzcs_item }
+    }
+}
+wzcs_b_any_mode_filters = {
+    OR = { NOT = { has_variable = wz14_t_known } knows_tenet = scope:wzcs_item }
+    OR = { NOT = { has_variable = wz14_t_unknown } NOT = { knows_tenet = scope:wzcs_item } }
+    OR = { NOT = { has_variable = wz14_t_held } has_personal_tenet = scope:wzcs_item }
+}
+wzcs_b_needs_row = {
+    has_variable = wzcs_b_busy
+    exists = scope:wzcs_item
+    is_target_in_variable_list = { name = wz14_t_all target = scope:wzcs_item }
+    NOT = { is_target_in_variable_list = { name = wzcs_b_seen target = scope:wzcs_item } }
+}
+wzcs_b_complete_trigger = {
+    NOT = { has_variable = wzcs_b_dirty }
+    has_variable = wzcs_b_busy
+    var:wzcs_b_seen_n = var:wzcs_b_expected
+    var:wzcs_b_expected = var:wzcs_b_base_n
+}
+
+wzcs_b_no_category_filter = {
+    NOT = { has_variable = wz14_t_known }
+    NOT = { has_variable = wz14_t_unknown }
+    NOT = { has_variable = wz14_t_held }
+}

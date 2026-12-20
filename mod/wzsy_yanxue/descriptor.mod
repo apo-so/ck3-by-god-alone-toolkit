@@ -1,4 +1,4 @@
-version="0.3.1"
+version="0.3.2"
 name="唯主是依研学工具包"
 supported_version="1.21.2"
 tags={

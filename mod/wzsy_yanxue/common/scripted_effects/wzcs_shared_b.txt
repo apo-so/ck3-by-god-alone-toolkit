@@ -1,0 +1,63 @@
+﻿# SharedViewB isolated. Only wzcs_b_* transient cache owned by main-controlled character.
+wzcs_b_clear_effect = {
+    remove_variable = wzcs_b_dirty
+    remove_variable = wzcs_b_busy
+    remove_variable = wzcs_b_ready
+    remove_variable = wzcs_b_seen_n
+    remove_variable = wzcs_b_expected
+    clear_variable_list = wzcs_b_seen
+    clear_variable_list = wzcs_b_stage
+    clear_variable_list = wzcs_b_members
+    remove_variable = wzcs_b_live_n
+}
+wzcs_b_request_effect = {
+    if = {
+        limit = { has_variable = wzcs_b_base_n var:wzcs_b_base_n > 0 }
+        if = {
+            limit = { has_variable = wzcs_b_alt }
+            remove_variable = wzcs_b_alt
+        }
+        else = { set_variable = { name = wzcs_b_alt value = 1 } }
+        if = {
+            limit = { has_variable = wzcs_b_epoch }
+            change_variable = { name = wzcs_b_epoch add = 1 }
+        }
+        else = { set_variable = { name = wzcs_b_epoch value = 1 } }
+        remove_variable = wzcs_b_dirty
+        clear_variable_list = wzcs_b_seen
+        clear_variable_list = wzcs_b_stage
+        set_variable = { name = wzcs_b_expected value = var:wzcs_b_base_n }
+        set_variable = { name = wzcs_b_seen_n value = 0 }
+        set_variable = { name = wzcs_b_busy value = 1 }
+    }
+}
+wzcs_b_publish_effect = {
+    clear_variable_list = wzcs_b_members
+    every_in_list = {
+        variable = wzcs_b_stage
+        save_temporary_scope_as = wzcs_b_item
+        root = { add_to_variable_list = { name = wzcs_b_members target = scope:wzcs_b_item } }
+    }
+    wzcs_b_match_counts_effect = yes
+    set_variable = { name = wzcs_b_ready value = 1 }
+    remove_variable = wzcs_b_busy
+}
+
+wzcs_b_base_refresh_effect = {
+    set_variable = { name = wzcs_b_base_n value = wzcs_b_universe }
+    set_variable = { name = wzcs_b_base_core value = wzcs_b_sizes_core }
+    set_variable = { name = wzcs_b_base_permitted value = wzcs_b_sizes_permitted }
+    set_variable = { name = wzcs_b_base_known value = wzcs_b_sizes_known }
+    set_variable = { name = wzcs_b_base_prohibited value = wzcs_b_sizes_prohibited }
+    set_variable = { name = wzcs_b_base_unknown value = wzcs_b_sizes_unknown }
+    if = { limit = { has_variable = wzcs_b_ready } wzcs_b_match_counts_effect = yes }
+    if = { limit = { has_variable = wzcs_b_busy } wzcs_b_request_effect = yes }
+}
+wzcs_b_match_counts_effect = {
+    set_variable = { name = wzcs_b_live_n value = wzcs_b_published_size }
+    set_variable = { name = wzcs_b_live_core value = wzcs_b_filtered_sizes_core }
+    set_variable = { name = wzcs_b_live_permitted value = wzcs_b_filtered_sizes_permitted }
+    set_variable = { name = wzcs_b_live_known value = wzcs_b_filtered_sizes_known }
+    set_variable = { name = wzcs_b_live_prohibited value = wzcs_b_filtered_sizes_prohibited }
+    set_variable = { name = wzcs_b_live_unknown value = wzcs_b_filtered_sizes_unknown }
+}

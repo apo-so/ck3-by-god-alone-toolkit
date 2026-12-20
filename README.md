@@ -1,6 +1,6 @@
 # 唯主是依研学工具包
 
-[下载 0.3.1 安装包](https://github.com/apo-so/ck3-by-god-alone-toolkit/releases/download/v0.3.1-ck3-1.21.2-player/ck3-by-god-alone-toolkit-v0.3.1-ck3-1.21.2-player.zip) · [下载轻量交互式玩家手册](https://github.com/apo-so/ck3-by-god-alone-handbook/releases/download/v0.3.1-ck3-1.21.2-player/ck3-by-god-alone-handbook-v0.3.1-ck3-1.21.2-player.html) · [手册工程](https://github.com/apo-so/ck3-by-god-alone-handbook)
+[下载 0.3.2 安装包](https://github.com/apo-so/ck3-by-god-alone-toolkit/releases/download/v0.3.2-ck3-1.21.2-player/ck3-by-god-alone-toolkit-v0.3.2-ck3-1.21.2-player.zip) · [下载轻量交互式玩家手册](https://github.com/apo-so/ck3-by-god-alone-handbook/releases/download/v0.3.1-ck3-1.21.2-player/ck3-by-god-alone-handbook-v0.3.1-ck3-1.21.2-player.html) · [手册工程](https://github.com/apo-so/ck3-by-god-alone-handbook)
 
 《十字军之王 III》1.21.2 · 简体中文 · 单人游戏
 
